@@ -1,0 +1,4 @@
+# 로그 / 에디터·OS 부산물
+*.log
+.DS_Store
+Thumbs.db

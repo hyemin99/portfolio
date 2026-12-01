@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@400;700;800&display=swap');
-/*font-family: 'Nanum Myeongjo', serif; 4,7,8*/
 body{
 	font-family: 'Nanum Gothic', sans-serif;
 	font-weight: 400;
@@ -7,23 +5,11 @@ body{
 	background: black;
 	color: #fff;
 	min-height: 100vh;
-	/* mobile viewport bug fix */
-	min-height: -webkit-fill-available;
+	min-height: 100dvh;
 }
 html {
-	height: -webkit-fill-available;
 	scroll-behavior: smooth;
 }
-/* 
-* { background-color: rgba(255,0,0,.2); }
-* * { background-color: rgba(0,255,0,.2); }
-* * * { background-color: rgba(0,0,255,.2); }
-* * * * { background-color: rgba(255,0,255,.2); }
-* * * * * { background-color: rgba(0,255,255,.2); }
-* * * * * * { background-color: rgba(255,255,0,.2); }
-* * * * * * * { background-color: rgba(255,0,0,.2); }
-* * * * * * * * { background-color: rgba(0,255,0,.2); }
-* * * * * * * * * { background-color: rgba(0,0,255,.2); } */
 /* ---------------------------------------- */
 svg{
 	vertical-align: middle;
@@ -80,7 +66,6 @@ svg{
 	margin-top: 2vh;
 	opacity: 0;
     animation: sub 4s 1 forwards;
-	-webkit-animation: sub 4s 1 forwards;
 }
 @keyframes sub {
     0%{
@@ -106,13 +91,6 @@ svg{
 	margin-top: 20px;
 }
 /* ---------------------------------------- */
-/* #wrap{
-	background: black;
-	width:100%;
-	height: 100%;
-	overflow:auto;
-	position:fixed;
-} */
 #wrap{
 	background: black;
 	overflow: hidden;
@@ -128,6 +106,10 @@ header{
 	z-index: 999;
 	backdrop-filter: blur(4px);
 }
+header.is-scrolled{
+	background-color: rgba(0, 0, 0, 0.6);
+	border-bottom-color: rgba(255, 255, 255, 0.1);
+}
 header a{
 	color: #fff;
 	line-height: 70px;
@@ -138,8 +120,7 @@ header a{
 .header-logo{
 	float: left;
 }
-.header-logo a,
-.footer-logo{
+.header-logo a{
 	font-weight: 800;
 	font-size: 18px;
 	letter-spacing: 5px;
@@ -189,7 +170,6 @@ header a{
 	z-index: 9999;
 }
 #hamburger{
-	width: 100%;
 	position: fixed;
 	width: 32px;
 	height: 24px;
@@ -313,7 +293,6 @@ header a{
 }
 .sidemenu{
 	position: fixed;
-	height: 100vh;
 	min-width: 300px;
 	background: #000;
 	height: 100%;
@@ -361,6 +340,29 @@ header a{
 .side-nav > a:hover::after{
 	width: 100%;
 	transition: 0.6s ease;
+}
+/* 현재 페이지 표시 (마크업의 aria-current 기준 - 페이지마다 따로 스타일을 쓰지 않아도 됨) */
+.header-nav > li > a[aria-current]{
+	color: #fff;
+}
+.header-nav > li > a[aria-current]::after{
+	opacity: 1;
+	animation: snbunderline 0.6s forwards;
+	animation-delay: 0.8s;
+}
+@keyframes snbunderline{
+	0%{
+		width: 0%;
+	}
+	100%{
+		width: 100%;
+	}
+}
+.side-nav > a[aria-current]{
+	color: #fff;
+}
+.side-nav > a[aria-current]::after{
+	width: 100%;
 }
 /* 밑 이름 및 인포 */
 .side-info{
@@ -544,31 +546,24 @@ footer a:hover{
     margin-right: 2vw;
     opacity: 0.0;
     animation: port 3s 1 forwards;
-	-webkit-animation: port 3s 1 forwards;
 }
 #sub-page-tit span:nth-of-type(2){
     animation-delay: 0.1s;
-    -webkit-animation-delay: 0.1s;
 }
 #sub-page-tit span:nth-of-type(3){
     animation-delay: 0.2s;
-    -webkit-animation-delay: 0.2s;
 }
 #sub-page-tit span:nth-of-type(4){
     animation-delay: 0.3s;
-    -webkit-animation-delay: 0.3s;
 } 
 #sub-page-tit span:nth-of-type(5){
     animation-delay: 0.4s;
-    -webkit-animation-delay: 0.4s;
 }
 #sub-page-tit span:nth-of-type(6){
     animation-delay: 0.5s;
-    -webkit-animation-delay: 0.5s;
 }
 #sub-page-tit span:nth-of-type(7){
     animation-delay: 0.6s;
-    -webkit-animation-delay: 0.6s;
 }
 @keyframes port {
     0%{
@@ -580,14 +575,3 @@ footer a:hover{
         opacity: 1.0;
     }
 }
-@-webkit-keyframes port {
-    0%{
-     -webkit-transform: rotateY(90deg) translateY(25%);
-      opacity: 0.0;
-    }
-    100%{
-      -webkit-transform: rotateY(0deg) translateY(0%);
-      opacity: 1.0;
-    }
-}
-  
