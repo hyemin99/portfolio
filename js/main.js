@@ -3,11 +3,19 @@ $(function(){
 
     //슬라이드 제어 (동작 줄이기 설정을 켠 사용자에게는 마우스 패럴랙스 생략)
     if (!reduceMotion) {
+      // 창 크기는 리사이즈 때만 다시 읽음 (mousemove 마다 읽으면 레이아웃을 반복 계산함)
+      var winW = $(window).innerWidth();
+      var winH = $(window).innerHeight();
+      $(window).on('resize', function(){
+        winW = $(window).innerWidth();
+        winH = $(window).innerHeight();
+      });
+
       $('.swiper-slide').mousemove(function(e){
         $('.img-single, .img-single02').each(function(){
           var layers = $(this).attr('data-val');
-          var x = ($(window).innerWidth() - e.pageX * layers) / 100;
-          var y = ($(window).innerHeight() - e.pageY * layers) / 100;
+          var x = (winW - e.pageX * layers) / 100;
+          var y = (winH - e.pageY * layers) / 100;
           $(this).css('margin-left', x + 'px').css('margin-top', y + 'px');
         });
       });
