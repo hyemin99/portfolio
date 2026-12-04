@@ -45,29 +45,41 @@
 }
 .slide-controls .swiper-pagination{
     position: static;
+    flex: 1;
     display: flex;
     gap: 16px;
     transform: none;
     text-align: left;
 }
+/* PC: 번호 + 카테고리 이름이 있는 긴 탭 */
 .slide-controls .swiper-pagination-bullet{
-    width: 64px;
+    flex: 1;
+    width: auto;
     height: auto;
     margin: 0 !important;
-    padding: 12px 0 4px;
+    padding: 14px 0 0;
     border: 0;
-    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid rgba(255, 255, 255, 0.25);
     border-radius: 0;
     background: none;
     opacity: 1;
     color: rgba(255, 255, 255, 0.7);
     font: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
     text-align: left;
     cursor: pointer;
     transition: border-color 0.3s, color 0.3s;
+}
+.slide-controls .bullet-num{
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #5b8cff;
+}
+.slide-controls .bullet-label{
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
 }
 .slide-controls .swiper-pagination-bullet:hover{
     color: #fff;
@@ -75,6 +87,12 @@
 .slide-controls .swiper-pagination-bullet-active{
     border-top-color: #5b8cff;
     color: #fff;
+}
+.slide-controls .swiper-pagination-bullet-active .bullet-label{
+    font-weight: 700;
+}
+.slide-controls{
+    gap: 40px;
 }
 .slide-btns{
     display: flex;
