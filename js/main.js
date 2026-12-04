@@ -53,7 +53,9 @@ $(function(){
         clickable: true,
         // [접근성] 점(span)을 이름이 있는 button 으로 렌더링
         renderBullet: function(index, className){
-          return '<button type="button" class="' + className + '" aria-label="' + (index + 1) + '번 슬라이드로 이동"></button>';
+          var num = ('0' + (index + 1)).slice(-2);
+          return '<button type="button" class="' + className + '" aria-label="' + (index + 1) + '번 슬라이드로 이동">'
+            + '<span aria-hidden="true">' + num + '</span></button>';
         }
       },
       navigation: {
