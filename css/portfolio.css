@@ -19,48 +19,117 @@
     height: 100vh;
 }
 
-#wrap .slide-button-next svg,
-#wrap .slide-button-prev svg{
-    fill: rgba(255, 255, 255, 0.3);
-    transition-duration: 0.3s;
-    cursor: pointer;
+/* 슬라이드 상단 페이지 넘버 (01 / 03) */
+.project-info .slide-num{
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.7);
 }
-#wrap .slide-button-next,
-#wrap .slide-button-prev {
-	position: absolute;
-	top: 50%;
-	transform: translateY(-50%);
-	z-index: 999;
-	width: 50px;
-	height: 50px;
-	border-radius: 100%;
-	text-align: center;
-}
-#wrap .slide-button-next:hover svg,
-#wrap .slide-button-prev:hover svg{
-    fill: #fff;
-    transition-duration: 0.5s;
-}
-#wrap .slide-button-prev{
-	left: 1%;
-}
-#wrap .slide-button-next{
-	right: 1%;
+.project-info .slide-num b{
+    color: #5b8cff;
 }
 
-.swiper-pagination{
-    width: 100px !important;
-    height: 20px !important;
-    left: 80% !important;
-    top: 30% !important;
+/* 하단 슬라이드 컨트롤: 번호 + 이전 / 재생·정지 / 다음 */
+.slide-controls{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 48px;
     z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
 }
-.swiper-pagination-bullet{
-    background-color: rgba(255, 255, 255, 0.8);
+.slide-controls .swiper-pagination{
+    position: static;
+    flex: 1;
+    display: flex;
+    gap: 16px;
+    transform: none;
+    text-align: left;
 }
-.swiper-pagination-bullet-active{
-    background-color: #5b8cff;
-    /* point */
+/* PC: 번호 + 카테고리 이름이 있는 긴 탭 */
+.slide-controls .swiper-pagination-bullet{
+    flex: 1;
+    width: auto;
+    height: auto;
+    margin: 0 !important;
+    padding: 14px 0 0;
+    border: 0;
+    border-top: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0;
+    background: none;
+    opacity: 1;
+    color: rgba(255, 255, 255, 0.7);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.3s, color 0.3s;
+}
+.slide-controls .bullet-num{
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #5b8cff;
+}
+.slide-controls .bullet-label{
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+}
+.slide-controls .swiper-pagination-bullet:hover{
+    color: #fff;
+}
+.slide-controls .swiper-pagination-bullet-active{
+    border-top-color: #5b8cff;
+    color: #fff;
+}
+.slide-controls .swiper-pagination-bullet-active .bullet-label{
+    font-weight: 700;
+}
+.slide-controls{
+    gap: 40px;
+}
+.slide-btns{
+    display: flex;
+    gap: 10px;
+    flex: none;
+}
+.slide-ctrl-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+.slide-ctrl-btn svg{
+    width: 20px;
+    height: 20px;
+    fill: #fff;
+}
+.slide-ctrl-btn:hover{
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+}
+.slide-autoplay-btn .ico-play{
+    display: none;
+}
+.slide-autoplay-btn.is-paused .ico-pause{
+    display: none;
+}
+.slide-autoplay-btn.is-paused .ico-play{
+    display: block;
 }
 .swiper-slide {
     position: relative;
