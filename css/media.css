@@ -103,8 +103,31 @@
 		width: 90%;
 		bottom: 24px;
 	}
+	.slide-controls{
+		gap: 24px;
+	}
+	.slide-controls .swiper-pagination{
+		flex: none;
+	}
 	.slide-controls .swiper-pagination-bullet{
+		flex: none;
 		width: 44px;
+		padding: 12px 0 4px;
+		border-top-color: rgba(255, 255, 255, 0.3);
+	}
+	.slide-controls .bullet-num{
+		font-size: 14px;
+		color: inherit;
+	}
+	/* 카테고리 이름은 화면에서만 숨기고 스크린리더에는 읽히게 둠 */
+	.slide-controls .bullet-label{
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
 	}
 	.sidemenu{
 		width: 90%;
