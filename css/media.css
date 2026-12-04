@@ -122,7 +122,10 @@
 	}
 	.project-tit{
 		font-size: 30px;
-		height: 30px;
+	}
+	.project-tit .tit-ko{
+		margin-top: 8px;
+		font-size: 18px;
 	}
 	/* 어바웃 구조 */
 	.info-left{

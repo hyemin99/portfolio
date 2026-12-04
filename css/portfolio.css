@@ -88,9 +88,16 @@
 }
 .project-tit{
     font-size: 3vw;
-    height: 3vw;
-    overflow: hidden;
+    line-height: 1.1;
     text-transform: uppercase;
+}
+/* 영문 타이틀 아래 한글 서브타이틀 */
+.project-tit .tit-ko{
+    margin-top: 12px;
+    font-size: clamp(18px, 1.4vw, 26px);
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: none;
 }
 .project-txt{
     margin-top: 4%;
@@ -112,6 +119,9 @@
     opacity: 1;
     transform: translateY(0);
     transition: 0.8s ease;
+}
+.project-info.on .project-tit .tit-ko{
+    transition-delay: 0.1s;
 }
 .project-info.on .project-txt span{
     transition-delay: 0.2s;
