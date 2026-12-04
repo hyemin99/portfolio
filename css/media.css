@@ -26,14 +26,6 @@
 	.margin-top{
 		margin-top: 100px;
 	}
-	/* 슬라이드 페이징 */
-	.swiper-pagination{
-		width: 100px !important;
-		height: 20px !important;
-		left: 74% !important;
-		top: 70% !important;
-		z-index: 999;
-	}
 	/* 슬라이드 이미지*/
 	.img-right{
 		width: 70vh;
@@ -106,6 +98,36 @@
 	}
  }
 @media all and (max-width:768px) { 
+	/* 하단 슬라이드 컨트롤 */
+	.slide-controls{
+		width: 90%;
+		bottom: 24px;
+	}
+	.slide-controls{
+		gap: 24px;
+	}
+	.slide-controls .swiper-pagination{
+		flex: none;
+	}
+	.slide-controls .swiper-pagination-bullet{
+		flex: none;
+		width: 44px;
+		padding: 12px 0 4px;
+	}
+	.slide-controls .bullet-num{
+		font-size: 14px;
+		color: inherit;
+	}
+	/* 카테고리 이름은 화면에서만 숨기고 스크린리더에는 읽히게 둠 */
+	.slide-controls .bullet-label{
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
 	.sidemenu{
 		width: 90%;
 		right: -90%;
@@ -256,13 +278,17 @@
 		font-size: 6vw;
 		font-weight: 700;
 	}
-	.swiper-pagination{
-		left: calc(50% - 50px) !important;
-		top: 62% !important;
-		z-index: 999;
-	}
  }
  @media all and (max-width:480px) { 
+	.slide-controls .swiper-pagination{
+		gap: 10px;
+	}
+	.slide-controls .swiper-pagination-bullet{
+		width: 36px;
+	}
+	.slide-btns{
+		gap: 6px;
+	}
 	header a{
 		color: #fff;
 		line-height: 50px;
@@ -283,10 +309,6 @@
 	.img-right img{
 		top: 42%;
 	}
-	#wrap .slide-button-next,
-	#wrap .slide-button-prev {
-		display: none;
-	}
 	.ability-content li{
 		width: 100%;
 		margin-bottom: 20px;
@@ -305,9 +327,6 @@
 	}
  }
  @media all and (max-width:320px) { 
-	.swiper-pagination{
-		top: 60% !important;
-	}
 	.project-info{
 		bottom: 18%;
 	}
