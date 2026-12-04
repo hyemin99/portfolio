@@ -82,6 +82,7 @@
 								<div data-val="7" class="comet04 img-single"></div>
 							</div>
 							<div class="project-info">
+								<span class="slide-num" aria-hidden="true"><b>01</b> / 03</span>
 								<h2 class="project-tit">
 									<span class="tit-en" lang="en">Detail Page</span>
 									<span class="tit-ko">상세페이지 디자인</span>
@@ -122,6 +123,7 @@
 								<div data-val="-8" class="comet04 img-single"></div>
 							</div>
 							<div class="project-info">
+								<span class="slide-num" aria-hidden="true"><b>02</b> / 03</span>
 								<h2 class="project-tit">
 									<span class="tit-en" lang="en">Printing Design</span>
 									<span class="tit-ko">출력물 디자인</span>
@@ -151,6 +153,7 @@
 								<div data-val="6" class="comet04 img-single02"></div>
 							</div>
 							<div class="project-info">
+								<span class="slide-num" aria-hidden="true"><b>03</b> / 03</span>
 								<h2 class="project-tit">
 									<span class="tit-en" lang="en">Marketing</span>
 									<span class="tit-ko">sns 마케팅</span>
@@ -171,32 +174,32 @@
 								</span>
 							</div>
 						</div>
-						<!-- Add Arrows -->
-						<div class="slide-button-prev" role="button" tabindex="0" aria-label="이전 슬라이드">
-							<svg viewBox="0 0 490.787 490.787" aria-hidden="true" focusable="false">
-								<path
-									d="M362.671,490.787c-2.831,0.005-5.548-1.115-7.552-3.115L120.452,253.006  c-4.164-4.165-4.164-10.917,0-15.083L355.119,3.256c4.093-4.237,10.845-4.354,15.083-0.262c4.237,4.093,4.354,10.845,0.262,15.083  c-0.086,0.089-0.173,0.176-0.262,0.262L143.087,245.454l227.136,227.115c4.171,4.16,4.179,10.914,0.019,15.085  C368.236,489.664,365.511,490.792,362.671,490.787z" />
-							</svg>
-						</div>
-						<div class="slide-button-next" role="button" tabindex="0" aria-label="다음 슬라이드">
-							<svg viewBox="0 0 490.8 490.8" aria-hidden="true" focusable="false">
-								<path
-									d="M135.685,3.128c-4.237-4.093-10.99-3.975-15.083,0.262c-3.992,4.134-3.992,10.687,0,14.82  l227.115,227.136L120.581,472.461c-4.237,4.093-4.354,10.845-0.262,15.083c4.093,4.237,10.845,4.354,15.083,0.262  c0.089-0.086,0.176-0.173,0.262-0.262l234.667-234.667c4.164-4.165,4.164-10.917,0-15.083L135.685,3.128z" />
-							</svg>
-						</div>
 					</div>
-					<!-- Add Pagination -->
-					<div class="swiper-pagination"></div>
 				</div>
-				<!-- 자동재생 정지/시작 버튼 -->
-				<button type="button" class="slide-autoplay-btn" aria-label="슬라이드 자동 재생 정지">
-					<svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-						<path d="M6 4h4v16H6zM14 4h4v16h-4z" />
-					</svg>
-					<svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-						<path d="M7 4l13 8-13 8z" />
-					</svg>
-				</button>
+				<!-- 하단 슬라이드 컨트롤: 번호(01·02·03) + 이전 / 재생·정지 / 다음 -->
+				<div class="slide-controls width80">
+					<div class="swiper-pagination"></div>
+					<div class="slide-btns">
+						<button type="button" class="slide-ctrl-btn slide-button-prev" aria-label="이전 슬라이드">
+							<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M10.828 12l4.95 4.95-1.414 1.414L8 12l6.364-6.364 1.414 1.414z" />
+							</svg>
+						</button>
+						<button type="button" class="slide-ctrl-btn slide-autoplay-btn" aria-label="슬라이드 자동 재생 정지">
+							<svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M7 5h3v14H7zM14 5h3v14h-3z" />
+							</svg>
+							<svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M8 5l11 7-11 7z" />
+							</svg>
+						</button>
+						<button type="button" class="slide-ctrl-btn slide-button-next" aria-label="다음 슬라이드">
+							<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z" />
+							</svg>
+						</button>
+					</div>
+				</div>
 			</section>
 			<section id="about" class="margin-top" aria-labelledby="about-title">
 				<div class="width70" data-aos="fade-right">

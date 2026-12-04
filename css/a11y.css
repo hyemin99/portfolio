@@ -125,74 +125,10 @@
 /* ---------------------------------------------------------
    슬라이드: 자동재생 정지 버튼 / 페이지네이션 / 화살표
    --------------------------------------------------------- */
-.slide-autoplay-btn{
-	position: absolute;
-	left: 16px;
-	bottom: 16px;
-	z-index: 999;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 44px;
-	height: 44px;
-	padding: 0;
-	border: 1px solid rgba(255, 255, 255, 0.7);
-	border-radius: 50%;
-	background: rgba(0, 0, 0, 0.6);
-	color: #fff;
-}
-.slide-autoplay-btn svg{
-	width: 18px;
-	height: 18px;
-	fill: #fff;
-}
-.slide-autoplay-btn .ico-play{
-	display: none;
-}
-.slide-autoplay-btn.is-paused .ico-pause{
-	display: none;
-}
-.slide-autoplay-btn.is-paused .ico-play{
-	display: block;
-}
+/* 버튼 모양은 portfolio.css 의 .slide-controls 에서 관리 */
 /* 일시정지하면 슬라이드 안의 장식 애니메이션도 함께 멈춤 */
 .slide-content.is-paused *{
 	animation-play-state: paused !important;
-}
-
-/* 페이지네이션 점을 button 으로 바꾼 것에 대한 초기화 + 터치 영역 24px 확보 */
-button.swiper-pagination-bullet{
-	position: relative;
-	margin: 0 8px !important;
-	padding: 0;
-	border: 0;
-	font: inherit;
-	opacity: 0.7;
-	cursor: pointer;
-}
-button.swiper-pagination-bullet::after{
-	content: "";
-	position: absolute;
-	top: -8px;
-	right: -8px;
-	bottom: -8px;
-	left: -8px;
-}
-button.swiper-pagination-bullet-active{
-	opacity: 1;
-	background-color: #5b8cff;
-	transform: scale(1.4);
-}
-/* 이전/다음 화살표 아이콘 대비 (비텍스트 3:1 이상) */
-#wrap .slide-button-next svg,
-#wrap .slide-button-prev svg{
-	fill: rgba(255, 255, 255, 0.7);
-}
-#wrap .slide-button-next:hover svg,
-#wrap .slide-button-prev:hover svg,
-#wrap .slide-button-next:focus-visible svg,
-#wrap .slide-button-prev:focus-visible svg{
-	fill: #fff;
 }
 
 /* ---------------------------------------------------------
