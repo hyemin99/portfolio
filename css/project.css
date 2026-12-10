@@ -53,7 +53,7 @@
 /* 프로젝트 커먼 content common */
 .content-num{
     font-size: 18px;
-    color: blue;
+    color: var(--color-point-deep);
     font-weight: 800;
 }
 .content-name{
@@ -69,13 +69,13 @@
 }
 .content-info> li{
     margin-top: 10px;
-    color: rgba(255, 255, 255, 0.8);
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
     font-size: 14px;
 }
 .content-info span{
     text-transform: uppercase;
     margin-right: 20px;
-    color: rgba(255, 255, 255, 0.6);
+    color: color-mix(in srgb, var(--color-text) 60%, transparent);
 }
 
 

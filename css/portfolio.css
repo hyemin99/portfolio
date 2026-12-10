@@ -25,7 +25,7 @@
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: rgba(255, 255, 255, 0.7);
+    color: color-mix(in srgb, var(--color-text) 70%, transparent);
 }
 .project-info .slide-num b{
     color: var(--color-point);
@@ -63,7 +63,7 @@
     border-radius: 0;
     background: none;
     opacity: 1;
-    color: rgba(255, 255, 255, 0.7);
+    color: color-mix(in srgb, var(--color-text) 70%, transparent);
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -82,11 +82,11 @@
     font-size: 15px;
 }
 .slide-controls .swiper-pagination-bullet:hover{
-    color: #fff;
+    color: var(--color-text);
 }
 .slide-controls .swiper-pagination-bullet-active{
     border-top-color: var(--color-point);
-    color: #fff;
+    color: var(--color-text);
 }
 .slide-controls .swiper-pagination-bullet-active .bullet-label{
     font-weight: 700;
@@ -109,14 +109,14 @@
     border: 1px solid rgba(255, 255, 255, 0.7);
     border-radius: 50%;
     background: color-mix(in srgb, var(--color-bg) 40%, transparent);
-    color: #fff;
+    color: var(--color-text);
     cursor: pointer;
     transition: background-color 0.3s, border-color 0.3s;
 }
 .slide-ctrl-btn svg{
     width: 20px;
     height: 20px;
-    fill: #fff;
+    fill: var(--color-text);
 }
 .slide-ctrl-btn:hover{
     border-color: #fff;
@@ -148,7 +148,7 @@
 /* 슬라이드 텍스트 그룹 ***************************/
 .project-info{
     position: absolute;
-    color: #fff;
+    color: var(--color-text);
     top: 50%;
     left: 50%;
     transform: translate(0, -50%);
@@ -171,7 +171,7 @@
 .project-txt{
     margin-top: 4%;
     font-size: 16px;
-    color: rgba(255, 255, 255, 0.7);
+    color: color-mix(in srgb, var(--color-text) 70%, transparent);
     line-height: 2;
 }
 .go-page{
@@ -372,7 +372,7 @@
     overflow: hidden;
 }
 .my-info{
-    color: #fff;
+    color: var(--color-text);
     background-color: var(--color-bg);
     overflow: hidden;
     z-index: 2;
@@ -388,11 +388,11 @@
 }
 /* 아이콘 공통 */
 .sns-icons svg{
-    fill: rgba(255, 255, 255, 0.5);
+    fill: color-mix(in srgb, var(--color-text) 50%, transparent);
     transition: 0.3s ease;
 }
 .sns-icons a:hover> svg{
-    fill: #fff;
+    fill: var(--color-text);
     transition: 0.6s ease;
 } 
 /* 가로형 */
@@ -430,7 +430,7 @@
     margin-top: 6vh;
     padding: 6vh 0;
     background-color: var(--color-bg-section);
-    color: #fff;
+    color: var(--color-text);
 }
 /* 상세페이지 버튼 */
 .ability-btn .go-page{
@@ -459,7 +459,7 @@
     margin-top: 30px;
 }
 .ability-tit{
-    color: #fff;
+    color: var(--color-text);
     font-weight: 700;
     font-size: 16px;
     text-transform: uppercase;
@@ -467,7 +467,7 @@
 .ability-txt{
     margin-top: 10px;
     font-size: 14px;
-    color: #aaa;
+    color: var(--color-text-sub);
 }
 /* ----------------------------------- */
 #project{
@@ -542,7 +542,7 @@
     width: 90%;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    color: #fff;
+    color: var(--color-text);
     text-align: center;
 }
 .hover-box span{
@@ -557,7 +557,7 @@
     margin-top: 15px;
     width: 40px;
     height: 40px;
-    fill: #fff;
+    fill: var(--color-text);
     transform: translateX(-20px);
     transition: 0.3s ease;
 }
@@ -572,7 +572,7 @@
 
 /* ----------------------------------- */
 #clock{
-    color: #fff;
+    color: var(--color-text);
     margin-top: 20px;
     font-weight: 800;
     font-size: 20px;
@@ -597,7 +597,7 @@
 }
 .contact-li{
     display: block;
-    color: #fff;
+    color: var(--color-text);
     font-size: 3vw;
     font-weight: 700;
 }

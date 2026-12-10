@@ -23,7 +23,7 @@
 	z-index: 10000;
 	padding: 12px 20px;
 	background: #fff;
-	color: #000;
+	color: var(--color-text-inverse);
 	font-size: 16px;
 	font-weight: 700;
 	border-radius: 0 0 8px 8px;
@@ -77,7 +77,7 @@
 .site-btn:focus-visible,
 .resume-btn:focus-visible{
 	background-color: var(--color-point-deep);
-	color: #fff;
+	color: var(--color-text);
 }
 .side-nav > a:focus-visible::after,
 .header-nav > li a:focus-visible::after{
@@ -107,7 +107,7 @@
 	color: var(--color-point);
 }
 .footer-right{
-	color: rgba(255, 255, 255, 0.7);
+	color: color-mix(in srgb, var(--color-text) 70%, transparent);
 }
 
 /* ---------------------------------------------------------
