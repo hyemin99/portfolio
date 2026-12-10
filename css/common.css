@@ -1,8 +1,24 @@
+/* ==========================================================
+   컬러 설정 — 배경·포인트 컬러는 여기서만 바꾸면 전체에 적용됩니다
+   ========================================================== */
+:root{
+	/* 포인트 컬러 */
+	--color-point: #5b8cff;       /* 강조 글자, 밑줄, 버튼 hover 배경 */
+	--color-point-deep: #0000ff;  /* 반투명 hover 오버레이, 키보드 포커스 배경 */
+
+	/* 배경 컬러 */
+	--color-bg: #000;             /* 페이지 기본 배경, 사이드메뉴, 푸터, 하단 내비 (헤더·딤 배경도 이 색 기준) */
+	--color-bg-section: #151515;  /* 스킬·능력치 섹션 */
+	--color-bg-card: #222;        /* 프로젝트 카드, 사이트·이력서 버튼, 스킬 그래프 */
+	--color-bg-button: #333;      /* 페이지 이동(go-page) 버튼 */
+	--color-bg-vips: #444;        /* 빕스 상세페이지 배경 */
+}
+
 body{
 	font-family: 'Nanum Gothic', sans-serif;
 	font-weight: 400;
 	font-size: 0.75em;
-	background: black;
+	background: var(--color-bg);
 	color: #fff;
 	min-height: 100vh;
 	min-height: 100dvh;
@@ -42,7 +58,7 @@ svg{
     text-transform: uppercase;
     font-weight: 800;
     font-size: 20px;
-    color: #5b8cff;
+    color: var(--color-point);
     /* point */
 	margin-bottom: 1vh;
 	margin-right: 20px;
@@ -92,7 +108,7 @@ svg{
 }
 /* ---------------------------------------- */
 #wrap{
-	background: black;
+	background: var(--color-bg);
 	overflow: hidden;
 }
 header{
@@ -107,7 +123,7 @@ header{
 	backdrop-filter: blur(4px);
 }
 header.is-scrolled{
-	background-color: rgba(0, 0, 0, 0.6);
+	background-color: color-mix(in srgb, var(--color-bg) 60%, transparent);
 	border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 header a{
@@ -149,7 +165,7 @@ header a{
 	transform: translateX(-50%);
 	width: 0;
 	height: 2px;
-	background-color: #5b8cff;
+	background-color: var(--color-point);
 	/* point */
 	opacity: 0;
 	transition: 0.4s;
@@ -159,7 +175,7 @@ header a{
 	transition: 0.6s ease;
 }
 .header-nav > li a:hover::after{
-	background-color: #5b8cff;
+	background-color: var(--color-point);
 	width: 100%;
 	transition: 0.6s ease;
 	opacity: 1;
@@ -289,12 +305,12 @@ header a{
 	width: 100%;
 	height: 100%;
 	z-index: 999;
-	background-color: rgba(0, 0, 0, 0.7);
+	background-color: color-mix(in srgb, var(--color-bg) 70%, transparent);
 }
 .sidemenu{
 	position: fixed;
 	min-width: 300px;
-	background: #000;
+	background: var(--color-bg);
 	height: 100%;
 	width: 40%;
 	top: 0;
@@ -312,7 +328,7 @@ header a{
 	margin-bottom: 4vh;
 }
 .side-nav > span{
-	color: #5b8cff;
+	color: var(--color-point);
 	font-size: 16px;
 	margin-right: 2vh;
 	font-weight: 800;
@@ -334,7 +350,7 @@ header a{
 	left: 0;
 	width: 0;
 	height: 3px;
-	background-color: rgba(0, 0, 255, 0.5);
+	background-color: color-mix(in srgb, var(--color-point-deep) 50%, transparent);
 	transition: 0.3s ease;
 }
 .side-nav > a:hover::after{
@@ -403,7 +419,7 @@ header a{
 /* 색 백그라운드 */
 .go-page{
 	display: block;
-	background-color: #333;
+	background-color: var(--color-bg-button);
 	border-radius: 50px;
 	color:  rgba(255, 255, 255, 0.6);
 	line-height: 40px;
@@ -413,7 +429,7 @@ header a{
 	text-transform: uppercase;
 }
 .go-page:hover{
-	background-color: #5b8cff;
+	background-color: var(--color-point);
 	color: #fff;
 	transition: 0.5s ease;
 }
@@ -495,7 +511,7 @@ footer{
 	margin-top: 100px;
 	width: 100%;
 	padding: 2vh 0;
-	background-color: #000;
+	background-color: var(--color-bg);
 	border-top: solid 1px rgba(255, 255, 255, 0.1);
 	line-height: 30px;
 }

@@ -28,12 +28,12 @@
     transform: translate(-50%, -50%);
     top: 50%;
     left: 50%;
-    background-color: rgba(0, 0, 255, 0.4);
+    background-color: color-mix(in srgb, var(--color-point-deep) 40%, transparent);
     transition: 0.3s ease;
     z-index: -1;
 }
 .content-img:hover::before{
-    background-color: #5b8cff;
+    background-color: var(--color-point);
     transition: 0.6s ease;
 }
 .content-img img{
