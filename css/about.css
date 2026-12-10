@@ -46,7 +46,7 @@
 /* 스킬 */
 #skills{
     width: 100%;
-    background-color: #151515;
+    background-color: var(--color-bg-section);
     padding: 80px 0;
 }
 .development{
@@ -91,7 +91,7 @@
 .graph{
     height: 20px;
     margin-top: 10px;
-    background-color: #222;
+    background-color: var(--color-bg-card);
     border-radius: 10px;
     width: 100%;
 }
@@ -104,7 +104,7 @@
     line-height: 20px;
     text-align: right;
     border-radius: 10px;
-    background-color: #5b8cff;
+    background-color: var(--color-point);
 }
 .graph.stack01 span.on{
     animation: skill-ani01 2s 1 forwards;
@@ -186,7 +186,7 @@
     right: 0;
     width: 250px;
     height: 250px;
-    background-color: #5b8cff;
+    background-color: var(--color-point);
     border-radius: 100%;
     z-index: -1;
 }
@@ -204,7 +204,7 @@
     margin-right: 0;
 }
 .resume-btn{
-    background-color: #222;
+    background-color: var(--color-bg-card);
     color:  rgba(255, 255, 255, 0.6);
     display: block;
     line-height: 40px;
@@ -214,7 +214,7 @@
 }
 .resume-btn:hover{
     color: #fff;
-    background-color: #5b8cff;
+    background-color: var(--color-point);
 	transition: 0.5s ease;
 }
 .resume-btn svg{

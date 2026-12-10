@@ -71,12 +71,12 @@
 	left: 0;
 }
 .content-img:focus-visible::before{
-	background-color: blue;
+	background-color: var(--color-point-deep);
 }
 .go-page:focus-visible,
 .site-btn:focus-visible,
 .resume-btn:focus-visible{
-	background-color: blue;
+	background-color: var(--color-point-deep);
 	color: #fff;
 }
 .side-nav > a:focus-visible::after,
@@ -104,7 +104,7 @@
 .side-nav > span,
 .main-info .content-info span,
 #sub-page-tit span{
-	color: #5b8cff;
+	color: var(--color-point);
 }
 .footer-right{
 	color: rgba(255, 255, 255, 0.7);
