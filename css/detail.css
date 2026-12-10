@@ -1,0 +1,350 @@
+/* ==========================================================
+   상세페이지 디자인 모음 (detail.html)
+   ========================================================== */
+
+/* ---------- 탭 ---------- */
+.detail-gallery{
+	margin-top: 8vh;
+}
+.detail-tabs{
+	display: flex;
+	gap: 40px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.detail-tab{
+	position: relative;
+	padding: 0 0 18px;
+	background: none;
+	border: 0;
+	font-family: inherit;
+	font-size: 20px;
+	font-weight: 800;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.4);
+	cursor: pointer;
+	transition: color 0.3s ease;
+}
+.detail-tab::after{
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: -1px;
+	width: 0;
+	height: 3px;
+	background-color: #5b8cff;
+	transition: width 0.4s ease;
+}
+.detail-tab:hover{
+	color: rgba(255, 255, 255, 0.75);
+}
+.detail-tab[aria-selected="true"]{
+	color: #fff;
+}
+.detail-tab[aria-selected="true"]::after{
+	width: 100%;
+}
+.tab-count{
+	margin-left: 6px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #5b8cff;
+	vertical-align: top;
+}
+
+/* ---------- 썸네일 목록 ---------- */
+.detail-panel{
+	padding-top: 50px;
+}
+.detail-panel:focus-visible{
+	outline-offset: 8px;
+}
+.detail-list{
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 50px 28px;
+}
+.detail-item{
+	opacity: 0;
+	transform: translateY(30px);
+	animation: detail-in 0.6s ease forwards;
+}
+/* 순서대로 하나씩 나타나기 */
+.detail-item:nth-child(2){ animation-delay: 0.06s; }
+.detail-item:nth-child(3){ animation-delay: 0.12s; }
+.detail-item:nth-child(4){ animation-delay: 0.18s; }
+.detail-item:nth-child(5){ animation-delay: 0.24s; }
+.detail-item:nth-child(6){ animation-delay: 0.30s; }
+.detail-item:nth-child(7){ animation-delay: 0.36s; }
+.detail-item:nth-child(n+8){ animation-delay: 0.42s; }
+@keyframes detail-in{
+	to{ opacity: 1; transform: translateY(0); }
+}
+
+.detail-thumb{
+	display: block;
+	width: 100%;
+	padding: 0;
+	background: none;
+	border: 0;
+	font-family: inherit;
+	color: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+.thumb-img{
+	position: relative;
+	display: block;
+	aspect-ratio: 3 / 10;   /* 긴 썸네일 비율 (가로 3 : 세로 10) */
+	overflow: hidden;
+	background-color: #151515;
+}
+.thumb-img img{
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 0%;
+	/* 마우스를 올리면 상세페이지를 위에서 아래로 훑어 보여줌 */
+	transition: object-position 4s ease-in-out, transform 0.6s ease;
+}
+.thumb-img::after{
+	content: 'VIEW';
+	position: absolute;
+	left: 50%;
+	bottom: 24px;
+	transform: translate(-50%, 10px);
+	padding: 0 22px;
+	line-height: 36px;
+	border-radius: 50px;
+	background-color: #5b8cff;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 2px;
+	opacity: 0;
+	transition: 0.4s ease;
+}
+.detail-thumb:hover .thumb-img img,
+.detail-thumb:focus-visible .thumb-img img{
+	object-position: 50% 100%;
+}
+.detail-thumb:hover .thumb-img::after,
+.detail-thumb:focus-visible .thumb-img::after{
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+.thumb-info{
+	display: block;
+	margin-top: 16px;
+}
+.thumb-name{
+	display: block;
+	font-size: 16px;
+	font-weight: 800;
+	color: #fff;
+	transition: color 0.3s ease;
+}
+.detail-thumb:hover .thumb-name{
+	color: #5b8cff;
+}
+.thumb-desc{
+	display: block;
+	margin-top: 6px;
+	font-size: 13px;
+	color: #aaa;
+}
+
+/* ---------- 뷰어 (전체 상세페이지) ---------- */
+body.viewer-open{
+	overflow: hidden;
+}
+.viewer{
+	position: fixed;
+	inset: 0;
+	z-index: 10001;   /* 햄버거 메뉴(9999)보다 위 */
+	display: flex;
+	flex-direction: column;
+	background-color: #0a0a0a;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+.viewer.is-visible{
+	opacity: 1;
+}
+.viewer[hidden]{
+	display: none;
+}
+.viewer-bar{
+	position: relative;
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 16px 4%;
+	background-color: #000;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.viewer-info{
+	display: flex;
+	align-items: baseline;
+	gap: 16px;
+	min-width: 0;
+}
+.viewer-count{
+	font-size: 14px;
+	font-weight: 800;
+	color: #5b8cff;
+	white-space: nowrap;
+}
+.viewer-title{
+	font-size: 18px;
+	font-weight: 800;
+	color: #fff;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.viewer-desc{
+	font-size: 13px;
+	color: #aaa;
+	white-space: nowrap;
+}
+.viewer-ctrl{
+	display: flex;
+	gap: 8px;
+	flex: none;
+}
+.viewer-btn{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 50%;
+	background: none;
+	cursor: pointer;
+	transition: 0.3s ease;
+}
+.viewer-btn svg{
+	fill: #fff;
+}
+.viewer-btn:hover{
+	background-color: #5b8cff;
+	border-color: #5b8cff;
+}
+.viewer-btn:disabled{
+	opacity: 0.25;
+	cursor: default;
+}
+.viewer-btn:disabled:hover{
+	background: none;
+	border-color: rgba(255, 255, 255, 0.25);
+}
+/* 스크롤 진행 막대 */
+.viewer-progress{
+	position: absolute;
+	left: 0;
+	bottom: -1px;
+	width: 100%;
+	height: 2px;
+}
+.viewer-progress span{
+	display: block;
+	width: 100%;
+	height: 100%;
+	background-color: #5b8cff;
+	transform: scaleX(0);
+	transform-origin: left;
+}
+.viewer-scroll{
+	flex: 1;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+.viewer-scroll:focus-visible{
+	outline-offset: -3px;
+}
+.viewer-body{
+	width: 100%;
+	max-width: 860px;    /* 상세페이지 원본 가로폭 */
+	margin: 0 auto;
+	padding: 40px 0 0;
+}
+.viewer-body img{
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.viewer-end{
+	display: flex;
+	justify-content: center;
+	padding: 60px 0 80px;
+}
+.viewer-end[hidden]{
+	display: none;
+}
+.viewer-end .go-page{
+	border: 0;
+	font-family: inherit;
+	font-size: inherit;
+	cursor: pointer;
+}
+
+/* ---------- 반응형 ---------- */
+@media all and (max-width: 1200px){
+	.detail-list{
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+@media all and (max-width: 768px){
+	.detail-gallery{
+		margin-top: 5vh;
+	}
+	.detail-tabs{
+		gap: 28px;
+	}
+	.detail-tab{
+		font-size: 17px;
+	}
+	.detail-list{
+		grid-template-columns: repeat(2, 1fr);
+		gap: 36px 16px;
+	}
+	.viewer-desc{
+		display: none;
+	}
+	.viewer-body{
+		padding-top: 0;
+	}
+}
+@media all and (max-width: 480px){
+	.viewer-bar{
+		padding: 12px 16px;
+	}
+	.viewer-info{
+		flex-direction: column;
+		gap: 2px;
+	}
+	.viewer-title{
+		font-size: 15px;
+	}
+	.viewer-btn{
+		width: 38px;
+		height: 38px;
+	}
+}
+
+/* 움직임 줄이기 설정을 켠 사용자는 애니메이션 생략 */
+@media (prefers-reduced-motion: reduce){
+	.detail-item{
+		opacity: 1;
+		transform: none;
+		animation: none;
+	}
+	.thumb-img img,
+	.viewer{
+		transition: none;
+	}
+}
