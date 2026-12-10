@@ -8,7 +8,7 @@
     display: block;
 }
 .comment{
-    color: rgba(255, 255, 255, 0.7);
+    color: color-mix(in srgb, var(--color-text) 70%, transparent);
     font-weight: 400;
     line-height: 1.7;
     font-size: 16px;
@@ -72,23 +72,23 @@
 }
 .project-arrow a{
     display: block;
-    color: rgba(255, 255, 255, 0.75);
+    color: color-mix(in srgb, var(--color-text) 75%, transparent);
     text-transform: uppercase;
     transition: 0.3s ease;
 }
 .project-arrow a svg{
     display: block;
-    fill: rgba(255, 255, 255, 0.75);
+    fill: color-mix(in srgb, var(--color-text) 75%, transparent);
     width: 30px;
     height: 30px;
     transition: 0.3s ease;
 }
 .project-arrow a:hover{
-    color: #fff;
+    color: var(--color-text);
     transition: 0.6s ease;
 }
 .project-arrow a:hover > svg{
-    fill: #fff;
+    fill: var(--color-text);
     transition: 0.6s ease;
 }
 /* 텍스트 공통 */
@@ -105,7 +105,7 @@
 .content-info> li{
     float: left;
     margin-right: 20px ;
-    color: rgba(255, 255, 255, 0.8);
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
     font-size: 14px;
 }
 .content-info span{
@@ -133,7 +133,7 @@
 }
 .site-btn{
     background-color: var(--color-bg-card);
-    color:  rgba(255, 255, 255, 0.6);
+    color:  color-mix(in srgb, var(--color-text) 60%, transparent);
     display: block;
     line-height: 40px;
     text-align: center;
@@ -141,22 +141,22 @@
     font-size: 14px;
 }
 .site-btn:hover{
-    color: #fff;
+    color: var(--color-text);
     background-color: var(--color-point);
 	transition: 0.5s ease;
 }
 .site-btn svg{
-	fill: #aaa;
+	fill: var(--color-text-sub);
 	transform: translateX(0);
 	margin-left: 10px;
 	transition: 0.3s ease;
 }
 .site-btn:hover svg{
-    fill: #fff;
+    fill: var(--color-text);
 	transition: 0.5s ease;
 }
 .site-arr:hover svg{
-	fill: #fff;
+	fill: var(--color-text);
 	transform: translateX(14px);
 	transition: 0.5s ease;
 }
@@ -246,7 +246,7 @@
     background-color: var(--color-point);
 }
 #bottom-nav a{
-    color: rgba(255, 255, 255, 0.8);
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
     transition: 0.3s ease;
     line-height: 65px;
     height: 65px;
@@ -255,17 +255,17 @@
     text-transform: uppercase;
 }
 #bottom-nav svg{
-    fill: rgba(255, 255, 255, 0.8);
+    fill: color-mix(in srgb, var(--color-text) 80%, transparent);
     transition: 0.3s ease;
     margin: 0 5px;
     display: inline-block;
 }
 #bottom-nav a:hover{
-    color: #fff;
+    color: var(--color-text);
     transition: 0.6s ease;
 }
 #bottom-nav a:hover >svg{
-    fill: #fff;
+    fill: var(--color-text);
     transition: 0.6s ease;
 }
 /* 미디어 쿼리 */

@@ -12,6 +12,12 @@
 	--color-bg-card: #222;        /* 프로젝트 카드, 사이트·이력서 버튼, 스킬 그래프 */
 	--color-bg-button: #333;      /* 페이지 이동(go-page) 버튼 */
 	--color-bg-vips: #444;        /* 빕스 상세페이지 배경 */
+
+	/* 글자 컬러 (아이콘 색 포함) */
+	--color-text: #fff;           /* 기본 글자·아이콘 (흐린 글자도 이 색의 투명도로 표현) */
+	--color-text-sub: #aaa;       /* 보조 글자, 버튼 화살표 아이콘 */
+	--color-text-muted: #999;     /* 스킬 이름 */
+	--color-text-inverse: #000;   /* 밝은 배경 위 글자 (본문 바로가기 링크) */
 }
 
 body{
@@ -19,7 +25,7 @@ body{
 	font-weight: 400;
 	font-size: 0.75em;
 	background: var(--color-bg);
-	color: #fff;
+	color: var(--color-text);
 	min-height: 100vh;
 	min-height: 100dvh;
 }
@@ -48,7 +54,7 @@ svg{
 }
 /* page common */
 .tit-name{
-    color: #fff;
+    color: var(--color-text);
     font-weight: 800;
     margin-top: 10px;
     font-size: 6.38vw;
@@ -66,7 +72,7 @@ svg{
 }
 .txt{
     margin-top: 1vh;
-    color: rgba(255, 255, 255, 0.9);
+    color: color-mix(in srgb, var(--color-text) 90%, transparent);
     font-weight: 400;
     line-height: 1.7;
     font-size: 16px !important;
@@ -127,7 +133,7 @@ header.is-scrolled{
 	border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 header a{
-	color: #fff;
+	color: var(--color-text);
 	line-height: 70px;
 }
 .header-wrap{
@@ -140,7 +146,7 @@ header a{
 	font-weight: 800;
 	font-size: 18px;
 	letter-spacing: 5px;
-	color: #fff;
+	color: var(--color-text);
 }
 .header-nav{
 	float: right;
@@ -154,7 +160,7 @@ header a{
 	position: relative;
 	font-size: 14px;
 	font-weight: 600;
-	color: rgba(255, 255, 255, 0.75);
+	color: color-mix(in srgb, var(--color-text) 75%, transparent);
 	transition: 0.4s;
 }
 .header-nav > li a::after{
@@ -171,7 +177,7 @@ header a{
 	transition: 0.4s;
 }
 .header-nav > li a:hover{
-	color: #fff;
+	color: var(--color-text);
 	transition: 0.6s ease;
 }
 .header-nav > li a:hover::after{
@@ -334,13 +340,13 @@ header a{
 	font-weight: 800;
 }
 .side-nav > a{
-	color: rgba(255, 255, 255, 0.6);
+	color: color-mix(in srgb, var(--color-text) 60%, transparent);
 	font-size: 30px;
 	transition: 0.3s ease;
 	position: relative;
 }
 .side-nav > a:hover{
-	color: #fff;
+	color: var(--color-text);
 	transition: 0.6s ease;
 }
 .side-nav > a::after{
@@ -359,7 +365,7 @@ header a{
 }
 /* 현재 페이지 표시 (마크업의 aria-current 기준 - 페이지마다 따로 스타일을 쓰지 않아도 됨) */
 .header-nav > li > a[aria-current]{
-	color: #fff;
+	color: var(--color-text);
 }
 .header-nav > li > a[aria-current]::after{
 	opacity: 1;
@@ -375,7 +381,7 @@ header a{
 	}
 }
 .side-nav > a[aria-current]{
-	color: #fff;
+	color: var(--color-text);
 }
 .side-nav > a[aria-current]::after{
 	width: 100%;
@@ -383,7 +389,7 @@ header a{
 /* 밑 이름 및 인포 */
 .side-info{
 	margin-top: 10vh;
-	color: #fff;
+	color: var(--color-text);
 	font-size: 18px;
 	letter-spacing: 1px;
 }
@@ -392,12 +398,12 @@ header a{
 }
 .side-contact a{
 	font-size: 14px;
-	color: rgba(255, 255, 255, 0.75);
+	color: color-mix(in srgb, var(--color-text) 75%, transparent);
 	transition: 0.3s ease;
 	line-height: 1.5;
 }
 .side-contact a:hover{
-	color: #fff;
+	color: var(--color-text);
 	transition: 0.6s ease;
 }
 .side-sns{
@@ -409,11 +415,11 @@ header a{
 	margin-right: 20px;
 }
 .side-sns svg{
-    fill: rgba(255, 255, 255, 0.5);
+    fill: color-mix(in srgb, var(--color-text) 50%, transparent);
     transition: 0.3s ease;
 }
 .side-sns a:hover> svg{
-    fill: #fff;
+    fill: var(--color-text);
     transition: 0.6s ease;
 } 
 /* 색 백그라운드 */
@@ -421,7 +427,7 @@ header a{
 	display: block;
 	background-color: var(--color-bg-button);
 	border-radius: 50px;
-	color:  rgba(255, 255, 255, 0.6);
+	color:  color-mix(in srgb, var(--color-text) 60%, transparent);
 	line-height: 40px;
 	text-align: center;
 	width: 200px;
@@ -430,17 +436,17 @@ header a{
 }
 .go-page:hover{
 	background-color: var(--color-point);
-	color: #fff;
+	color: var(--color-text);
 	transition: 0.5s ease;
 }
 .go-page svg{
-	fill: #aaa;
+	fill: var(--color-text-sub);
 	transform: translateX(0);
 	margin-left: 10px;
 	transition: 0.3s ease;
 }
 .go-page:hover svg{
-	fill: #fff;
+	fill: var(--color-text);
 	transform: translateX(14px);
 	transition: 0.5s ease;
 }
@@ -450,7 +456,7 @@ header a{
 	position: fixed;
 	right: -60px;
 	bottom: -110px;
-	color: #fff;
+	color: var(--color-text);
 	transform: rotate(-90deg);
 	transform-origin: left bottom;
 	overflow: hidden;
@@ -500,11 +506,11 @@ header a{
 	cursor: pointer;
 }
 .top-btn svg{
-	fill: rgba(255, 255, 255, 0.5);
+	fill: color-mix(in srgb, var(--color-text) 50%, transparent);
 	transition: fill 0.3s ease;
 }
 .top-btn svg:hover{
-	fill: #fff;
+	fill: var(--color-text);
 	transition: fill 0.6s ease;
 }
 footer{
@@ -525,17 +531,17 @@ footer{
 	float: right;
 	text-align: right;
 	font-size: 12px;
-	color: rgba(255, 255, 255, 0.4);
+	color: color-mix(in srgb, var(--color-text) 40%, transparent);
 }
 footer a{
 	margin-right: 20px;
-	color: rgba(255, 255, 255, 0.65);
+	color: color-mix(in srgb, var(--color-text) 65%, transparent);
 	transition: 0.5s ease;
 	line-height: 1.7;
 	font-size: 14px;
 }
 footer a:hover{
-	color: #fff;
+	color: var(--color-text);
 }
 
 /* 서브 페이지 애니메이션 sub page ani */
@@ -550,12 +556,12 @@ footer a:hover{
 	transform: translateY(-50%);
 	width: fit-content;
 	display: table;
-	color: #fff;
+	color: var(--color-text);
 }
 #sub-page-tit span {
     display: inline-block;
     font-size: 7vw;
-	color: blue;
+	color: var(--color-point-deep);
 	font-weight: 800;
     text-transform: uppercase;
     position: relative;

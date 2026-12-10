@@ -6,7 +6,7 @@
     letter-spacing: 1.2vw;
 }
 .sub-tit-name > span{
-    color: #fff;
+    color: var(--color-text);
     margin-left: 10px;
     font-weight: 700;
 }
@@ -84,7 +84,7 @@
 .skill-name > p{
     font-size: 14px;
     text-transform: uppercase;
-    color: #999;
+    color: var(--color-text-muted);
     font-weight: 800;
 }
 /* 스킬 그래프 */
@@ -126,27 +126,27 @@
 }
 @keyframes skill-ani01{
     0%{ width: 0;color: transparent;} 
-    100%{ width: 98%; color: #fff;}
+    100%{ width: 98%; color: var(--color-text);}
 }
 @keyframes skill-ani02{
     0%{ width: 0;color: transparent;} 
-    100%{ width: 80%; color: #fff;}
+    100%{ width: 80%; color: var(--color-text);}
 }
 @keyframes skill-ani03{
     0%{ width: 0;color: transparent;} 
-    100%{ width: 92%; color: #fff;}
+    100%{ width: 92%; color: var(--color-text);}
 }
 @keyframes skill-ani04{
     0%{ width: 0;color: transparent;} 
-    100%{ width: 90%; color: #fff;}
+    100%{ width: 90%; color: var(--color-text);}
 }
 @keyframes skill-ani05{
     0%{ width: 0;color: transparent;} 
-    100%{ width: 75%; color: #fff;}
+    100%{ width: 75%; color: var(--color-text);}
 }
 @keyframes skill-ani06{
     0%{ width: 0;color: transparent;} 
-    100%{ width: 68%; color: #fff;}
+    100%{ width: 68%; color: var(--color-text);}
 }
 /* 팅크 htink */
 .think-container{
@@ -166,7 +166,7 @@
 }
 .think-left .txt{
     margin-top: 15px;
-    color: rgba(255, 255, 255, 0.75);
+    color: color-mix(in srgb, var(--color-text) 75%, transparent);
 }
 .think-right{
     float: right;
@@ -205,7 +205,7 @@
 }
 .resume-btn{
     background-color: var(--color-bg-card);
-    color:  rgba(255, 255, 255, 0.6);
+    color:  color-mix(in srgb, var(--color-text) 60%, transparent);
     display: block;
     line-height: 40px;
     text-align: center;
@@ -213,22 +213,22 @@
     font-size: 14px;
 }
 .resume-btn:hover{
-    color: #fff;
+    color: var(--color-text);
     background-color: var(--color-point);
 	transition: 0.5s ease;
 }
 .resume-btn svg{
-	fill: #aaa;
+	fill: var(--color-text-sub);
 	transform: translateX(0);
 	margin-left: 10px;
 	transition: 0.3s ease;
 }
 .resume-btn:hover svg{
-    fill: #fff;
+    fill: var(--color-text);
 	transition: 0.5s ease;
 }
 .resume-arr:hover svg{
-	fill: #fff;
+	fill: var(--color-text);
 	transform: translateX(14px);
 	transition: 0.5s ease;
 }
