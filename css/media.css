@@ -220,14 +220,17 @@
 		width: 100%;
 		text-align: center;
 	}
-	/* 슬라이드 이미지*/
+	/* 슬라이드 이미지: 아래 텍스트(01 / 03)와 겹치지 않도록 살짝 위로 */
 	.img-right{
 		width: 52vh;
 		width: 52svh;
 	}
-	/* 슬라이드 텍스트 */
+	.img-right img{
+		top: 39%;
+	}
+	/* 슬라이드 텍스트: 살짝 아래로 (하단 컨트롤과는 여유 유지) */
 	.project-info{
-		bottom: 20%;
+		bottom: 17%;
 	}
 	.project-txt{
 		display: none;
@@ -309,7 +312,7 @@
 		padding: 0 5%;
 	}
 	.img-right img{
-		top: 42%;
+		top: 36%;
 	}
 	.ability-content li{
 		width: 100%;
