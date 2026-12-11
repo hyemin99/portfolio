@@ -51,6 +51,7 @@
 .project-arrow a:focus-visible,
 .hover-box:focus-visible,
 .go-page:focus-visible,
+.all-project:focus-visible,
 .resume-btn:focus-visible,
 .contact-container a:focus-visible,
 .side-sns a:focus-visible,
@@ -73,6 +74,7 @@
 	background-color: blue;
 }
 .go-page:focus-visible,
+.all-project:focus-visible,
 .resume-btn:focus-visible{
 	background-color: blue;
 	color: #fff;

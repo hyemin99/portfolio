@@ -570,68 +570,50 @@ footer a:hover{
     }
 }
 
-/* 프로젝트 모음 페이지 하단: 이전 / 다음 프로젝트 (detail · print · marketing) */
+/* 프로젝트 모음 페이지 하단: 전체 프로젝트 바로가기 (detail · print · marketing) */
 .project-nav{
 	display: flex;
-	justify-content: space-between;
-	gap: 24px;
-	margin-top: 140px;
-	padding-top: 40px;
+	justify-content: center;
+	margin-top: 120px;
+	padding-top: 60px;
 	border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
-.pnav-link{
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	color: #fff;
-}
-.pnav-next{
-	align-items: flex-end;
-	text-align: right;
-}
-.pnav-label{
+.all-project{
 	display: inline-flex;
 	align-items: center;
-	gap: 10px;
-	font-size: 14px;
+	justify-content: center;
+	gap: 12px;
+	width: 260px;
+	line-height: 52px;
+	border-radius: 50px;
+	background-color: #333;
+	color: rgba(255, 255, 255, 0.75);
+	font-size: 15px;
 	font-weight: 800;
-	letter-spacing: 2px;
+	letter-spacing: 1px;
 	text-transform: uppercase;
-	color: #aaa;
-	transition: color 0.3s ease;
+	transition: 0.3s ease;
 }
-.pnav-label svg{
-	fill: currentColor;
+.all-project svg{
+	stroke: currentColor;
 	transition: transform 0.3s ease;
 }
-.pnav-name{
-	font-size: 22px;
-	font-weight: 800;
-	transition: color 0.3s ease;
+.all-project:hover,
+.all-project:focus-visible{
+	background-color: #5b8cff;
+	color: #fff;
 }
-.pnav-name b{
-	margin-right: 10px;
-	color: #5b8cff;
-}
-.pnav-link:hover .pnav-label,
-.pnav-link:hover .pnav-name{
-	color: #5b8cff;
-}
-.pnav-prev:hover svg{
-	transform: translateX(-8px);
-}
-.pnav-next:hover svg{
-	transform: translateX(8px);
+.all-project:hover svg{
+	transform: rotate(90deg);
 }
 @media all and (max-width: 768px){
 	.project-nav{
 		margin-top: 80px;
+		padding-top: 40px;
 	}
-	.pnav-name{
-		font-size: 16px;
-	}
-	.pnav-name b{
-		display: block;
-		margin: 0 0 4px;
+	.all-project{
+		width: 220px;
+		line-height: 48px;
+		font-size: 14px;
 	}
 }
