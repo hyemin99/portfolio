@@ -226,11 +226,11 @@
 		width: 52svh;
 	}
 	.img-right img{
-		top: 39%;
+		top: 42%;
 	}
 	/* 슬라이드 텍스트: 살짝 아래로 (하단 컨트롤과는 여유 유지) */
 	.project-info{
-		bottom: 17%;
+		bottom: 18.5%;
 	}
 	.project-txt{
 		display: none;
@@ -312,7 +312,7 @@
 		padding: 0 5%;
 	}
 	.img-right img{
-		top: 36%;
+		top: 39%;
 	}
 	.ability-content li{
 		width: 100%;
@@ -340,3 +340,13 @@
 		font-size: 40px;
 	}
  }
+
+/* 세로가 짧은 휴대폰(아이폰 SE 등): 이미지와 01 / 03 번호가 겹치지 않도록 간격을 조금 더 둠 */
+@media all and (max-width:480px) and (max-height:700px) {
+	.img-right img{
+		top: 36%;
+	}
+	.project-info{
+		bottom: 17%;
+	}
+}
