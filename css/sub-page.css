@@ -38,19 +38,11 @@
     background-position: center center;
 }
 /* 메인 이미지 */
-.vips-main{
-    background: url('./../vips-img/vips-main.jpg') no-repeat center / cover;
-}
 .awesomey-main{
     background: url('./../awesome-img/awesomey-main.jpg') no-repeat center / cover;
 }
 .ssg-main{
     background: url('./../ssg-img/ssg-main.jpg') no-repeat center / cover;
-}
-/* 백그라운드 컬러 */
-.vips-bgcolor{
-    background-color: #444;
-    width: 100%;
 }
 /* 메인 아이템 */
 .main-item{
