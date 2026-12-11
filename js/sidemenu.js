@@ -1,7 +1,7 @@
 (function () {
   // 현재 페이지 표시(aria-current): 프로젝트 상세 페이지에서는 project 메뉴를 "현재 영역"으로 표시
   var file = location.pathname.split('/').pop() || 'index.html';
-  var detail = { 'detail.html': 'project.html', 'print.html': 'project.html', 'vipsrenewal.html': 'project.html', 'awesomey.html': 'project.html', 'ssg.html': 'project.html' };
+  var detail = { 'detail.html': 'project.html', 'print.html': 'project.html', 'awesomey.html': 'project.html', 'ssg.html': 'project.html' };
   function cur(href) {
     if (file === href) return ' aria-current="page"';
     if (detail[file] === href) return ' aria-current="true"';
