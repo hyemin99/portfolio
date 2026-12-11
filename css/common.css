@@ -45,11 +45,13 @@ svg{
     color: #5b8cff;
     /* point */
 	margin-bottom: 1vh;
+	margin-bottom: 1svh;
 	margin-right: 20px;
 	line-height: 1.5;
 }
 .txt{
     margin-top: 1vh;
+    margin-top: 1svh;
     color: rgba(255, 255, 255, 0.9);
     font-weight: 400;
     line-height: 1.7;
@@ -64,6 +66,7 @@ svg{
 }
 .sub-txt{
 	margin-top: 2vh;
+	margin-top: 2svh;
 	opacity: 0;
     animation: sub 4s 1 forwards;
 }
@@ -304,11 +307,13 @@ header a{
 }
 .side-nav{
 	margin-bottom: 4vh;
+	margin-bottom: 4svh;
 }
 .side-nav > span{
 	color: #5b8cff;
 	font-size: 16px;
 	margin-right: 2vh;
+	margin-right: 2svh;
 	font-weight: 800;
 }
 .side-nav > a{
@@ -361,12 +366,14 @@ header a{
 /* 밑 이름 및 인포 */
 .side-info{
 	margin-top: 10vh;
+	margin-top: 10svh;
 	color: #fff;
 	font-size: 18px;
 	letter-spacing: 1px;
 }
 .side-contact{
 	margin-top: 2vh;
+	margin-top: 2svh;
 }
 .side-contact a{
 	font-size: 14px;
@@ -381,6 +388,7 @@ header a{
 .side-sns{
 	overflow: hidden;
 	margin-top: 4vh;
+	margin-top: 4svh;
 }
 .side-sns li{
 	float: left;
@@ -489,6 +497,7 @@ footer{
 	margin-top: 100px;
 	width: 100%;
 	padding: 2vh 0;
+	padding: 2svh 0;
 	background-color: #000;
 	border-top: solid 1px rgba(255, 255, 255, 0.1);
 	line-height: 30px;
@@ -519,6 +528,7 @@ footer a:hover{
 /* 서브 페이지 애니메이션 sub page ani */
 #sub-page-tit{
 	height: 40vh;
+	height: 40svh;
 	position: relative;
 	border-bottom: solid 1px rgba(255, 255, 255, 0.1);
 }

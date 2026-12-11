@@ -3,16 +3,20 @@
     overflow: hidden;
 }
 /* ------------------ */
+/* svh: 모바일에서 스크롤로 주소창이 숨어도 변하지 않는 화면 높이 단위
+   (이 사이트의 vh 값마다 바로 아랫줄에 svh 를 함께 적음. svh 를 모르는 오래된 브라우저는 윗줄 vh 사용) */
 .slide-content{
     width: 100%;
     overflow: hidden;
     position: relative;
     z-index: 800;
     height: 100vh;
+    height: 100svh;
 }
 .swiper-container{
     width: 100%;
     height: 100vh;
+    height: 100svh;
 }
 
 /* 슬라이드 상단 페이지 넘버 (01 / 03) */
@@ -377,6 +381,7 @@
 .info-left,
 .info-right{
     margin-top: 5vh;
+    margin-top: 5svh;
     width: 45%;
 }
 .info-left{
@@ -419,12 +424,15 @@
 }
 .education{
     margin-top: 3vh;
+    margin-top: 3svh;
 }
 /* -------------------------------------- */
 .ability{
     width: 100%;
     margin-top: 6vh;
+    margin-top: 6svh;
     padding: 6vh 0;
+    padding: 6svh 0;
     background-color: #151515;
     color: #fff;
 }
@@ -476,6 +484,7 @@
     opacity: 1;
     position: absolute;
     height: 25vh;
+    height: 25svh;
     top: 50%;
     background: url('./../img/back-ainmation.png');
     background-repeat: repeat-x;
@@ -493,6 +502,7 @@
 }
 .project-list{
     margin-top: 6vh;
+    margin-top: 6svh;
     z-index: 2;
 }
 .project-list::after{
@@ -510,9 +520,11 @@
 }
 .project-list > li:nth-child(1){
     margin-top: 3vh;
+    margin-top: 3svh;
 }
 .project-list > li:nth-child(2){
     margin-top: 8vh;
+    margin-top: 8svh;
 }
 .project-list > li:nth-child(3){
     margin-right: 0;
@@ -575,6 +587,7 @@
 }
 .contact-container{
     margin-top: 5vh;
+    margin-top: 5svh;
     overflow: hidden;
 }
 .contact-left{
@@ -587,6 +600,7 @@
 }
 .contact-right > li{
     margin-bottom: 4vh;
+    margin-bottom: 4svh;
 }
 .contact-right > li:last-child{
     margin-bottom: 0;

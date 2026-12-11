@@ -29,6 +29,7 @@
 	/* 슬라이드 이미지*/
 	.img-right{
 		width: 70vh;
+		width: 70svh;
 	}
 	.img-right img{
 		top: 45%;
@@ -162,6 +163,7 @@
 	/* 어빌리티 */
 	.ability{
 		padding: 3vh 0;
+		padding: 3svh 0;
 	}
 	.ability-design{
 		display: block;
@@ -181,6 +183,7 @@
 	}
 	.project-list > li:nth-child(n){
 		margin-top: 3vh;
+		margin-top: 3svh;
 	}
 	.back-txt-ani{
 		transform: rotate(90deg);
@@ -220,6 +223,7 @@
 	/* 슬라이드 이미지*/
 	.img-right{
 		width: 52vh;
+		width: 52svh;
 	}
 	/* 슬라이드 텍스트 */
 	.project-info{
@@ -241,6 +245,7 @@
 	.info-right > div{
 		width: 100%;
 		margin-top: 3vh;
+		margin-top: 3svh;
 	}
 	.sns-icons{
 		display: none;
@@ -251,6 +256,7 @@
 	/* 어빌리티 */
 	.ability{
 		padding: 3vh 0;
+		padding: 3svh 0;
 	}
 	/* 프로젝트 */
 	.project-list > li{
@@ -259,6 +265,7 @@
 	}
 	.project-list > li:nth-child(n){
 		margin-top: 3vh;
+		margin-top: 3svh;
 	}
 	.back-txt-ani{
 		transform: rotate(90deg);
@@ -298,6 +305,7 @@
 	}
 	.img-right{
 		width: 52vh;
+		width: 52svh;
 		padding: 0 5%;
 	}
 	.img-right img{
