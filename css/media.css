@@ -210,9 +210,6 @@
 	.margin-top{
 		margin-top: 50px;
 	}
-    .margin-half{
-        margin-top: 35px;
-    }
 	footer{
 		margin-top: 50px;
 	}
@@ -295,9 +292,6 @@
 	} 
     .margin-40{
         margin-top: 20px;
-    }
-    .margin-20{
-        margin-top: 10px;
     }
 	#hamburger.on{
 		top: 13px;
