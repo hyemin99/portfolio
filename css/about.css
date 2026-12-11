@@ -366,3 +366,7 @@
         height: 150px;
     }
 }
+/* 소개 문단: 한글 단어가 줄 끝에서 쪼개지지 않게 */
+.about-txt{
+	word-break: keep-all;
+}
