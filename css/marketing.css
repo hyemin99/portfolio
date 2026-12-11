@@ -233,38 +233,6 @@ body.viewer-open{
 	animation-delay: 0.8s;
 }
 
-/* ---------- 브랜드 소개 ---------- */
-.mk-brand{
-	display: grid;
-	grid-template-columns: 1.4fr 1fr 1fr 1fr;
-	gap: 24px;
-	margin-bottom: 60px;
-	padding: 28px 32px;
-	background-color: #111;
-	border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.mk-brand dt{
-	font-size: 12px;
-	font-weight: 800;
-	letter-spacing: 1px;
-	text-transform: uppercase;
-	color: #5b8cff;
-}
-.mk-brand dd{
-	margin-top: 8px;
-	font-size: 16px;
-	font-weight: 700;
-	line-height: 1.5;
-	color: #fff;
-}
-.mk-brand dd small{
-	display: block;
-	margin-top: 2px;
-	font-size: 13px;
-	font-weight: 400;
-	color: #aaa;
-}
-
 /* ---------- 패널 ---------- */
 .mk-panel{
 	padding-top: 30px;
@@ -637,11 +605,6 @@ body.viewer-open{
 	.mk-tab{
 		font-size: 16px;
 		padding-bottom: 14px;
-	}
-	.mk-brand{
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		padding: 22px 20px;
-		margin-bottom: 40px;
 	}
 	.blog-row{
 		grid-template-columns: minmax(0, 1fr);
