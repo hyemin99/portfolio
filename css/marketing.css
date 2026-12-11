@@ -1,0 +1,702 @@
+/* ==========================================================
+   마케팅 모음 (marketing.html)
+   - 블로그(가로형 리스트) / 인스타그램(3열 피드) 탭
+   - 탭 · 페이지 버튼 · 뷰어 기본 모양은 print.css 와 같음
+   ========================================================== */
+
+/* ---------- 탭 ---------- */
+.mk-gallery{
+	margin-top: 8vh;
+}
+.mk-tabs{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 40px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.mk-tab{
+	position: relative;
+	padding: 0 0 18px;
+	background: none;
+	border: 0;
+	font-family: inherit;
+	font-size: 20px;
+	font-weight: 800;
+	color: rgba(255, 255, 255, 0.55);
+	cursor: pointer;
+	transition: color 0.3s ease;
+}
+.mk-tab::after{
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: -1px;
+	width: 0;
+	height: 3px;
+	background-color: #5b8cff;
+	transition: width 0.4s ease;
+}
+.mk-tab:hover{
+	color: rgba(255, 255, 255, 0.85);
+}
+.mk-tab[aria-selected="true"]{
+	color: #fff;
+}
+.mk-tab[aria-selected="true"]::after{
+	width: 100%;
+}
+.mk-tab .tab-count{
+	margin-left: 6px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #5b8cff;
+	vertical-align: top;
+}
+
+/* ---------- 페이지 버튼 ---------- */
+.mk-paging{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 80px;
+}
+.mk-paging[hidden]{
+	display: none;
+}
+.paging-nums{
+	display: flex;
+	gap: 4px;
+}
+.paging-btn{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 50%;
+	background: none;
+	cursor: pointer;
+	transition: 0.3s ease;
+}
+.paging-btn svg{
+	fill: #fff;
+}
+.paging-btn:hover{
+	background-color: #5b8cff;
+	border-color: #5b8cff;
+}
+.paging-btn:disabled{
+	opacity: 0.25;
+	cursor: default;
+}
+.paging-btn:disabled:hover{
+	background: none;
+	border-color: rgba(255, 255, 255, 0.25);
+}
+.paging-num{
+	position: relative;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	background: none;
+	border: 0;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 800;
+	color: #888;
+	cursor: pointer;
+	transition: color 0.3s ease;
+}
+.paging-num:hover,
+.paging-num[aria-current="page"]{
+	color: #fff;
+}
+.paging-num[aria-current="page"]::after{
+	content: '';
+	position: absolute;
+	left: 12px;
+	right: 12px;
+	bottom: 8px;
+	height: 2px;
+	background-color: #5b8cff;
+}
+
+/* ---------- 뷰어 ---------- */
+body.viewer-open{
+	overflow: hidden;
+}
+.viewer{
+	position: fixed;
+	inset: 0;
+	z-index: 10001;   /* 햄버거 메뉴(9999)보다 위 */
+	display: flex;
+	flex-direction: column;
+	background-color: #0a0a0a;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+.viewer.is-visible{
+	opacity: 1;
+}
+.viewer[hidden]{
+	display: none;
+}
+.viewer-bar{
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 16px 4%;
+	background-color: #000;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.viewer-info{
+	display: flex;
+	align-items: baseline;
+	gap: 16px;
+	min-width: 0;
+}
+.viewer-count{
+	font-size: 14px;
+	font-weight: 800;
+	color: #5b8cff;
+	white-space: nowrap;
+}
+.viewer-title{
+	font-size: 18px;
+	font-weight: 800;
+	color: #fff;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.viewer-desc{
+	font-size: 13px;
+	color: #aaa;
+	white-space: nowrap;
+}
+.viewer-ctrl{
+	display: flex;
+	gap: 8px;
+	flex: none;
+}
+.viewer-btn{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 50%;
+	background: none;
+	cursor: pointer;
+	transition: 0.3s ease;
+}
+.viewer-btn svg{
+	fill: #fff;
+}
+.viewer-btn:hover{
+	background-color: #5b8cff;
+	border-color: #5b8cff;
+}
+.viewer-btn:disabled{
+	opacity: 0.25;
+	cursor: default;
+}
+.viewer-btn:disabled:hover{
+	background: none;
+	border-color: rgba(255, 255, 255, 0.25);
+}
+.viewer-scroll{
+	flex: 1;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 40px 4% 60px;
+}
+.viewer-scroll:focus-visible{
+	outline-offset: -3px;
+}
+.mk-tab svg{
+	margin-right: 8px;
+	vertical-align: -3px;
+	stroke: currentColor;
+}
+
+/* ---------- 타이틀: MARKETING 은 9글자라 8 · 9번째 글자 순서와 작은 화면 크기를 추가 ---------- */
+#sub-page-tit span:nth-of-type(8){
+	animation-delay: 0.7s;
+}
+#sub-page-tit span:nth-of-type(9){
+	animation-delay: 0.8s;
+}
+
+/* ---------- 브랜드 소개 ---------- */
+.mk-brand{
+	display: grid;
+	grid-template-columns: 1.4fr 1fr 1fr 1fr;
+	gap: 24px;
+	margin-bottom: 60px;
+	padding: 28px 32px;
+	background-color: #111;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mk-brand dt{
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: #5b8cff;
+}
+.mk-brand dd{
+	margin-top: 8px;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.5;
+	color: #fff;
+}
+.mk-brand dd small{
+	display: block;
+	margin-top: 2px;
+	font-size: 13px;
+	font-weight: 400;
+	color: #aaa;
+}
+
+/* ---------- 패널 ---------- */
+.mk-panel{
+	padding-top: 30px;
+}
+.mk-panel:focus-visible{
+	outline-offset: 8px;
+}
+.mk-item[hidden]{
+	display: none;
+}
+.mk-item.is-in{
+	animation: mk-in 0.6s ease both;
+}
+.mk-item.is-in:nth-child(2){ animation-delay: 0.06s; }
+.mk-item.is-in:nth-child(3){ animation-delay: 0.12s; }
+.mk-item.is-in:nth-child(n+4){ animation-delay: 0.18s; }
+@keyframes mk-in{
+	from{ opacity: 0; transform: translateY(30px); }
+	to{ opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 블로그: 가로형 리스트 ---------- */
+.blog-list{
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.blog-row{
+	display: grid;
+	grid-template-columns: 340px minmax(0, 1fr);
+	gap: 40px;
+	width: 100%;
+	padding: 36px 0;
+	background: none;
+	border: 0;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	font-family: inherit;
+	color: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+.blog-thumb{
+	display: block;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	background-color: #151515;
+}
+.blog-thumb img{
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.6s ease;
+}
+.blog-row:hover .blog-thumb img,
+.blog-row:focus-visible .blog-thumb img{
+	transform: scale(1.05);
+}
+.blog-body{
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding-top: 4px;
+}
+.blog-meta{
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	font-size: 13px;
+	color: #aaa;
+}
+.blog-meta b{
+	font-size: 14px;
+	font-weight: 800;
+	color: #5b8cff;
+}
+.blog-title{
+	display: block;
+	margin-top: 14px;
+	font-size: 22px;
+	font-weight: 800;
+	line-height: 1.45;
+	color: #fff;
+	transition: color 0.3s ease;
+}
+.blog-row:hover .blog-title{
+	color: #5b8cff;
+}
+.blog-desc{
+	display: block;
+	margin-top: 12px;
+	font-size: 15px;
+	line-height: 1.7;
+	color: rgba(255, 255, 255, 0.75);
+}
+.blog-foot{
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-top: auto;
+	padding-top: 18px;
+}
+.blog-tags{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.blog-tags span{
+	padding: 0 12px;
+	line-height: 28px;
+	border-radius: 50px;
+	background-color: #1d1d1d;
+	font-size: 12px;
+	font-weight: 700;
+	color: rgba(255, 255, 255, 0.8);
+}
+.blog-more{
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: 1px;
+	color: #fff;
+	white-space: nowrap;
+}
+.blog-more svg{
+	fill: #5b8cff;
+	transition: transform 0.3s ease;
+}
+.blog-row:hover .blog-more svg{
+	transform: translateX(6px);
+}
+
+/* ---------- 인스타: 피드형 3열 ---------- */
+.insta-feed{
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	padding-top: 10px;
+}
+.insta-post{
+	position: relative;
+	display: block;
+	width: 100%;
+	padding: 0;
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+	background-color: #151515;
+	border: 0;
+	font-family: inherit;
+	cursor: pointer;
+}
+.post-img img{
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.post-multi{
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+.post-hover{
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 6px;
+	padding: 22px;
+	background-color: rgba(0, 0, 0, 0.72);
+	text-align: left;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+.post-hover strong{
+	font-size: 16px;
+	font-weight: 800;
+	color: #fff;
+}
+.post-hover span{
+	font-size: 13px;
+	color: #ccc;
+}
+.insta-post:hover .post-hover,
+.insta-post:focus-visible .post-hover{
+	opacity: 1;
+}
+
+/* ---------- 뷰어 안쪽 ---------- */
+.viewer-link{
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 20px;
+	line-height: 44px;
+	border-radius: 50px;
+	background-color: #5b8cff;
+	color: #000;
+	font-size: 14px;
+	font-weight: 800;
+	white-space: nowrap;
+}
+.viewer-link[hidden]{
+	display: none;
+}
+.viewer-link svg{
+	stroke: #000;
+}
+.viewer-scroll{
+	padding: 40px 4% 60px;
+}
+.blog-view{
+	width: 100%;
+	max-width: 860px;   /* 블로그 본문 캡처 가로폭 */
+	margin: 0 auto;
+}
+.blog-view img{
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.blog-view[hidden],
+.insta-view[hidden]{
+	display: none;
+}
+.insta-view{
+	display: grid;
+	grid-template-columns: auto 360px;
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 auto;
+	background-color: #111;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.insta-slide{
+	position: relative;
+	height: min(900px, calc(100vh - 170px));
+	aspect-ratio: 4 / 5;
+	max-width: 100%;
+	background-color: #151515;
+}
+.insta-slide img{
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.slide-btn{
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	background-color: rgba(255, 255, 255, 0.9);
+	cursor: pointer;
+}
+.slide-btn svg{
+	fill: #000;
+}
+.slide-btn[hidden]{
+	display: none;
+}
+.slide-prev{ left: 16px; }
+.slide-next{ right: 16px; }
+.slide-count{
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	padding: 0 10px;
+	line-height: 24px;
+	border-radius: 50px;
+	background-color: rgba(0, 0, 0, 0.6);
+	font-size: 12px;
+	font-weight: 700;
+	color: #fff;
+}
+.slide-dots{
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 18px;
+	display: flex;
+	justify-content: center;
+	gap: 6px;
+}
+.slide-dots i{
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background-color: rgba(255, 255, 255, 0.4);
+}
+.slide-dots i.is-on{
+	background-color: #fff;
+}
+.insta-side{
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding: 26px;
+	border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+.insta-acc{
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-bottom: 18px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	font-size: 15px;
+	font-weight: 800;
+}
+.insta-avatar{
+	flex: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background-color: #2a2a2a;
+}
+.insta-caption{
+	font-size: 14px;
+	line-height: 1.75;
+	color: rgba(255, 255, 255, 0.85);
+	white-space: pre-line;
+}
+.insta-tags{
+	font-size: 14px;
+	line-height: 1.75;
+	color: #8fb0ff;
+}
+
+/* ---------- 반응형 ---------- */
+@media all and (max-width: 1024px){
+	#sub-page-tit h1 span{
+		font-size: 7.4vw;
+		margin-right: 1.2vw;
+	}
+	.blog-row{
+		grid-template-columns: 260px minmax(0, 1fr);
+		gap: 28px;
+	}
+	.insta-view{
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.insta-view{
+		width: 100%;
+		max-width: 600px;
+	}
+	.insta-slide{
+		height: auto;
+		width: 100%;
+	}
+	.insta-side{
+		border-left: 0;
+	}
+}
+@media all and (max-width: 768px){
+	.mk-gallery{
+		margin-top: 5vh;
+	}
+	.mk-tabs{
+		gap: 24px;
+	}
+	.mk-tab{
+		font-size: 16px;
+		padding-bottom: 14px;
+	}
+	.mk-brand{
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		padding: 22px 20px;
+		margin-bottom: 40px;
+	}
+	.blog-row{
+		grid-template-columns: minmax(0, 1fr);
+		gap: 18px;
+		padding: 28px 0;
+	}
+	.blog-title{
+		font-size: 18px;
+	}
+	.insta-feed{
+		gap: 4px;
+	}
+	.post-hover{
+		display: none;
+	}
+	.viewer-desc{
+		display: none;
+	}
+	.viewer-scroll{
+		padding: 20px 16px 40px;
+	}
+	.viewer-link{
+		padding: 0 14px;
+		font-size: 13px;
+	}
+	.viewer-link-txt{
+		display: none;   /* 좁은 화면에서는 화살표 아이콘만 (sr-only 문구는 유지) */
+	}
+}
+@media all and (max-width: 480px){
+	.viewer-bar{
+		padding: 12px 16px;
+	}
+	.viewer-info{
+		flex-direction: column;
+		gap: 2px;
+	}
+	.viewer-title{
+		font-size: 15px;
+	}
+	.viewer-btn{
+		width: 38px;
+		height: 38px;
+	}
+}
+
+/* 움직임 줄이기 설정을 켠 사용자는 애니메이션 생략 */
+@media (prefers-reduced-motion: reduce){
+	.mk-item.is-in{
+		animation: none;
+	}
+	.blog-thumb img,
+	.post-hover,
+	.mk-tab::after,
+	.viewer{
+		transition: none;
+	}
+}
