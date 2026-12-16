@@ -87,12 +87,14 @@
 			</div>
 
 			<!-- 상세페이지 탭: 작업을 추가하려면 <li class="detail-item"> 한 덩어리를 복사해서 이미지 경로와 이름만 바꾸세요.
-			     data-src 에 이미지를 쉼표로 여러 장 넣으면 위에서부터 이어서 보여줍니다. (예: a.jpg, b.jpg) -->
+			     data-src 에 이미지를 쉼표로 여러 장 넣으면 위에서부터 이어서 보여줍니다. (예: a.jpg, b.jpg)
+			     data-guide 에 PDF 경로를 넣으면 뷰어 상단에 '클라이언트 가이드' 버튼이 생깁니다. (없으면 버튼 숨김) -->
 			<div class="detail-panel" role="tabpanel" id="panel-detail" aria-labelledby="tab-detail" tabindex="0">
 				<ul class="detail-list">
 					<li class="detail-item">
 						<button type="button" class="detail-thumb"
 							data-src="./detail-img/detail/detail01.jpg"
+							data-guide="./detail-img/guide/detail01-guide.pdf"
 							data-title="브랜드명 01" data-desc="상세페이지 · 카테고리">
 							<span class="thumb-img"><img src="./detail-img/detail/detail01.jpg" alt="" loading="lazy"></span>
 							<span class="thumb-info">
@@ -249,6 +251,11 @@
 				<span class="viewer-desc"></span>
 			</div>
 			<div class="viewer-ctrl">
+				<!-- 클라이언트 가이드 PDF: 썸네일에 data-guide 가 있을 때만 보임 -->
+				<a class="viewer-guide" href="#" target="_blank" rel="noopener" hidden aria-label="클라이언트 가이드 PDF, 새 창 열림">
+					<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="2" aria-hidden="true" focusable="false"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>
+					<span>클라이언트 가이드</span>
+				</a>
 				<button type="button" class="viewer-btn viewer-prev" aria-label="이전 작업">
 					<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M10.828 12l4.95 4.95-1.414 1.414L8 12l6.364-6.364 1.414 1.414z"/></svg>
 				</button>
