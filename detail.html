@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
 	<meta charset="utf-8">
 	<title>상세페이지 디자인 | 김혜민 포트폴리오</title>
@@ -20,7 +21,8 @@
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&amp;display=swap">
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&amp;display=swap">
 
 	<link rel="stylesheet" href="./css/reset.css">
 	<link rel="stylesheet" href="./css/common.css">
@@ -33,273 +35,251 @@
 	<script src="https://unpkg.com/aos@3.0.0-beta.6/dist/aos.js" defer></script>
 
 </head>
+
 <body>
-<a class="skip-link" href="#main">본문 바로가기</a>
-<div id="wrap">
-	<header>
-		<div class="header-wrap uppercase width80">
-			<div class="header-logo">
-				<a href="./index.html" aria-label="hyemin 홈으로 이동">hyemin</a>
+	<a class="skip-link" href="#main">본문 바로가기</a>
+	<div id="wrap">
+		<header>
+			<div class="header-wrap uppercase width80">
+				<div class="header-logo">
+					<a href="./index.html" aria-label="hyemin 홈으로 이동">hyemin</a>
+				</div>
+				<nav aria-label="주 메뉴">
+					<ul class="header-nav">
+						<li class="web-nav"><a href="./index.html">home</a></li>
+						<li class="web-nav"><a href="./about.html">about</a></li>
+						<li class="web-nav"><a href="./project.html" aria-current="true">project</a></li>
+						<li class="web-nav"><a href="./contact.html">contact</a></li>
+						<li class="nav-ico" aria-hidden="true"></li>
+					</ul>
+				</nav>
 			</div>
-			<nav aria-label="주 메뉴">
-				<ul class="header-nav">
-					<li class="web-nav"><a href="./index.html">home</a></li>
-					<li class="web-nav"><a href="./about.html">about</a></li>
-					<li class="web-nav"><a href="./project.html" aria-current="true">project</a></li>
-					<li class="web-nav"><a href="./contact.html">contact</a></li>
-					<li class="nav-ico" aria-hidden="true"></li>
-				</ul>
-			</nav>
+		</header>
+		<div id="hamburger" role="button" tabindex="0" aria-label="전체 메뉴 열기" aria-expanded="false"
+			aria-controls="sidemenu-container">
+			<div class="line01 no-ani"></div>
+			<div class="line02 no-ani"></div>
+			<div class="line03 no-ani"></div>
 		</div>
-	</header>
-	<div id="hamburger" role="button" tabindex="0" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="sidemenu-container">
-		<div class="line01 no-ani"></div>
-		<div class="line02 no-ani"></div>
-		<div class="line03 no-ani"></div>
-	</div>
-	<div id="sidemenu-container"></div>
-	<main class="content-wrap" id="main" tabindex="-1">
-		<div id="sub-page-tit" class="width70">
-			<div>
-				<h1 aria-label="detail">
-					<span aria-hidden="true">d</span>
-					<span aria-hidden="true">e</span>
-					<span aria-hidden="true">t</span>
-					<span aria-hidden="true">a</span>
-					<span aria-hidden="true">i</span>
-					<span aria-hidden="true">l</span>
-				</h1>
-				<p class="txt sub-txt">
-					제품이 한눈에 읽히는 판매 상세페이지와 시즌 이벤트 페이지 모음입니다.<br>
-					썸네일을 누르면 전체 페이지를 볼 수 있습니다.
-				</p>
-			</div>
-		</div>
-
-		<section class="detail-gallery width70" aria-label="상세페이지 작업물">
-			<div class="detail-tabs" role="tablist" aria-label="작업 종류">
-				<button type="button" class="detail-tab" role="tab" id="tab-detail" aria-controls="panel-detail" aria-selected="true">
-					상세페이지 <span class="tab-count" aria-hidden="true"></span>
-				</button>
-				<button type="button" class="detail-tab" role="tab" id="tab-event" aria-controls="panel-event" aria-selected="false" tabindex="-1">
-					이벤트 <span class="tab-count" aria-hidden="true"></span>
-				</button>
+		<div id="sidemenu-container"></div>
+		<main class="content-wrap" id="main" tabindex="-1">
+			<div id="sub-page-tit" class="width70">
+				<div>
+					<h1 aria-label="detail">
+						<span aria-hidden="true">d</span>
+						<span aria-hidden="true">e</span>
+						<span aria-hidden="true">t</span>
+						<span aria-hidden="true">a</span>
+						<span aria-hidden="true">i</span>
+						<span aria-hidden="true">l</span>
+					</h1>
+					<p class="txt sub-txt">
+						제품이 한눈에 읽히는 판매 상세페이지와 시즌 이벤트 페이지 모음입니다.<br>
+						썸네일을 누르면 전체 페이지를 볼 수 있습니다.
+					</p>
+				</div>
 			</div>
 
-			<!-- 상세페이지 탭: 작업을 추가하려면 <li class="detail-item"> 한 덩어리를 복사해서 이미지 경로와 이름만 바꾸세요.
+			<section class="detail-gallery width70" aria-label="상세페이지 작업물">
+				<div class="detail-tabs" role="tablist" aria-label="작업 종류">
+					<button type="button" class="detail-tab" role="tab" id="tab-detail" aria-controls="panel-detail"
+						aria-selected="true">
+						상세페이지 <span class="tab-count" aria-hidden="true"></span>
+					</button>
+					<button type="button" class="detail-tab" role="tab" id="tab-event" aria-controls="panel-event"
+						aria-selected="false" tabindex="-1">
+						이벤트 <span class="tab-count" aria-hidden="true"></span>
+					</button>
+				</div>
+
+				<!-- 상세페이지 탭: 작업을 추가하려면 <li class="detail-item"> 한 덩어리를 복사해서 이미지 경로와 이름만 바꾸세요.
 			     data-src 에 이미지를 쉼표로 여러 장 넣으면 위에서부터 이어서 보여줍니다. (예: a.jpg, b.jpg)
 			     data-guide 에 PDF 경로를 넣으면 뷰어 상단에 '클라이언트 가이드' 버튼이 생깁니다. (없으면 버튼 숨김) -->
-			<div class="detail-panel" role="tabpanel" id="panel-detail" aria-labelledby="tab-detail" tabindex="0">
-				<ul class="detail-list">
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/detail/detail01.jpg"
-							data-guide="./detail-img/guide/detail01-guide.pdf"
-							data-title="브랜드명 01" data-desc="상세페이지 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/detail/detail01.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 01</strong>
-								<span class="thumb-desc">상세페이지 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/detail/detail02.jpg"
-							data-title="브랜드명 02" data-desc="상세페이지 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/detail/detail02.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 02</strong>
-								<span class="thumb-desc">상세페이지 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/detail/detail03.jpg"
-							data-title="브랜드명 03" data-desc="상세페이지 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/detail/detail03.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 03</strong>
-								<span class="thumb-desc">상세페이지 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/detail/detail04.jpg"
-							data-title="브랜드명 04" data-desc="상세페이지 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/detail/detail04.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 04</strong>
-								<span class="thumb-desc">상세페이지 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/detail/detail05.jpg"
-							data-title="브랜드명 05" data-desc="상세페이지 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/detail/detail05.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 05</strong>
-								<span class="thumb-desc">상세페이지 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/detail/detail06.jpg"
-							data-title="브랜드명 06" data-desc="상세페이지 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/detail/detail06.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 06</strong>
-								<span class="thumb-desc">상세페이지 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/detail/detail07.jpg"
-							data-title="브랜드명 07" data-desc="상세페이지 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/detail/detail07.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 07</strong>
-								<span class="thumb-desc">상세페이지 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/detail/detail08.jpg"
-							data-title="브랜드명 08" data-desc="상세페이지 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/detail/detail08.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 08</strong>
-								<span class="thumb-desc">상세페이지 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-				</ul>
-			</div>
+				<div class="detail-panel" role="tabpanel" id="panel-detail" aria-labelledby="tab-detail" tabindex="0">
+					<ul class="detail-list">
+						<li class="detail-item">
+							<button type="button" class="detail-thumb"
+								data-src="./detail-img/detail/detail01_01.jpg,./detail-img/detail/detail01_02.jpg,./detail-img/detail/detail01_03.jpg,./detail-img/detail/detail01_04.jpg,./detail-img/detail/detail01_05.jpg,./detail-img/detail/detail01_06.jpg,./detail-img/detail/detail01_07.jpg,./detail-img/detail/detail01_08.jpg,./detail-img/detail/detail01_09.jpg,./detail-img/detail/detail01_10.jpg,./detail-img/detail/detail01_11.jpg,./detail-img/detail/detail01_12.jpg,./detail-img/detail/detail01_13.jpg,./detail-img/detail/detail01_14.jpg,./detail-img/detail/detail01_15.jpg,./detail-img/detail/detail01_16.jpg,./detail-img/detail/detail01_17.jpg,./detail-img/detail/detail01_18.jpg,./detail-img/detail/detail01_19.jpg,./detail-img/detail/detail01_20.jpg,./detail-img/detail/detail01_21.jpg,./detail-img/detail/detail01_22.jpg,./detail-img/detail/detail01_23.jpg,./detail-img/detail/detail01_24.jpg,./detail-img/detail/detail01_25.jpg,./detail-img/detail/detail01_26.jpg"
+								data-guide="./detail-img/guide/detail01-guide.pdf" data-title="수앤홈"
+								data-desc="상세페이지 · 어린이가구">
+								<span class="thumb-img"><img src="./detail-img/detail/detail01_thumb.jpg" alt=""
+										loading="lazy"></span>
+								<span class="thumb-info">
+									<strong class="thumb-name">수앤홈</strong>
+									<span class="thumb-desc">상세페이지 · 어린이가구</span>
+								</span>
+							</button>
+						</li>
+						<li class="detail-item">
+							<button type="button" class="detail-thumb" data-src="./detail-img/detail/detail02.jpg"
+								data-title="브랜드명 02" data-desc="상세페이지 · 카테고리">
+								<span class="thumb-img"><img src="./detail-img/detail/detail02.jpg" alt=""
+										loading="lazy"></span>
+								<span class="thumb-info">
+									<strong class="thumb-name">브랜드명 02</strong>
+									<span class="thumb-desc">상세페이지 · 카테고리</span>
+								</span>
+							</button>
+						</li>
+						<li class="detail-item">
+							<button type="button" class="detail-thumb" data-src="./detail-img/detail/detail03.jpg"
+								data-title="브랜드명 03" data-desc="상세페이지 · 카테고리">
+								<span class="thumb-img"><img src="./detail-img/detail/detail03.jpg" alt=""
+										loading="lazy"></span>
+								<span class="thumb-info">
+									<strong class="thumb-name">브랜드명 03</strong>
+									<span class="thumb-desc">상세페이지 · 카테고리</span>
+								</span>
+							</button>
+						</li>
+					</ul>
+				</div>
 
-			<!-- 이벤트 탭 -->
-			<div class="detail-panel" role="tabpanel" id="panel-event" aria-labelledby="tab-event" tabindex="0" hidden>
-				<ul class="detail-list">
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/event/event01.jpg"
-							data-title="브랜드명 01" data-desc="이벤트 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/event/event01.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 01</strong>
-								<span class="thumb-desc">이벤트 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/event/event02.jpg"
-							data-title="브랜드명 02" data-desc="이벤트 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/event/event02.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 02</strong>
-								<span class="thumb-desc">이벤트 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/event/event03.jpg"
-							data-title="브랜드명 03" data-desc="이벤트 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/event/event03.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 03</strong>
-								<span class="thumb-desc">이벤트 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-					<li class="detail-item">
-						<button type="button" class="detail-thumb"
-							data-src="./detail-img/event/event04.jpg"
-							data-title="브랜드명 04" data-desc="이벤트 · 카테고리">
-							<span class="thumb-img"><img src="./detail-img/event/event04.jpg" alt="" loading="lazy"></span>
-							<span class="thumb-info">
-								<strong class="thumb-name">브랜드명 04</strong>
-								<span class="thumb-desc">이벤트 · 카테고리</span>
-							</span>
-						</button>
-					</li>
-				</ul>
-			</div>
-		</section>
-		<!-- 전체 프로젝트 바로가기 -->
-		<nav class="project-nav width70" aria-label="프로젝트 목록">
-			<a class="all-project" href="./project.html">
-				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="2" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>
-				All Project
-			</a>
-		</nav>
-	</main>
-
-	<!-- 상세페이지 뷰어 (썸네일 클릭 시 열림) -->
-	<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
-		<div class="viewer-bar">
-			<div class="viewer-info">
-				<span class="viewer-count" aria-live="polite"></span>
-				<h2 class="viewer-title" id="viewer-title"></h2>
-				<span class="viewer-desc"></span>
-			</div>
-			<div class="viewer-ctrl">
-				<!-- 클라이언트 가이드 PDF: 썸네일에 data-guide 가 있을 때만 보임 -->
-				<a class="viewer-guide" href="#" target="_blank" rel="noopener" hidden aria-label="클라이언트 가이드 PDF, 새 창 열림">
-					<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="2" aria-hidden="true" focusable="false"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>
-					<span>클라이언트 가이드</span>
+				<!-- 이벤트 탭 -->
+				<div class="detail-panel" role="tabpanel" id="panel-event" aria-labelledby="tab-event" tabindex="0"
+					hidden>
+					<ul class="detail-list">
+						<li class="detail-item">
+							<button type="button" class="detail-thumb" data-src="./detail-img/event/event01.jpg"
+								data-title="브랜드명 01" data-desc="이벤트 · 카테고리">
+								<span class="thumb-img"><img src="./detail-img/event/event01.jpg" alt=""
+										loading="lazy"></span>
+								<span class="thumb-info">
+									<strong class="thumb-name">브랜드명 01</strong>
+									<span class="thumb-desc">이벤트 · 카테고리</span>
+								</span>
+							</button>
+						</li>
+						<li class="detail-item">
+							<button type="button" class="detail-thumb" data-src="./detail-img/event/event02.jpg"
+								data-title="브랜드명 02" data-desc="이벤트 · 카테고리">
+								<span class="thumb-img"><img src="./detail-img/event/event02.jpg" alt=""
+										loading="lazy"></span>
+								<span class="thumb-info">
+									<strong class="thumb-name">브랜드명 02</strong>
+									<span class="thumb-desc">이벤트 · 카테고리</span>
+								</span>
+							</button>
+						</li>
+						<li class="detail-item">
+							<button type="button" class="detail-thumb" data-src="./detail-img/event/event03.jpg"
+								data-title="브랜드명 03" data-desc="이벤트 · 카테고리">
+								<span class="thumb-img"><img src="./detail-img/event/event03.jpg" alt=""
+										loading="lazy"></span>
+								<span class="thumb-info">
+									<strong class="thumb-name">브랜드명 03</strong>
+									<span class="thumb-desc">이벤트 · 카테고리</span>
+								</span>
+							</button>
+						</li>
+						<li class="detail-item">
+							<button type="button" class="detail-thumb" data-src="./detail-img/event/event04.jpg"
+								data-title="브랜드명 04" data-desc="이벤트 · 카테고리">
+								<span class="thumb-img"><img src="./detail-img/event/event04.jpg" alt=""
+										loading="lazy"></span>
+								<span class="thumb-info">
+									<strong class="thumb-name">브랜드명 04</strong>
+									<span class="thumb-desc">이벤트 · 카테고리</span>
+								</span>
+							</button>
+						</li>
+					</ul>
+				</div>
+			</section>
+			<!-- 전체 프로젝트 바로가기 -->
+			<nav class="project-nav width70" aria-label="프로젝트 목록">
+				<a class="all-project" href="./project.html">
+					<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="2" aria-hidden="true"
+						focusable="false">
+						<rect x="4" y="4" width="6" height="6" />
+						<rect x="14" y="4" width="6" height="6" />
+						<rect x="4" y="14" width="6" height="6" />
+						<rect x="14" y="14" width="6" height="6" />
+					</svg>
+					All Project
 				</a>
-				<button type="button" class="viewer-btn viewer-prev" aria-label="이전 작업">
-					<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M10.828 12l4.95 4.95-1.414 1.414L8 12l6.364-6.364 1.414 1.414z"/></svg>
-				</button>
-				<button type="button" class="viewer-btn viewer-next" aria-label="다음 작업">
-					<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>
-				</button>
-				<button type="button" class="viewer-btn viewer-close" aria-label="닫기">
-					<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z"/></svg>
-				</button>
+			</nav>
+		</main>
+
+		<!-- 상세페이지 뷰어 (썸네일 클릭 시 열림) -->
+		<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+			<div class="viewer-bar">
+				<div class="viewer-info">
+					<span class="viewer-count" aria-live="polite"></span>
+					<h2 class="viewer-title" id="viewer-title"></h2>
+					<span class="viewer-desc"></span>
+				</div>
+				<div class="viewer-ctrl">
+					<!-- 클라이언트 가이드 PDF: 썸네일에 data-guide 가 있을 때만 보임 -->
+					<a class="viewer-guide" href="#" target="_blank" rel="noopener" hidden
+						aria-label="클라이언트 가이드 PDF, 새 창 열림">
+						<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="2" aria-hidden="true"
+							focusable="false">
+							<path d="M14 3H6v18h12V7z" />
+							<path d="M14 3v4h4M9 13h6M9 17h6" />
+						</svg>
+						<span>클라이언트 가이드</span>
+					</a>
+					<button type="button" class="viewer-btn viewer-prev" aria-label="이전 작업">
+						<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+							<path d="M10.828 12l4.95 4.95-1.414 1.414L8 12l6.364-6.364 1.414 1.414z" />
+						</svg>
+					</button>
+					<button type="button" class="viewer-btn viewer-next" aria-label="다음 작업">
+						<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+							<path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z" />
+						</svg>
+					</button>
+					<button type="button" class="viewer-btn viewer-close" aria-label="닫기">
+						<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+							<path
+								d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z" />
+						</svg>
+					</button>
+				</div>
+				<span class="viewer-progress" aria-hidden="true"><span></span></span>
 			</div>
-			<span class="viewer-progress" aria-hidden="true"><span></span></span>
+			<div class="viewer-scroll" tabindex="0" aria-label="상세페이지 이미지 영역">
+				<div class="viewer-body"></div>
+				<div class="viewer-end">
+					<button type="button" class="go-page viewer-next-end">다음 작업 보기
+						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+							<path
+								d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
+						</svg>
+					</button>
+				</div>
+			</div>
 		</div>
-		<div class="viewer-scroll" tabindex="0" aria-label="상세페이지 이미지 영역">
-			<div class="viewer-body"></div>
-			<div class="viewer-end">
-				<button type="button" class="go-page viewer-next-end">다음 작업 보기
-					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"/></svg>
-				</button>
-			</div>
+		<div class="scroll-ani" aria-hidden="true">
+			<div class="scroll-action"></div>
+			<div>SCROLL</div>
 		</div>
-	</div>
-	<div class="scroll-ani" aria-hidden="true">
-		<div class="scroll-action"></div><div>SCROLL</div>
-	</div>
-	<div class="top-btn">
-		<span class="go-top" role="button" tabindex="0" aria-label="맨 위로 이동">
-			<svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false"><path fill="none" d="M0 0h24v24H0z"/><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm1 10h3l-4-4-4 4h3v4h2v-4z"/></svg>
-		</span>
-	</div>
-	<footer>
-		<div class="footer-wrap width80">
-			<div class="footer-left">
-				<a href="tel:010-3607-8531">010.3607.8531</a>
-				<a href="mailto:hyemin.k8531@gmail.com">hyemin.k8531@gmail.com</a>
-			</div>
-			<div class="footer-right">
-				copyright ⓒ HYEMIN all rights reserved.
-			</div>
+		<div class="top-btn">
+			<span class="go-top" role="button" tabindex="0" aria-label="맨 위로 이동">
+				<svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false">
+					<path fill="none" d="M0 0h24v24H0z" />
+					<path
+						d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm1 10h3l-4-4-4 4h3v4h2v-4z" />
+				</svg>
+			</span>
 		</div>
-	</footer>
-</div> 
-<script src="./js/sidemenu.js" defer></script>
-<script src="./js/common.js" defer></script>
-<script src="./js/a11y.js" defer></script>
-<script src="./js/detail.js" defer></script>
+		<footer>
+			<div class="footer-wrap width80">
+				<div class="footer-left">
+					<a href="tel:010-3607-8531">010.3607.8531</a>
+					<a href="mailto:hyemin.k8531@gmail.com">hyemin.k8531@gmail.com</a>
+				</div>
+				<div class="footer-right">
+					copyright ⓒ HYEMIN all rights reserved.
+				</div>
+			</div>
+		</footer>
+	</div>
+	<script src="./js/sidemenu.js" defer></script>
+	<script src="./js/common.js" defer></script>
+	<script src="./js/a11y.js" defer></script>
+	<script src="./js/detail.js" defer></script>
 </body>
+
 </html>
