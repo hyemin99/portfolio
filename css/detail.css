@@ -242,6 +242,35 @@ body.viewer-open{
 	background: none;
 	border-color: rgba(255, 255, 255, 0.25);
 }
+/* 클라이언트 가이드 PDF 버튼 (data-guide 가 있는 작업만 표시) */
+.viewer-guide{
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 20px;
+	margin-right: 8px;
+	border: 1px solid #5b8cff;
+	border-radius: 50px;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 800;
+	white-space: nowrap;
+	transition: 0.3s ease;
+}
+.viewer-guide svg{
+	stroke: #5b8cff;
+	transition: 0.3s ease;
+}
+.viewer-guide:hover{
+	background-color: #5b8cff;
+}
+.viewer-guide:hover svg{
+	stroke: #fff;
+}
+.viewer-guide[hidden]{
+	display: none;   /* display:flex 가 hidden 을 덮지 않도록 */
+}
 /* 스크롤 진행 막대 */
 .viewer-progress{
 	position: absolute;
@@ -318,6 +347,16 @@ body.viewer-open{
 	.viewer-body{
 		padding-top: 0;
 	}
+	/* 모바일은 가이드 버튼을 아이콘만 */
+	.viewer-guide{
+		width: 44px;
+		padding: 0;
+		justify-content: center;
+		margin-right: 0;
+	}
+	.viewer-guide span{
+		display: none;
+	}
 }
 @media all and (max-width: 480px){
 	.viewer-bar{
@@ -330,7 +369,8 @@ body.viewer-open{
 	.viewer-title{
 		font-size: 15px;
 	}
-	.viewer-btn{
+	.viewer-btn,
+	.viewer-guide{
 		width: 38px;
 		height: 38px;
 	}

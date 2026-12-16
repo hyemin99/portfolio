@@ -22,6 +22,7 @@
 	var endBox = viewer.querySelector('.viewer-end');
 	var endBtn = viewer.querySelector('.viewer-next-end');
 	var progress = viewer.querySelector('.viewer-progress span');
+	var guideBtn = viewer.querySelector('.viewer-guide');
 
 	/* ---------- 탭 ---------- */
 	function panelOf(tab) {
@@ -87,6 +88,12 @@
 		countEl.textContent = (current + 1) + ' / ' + list.length;
 		titleEl.textContent = title;
 		descEl.textContent = btn.getAttribute('data-desc') || '';
+
+		// 클라이언트 가이드 PDF (data-guide 가 있는 작업만 버튼 표시)
+		var guide = btn.getAttribute('data-guide');
+		guideBtn.hidden = !guide;
+		if (guide) guideBtn.href = guide;
+
 		prevBtn.disabled = current === 0;
 		nextBtn.disabled = current === list.length - 1;
 		endBox.hidden = current === list.length - 1;
@@ -166,7 +173,7 @@
 		} else if (e.key === 'Tab') {
 			// 뷰어 안에서만 포커스가 돌도록
 			var items = Array.prototype.filter.call(
-				viewer.querySelectorAll('button, [tabindex="0"]'),
+				viewer.querySelectorAll('a[href], button, [tabindex="0"]'),
 				function (el) { return !el.disabled && el.offsetParent !== null; }
 			);
 			var first = items[0];
