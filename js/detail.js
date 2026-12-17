@@ -26,6 +26,7 @@
 	var endBtn = viewer.querySelector('.viewer-next-end');
 	var progress = viewer.querySelector('.viewer-progress span');
 	var guideBtn = viewer.querySelector('.viewer-guide');
+	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	/* ---------- 탭 (전체 / 상세페이지 / 이벤트) ---------- */
 	function catOf(tab) {
@@ -97,9 +98,31 @@
 
 		body.innerHTML = '';
 		srcs.forEach(function (src, i) {
+			src = src.trim();
+			var label = srcs.length > 1 ? title + ' 상세페이지 ' + (i + 1) + '/' + srcs.length : title + ' 상세페이지';
+
+			// .mp4 는 GIF 처럼 소리 없이 자동 재생 · 무한 반복
+			if (/\.mp4$/i.test(src)) {
+				var video = document.createElement('video');
+				video.src = src;
+				video.muted = true;          // 자동 재생은 음소거일 때만 허용됨
+				video.loop = true;
+				video.playsInline = true;    // 아이폰에서 전체화면으로 튀지 않게
+				video.preload = 'auto';
+				video.setAttribute('aria-label', label);
+				if (reduceMotion) {
+					// 움직임 줄이기 설정을 켠 사용자는 멈춘 채로 두고 재생 버튼 제공
+					video.controls = true;
+				} else {
+					video.autoplay = true;
+				}
+				body.appendChild(video);
+				return;
+			}
+
 			var img = document.createElement('img');
-			img.src = src.trim();
-			img.alt = srcs.length > 1 ? title + ' 상세페이지 ' + (i + 1) + '/' + srcs.length : title + ' 상세페이지';
+			img.src = src;
+			img.alt = label;
 			img.decoding = 'async';
 			body.appendChild(img);
 		});
@@ -181,6 +204,7 @@
 	scrollBox.addEventListener('scroll', updateProgress, { passive: true });
 	// 이미지가 늦게 불러와져 길이가 바뀌어도 진행 막대를 맞춤
 	body.addEventListener('load', updateProgress, true);
+	body.addEventListener('loadedmetadata', updateProgress, true);   // 영상 크기가 정해졌을 때
 
 	viewer.addEventListener('keydown', function (e) {
 		if (e.key === 'Escape') {

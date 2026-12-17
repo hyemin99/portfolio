@@ -301,7 +301,8 @@ body.viewer-open{
 	margin: 40px auto 0;  /* 위쪽 여백은 바깥(어두운 배경)에 두고 */
 	background-color: #fff;  /* 이미지가 보이는 영역은 흰 배경 */
 }
-.viewer-body img{
+.viewer-body img,
+.viewer-body video{
 	display: block;
 	width: 100%;
 	height: auto;
