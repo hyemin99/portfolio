@@ -298,8 +298,8 @@ body.viewer-open{
 .viewer-body{
 	width: 100%;
 	max-width: 860px;    /* 상세페이지 원본 가로폭 */
-	margin: 0 auto;
-	padding: 40px 0 0;
+	margin: 40px auto 0;  /* 위쪽 여백은 바깥(어두운 배경)에 두고 */
+	background-color: #fff;  /* 이미지가 보이는 영역은 흰 배경 */
 }
 .viewer-body img{
 	display: block;
@@ -345,7 +345,7 @@ body.viewer-open{
 		display: none;
 	}
 	.viewer-body{
-		padding-top: 0;
+		margin-top: 0;
 	}
 	/* 모바일은 가이드 버튼을 아이콘만 */
 	.viewer-guide{
