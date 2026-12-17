@@ -410,18 +410,6 @@ body.viewer-open{
 	min-height: 320px;
 	background-color: #fff;
 }
-/* 가운데 접히는 선 */
-.book-spread.is-pair::after{
-	content: '';
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	left: 50%;
-	width: 40px;
-	margin-left: -20px;
-	background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
-	pointer-events: none;
-}
 .book-nav{
 	flex: none;
 	display: flex;
