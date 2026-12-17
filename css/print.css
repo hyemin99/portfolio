@@ -389,9 +389,6 @@ body.viewer-open{
 .viewer.is-book .viewer-body img{
 	background-color: transparent;
 }
-.book-pages{
-	display: none;   /* 모바일에서만 보임 */
-}
 .book-stage{
 	display: flex;
 	align-items: center;
@@ -490,42 +487,118 @@ body.viewer-open{
 	color: #5b8cff;
 }
 
-/* 태블릿 · 모바일: 한 쪽씩 세로로 */
+/* 모바일 갤러리는 화면이 좁을 때만 보임 */
+.book-mobile{
+	display: none;
+}
+
+/* 태블릿 · 모바일: 사진 앱처럼 한 장씩 좌우로 밀고, 아래 작은 썸네일 줄 */
 @media all and (max-width: 1024px){
 	.book-stage,
 	.book-label,
 	.book-strip{
 		display: none;
 	}
-	.book-pages{
+	.viewer.is-book .viewer-scroll{
+		padding: 12px 0 32px;
+	}
+	.viewer.is-book .viewer-spec{
+		width: auto;
+		margin: 24px 16px 0;
+	}
+	.book-mobile{
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 20px;
+		gap: 12px;
 	}
 	.book-counter{
-		position: sticky;
-		top: 0;
-		z-index: 1;
 		margin: 0;
 		padding: 6px 14px;
 		border-radius: 50px;
-		background-color: rgba(0, 0, 0, 0.75);
+		background-color: rgba(255, 255, 255, 0.08);
 		color: #fff;
 		font-size: 13px;
 		font-weight: 800;
 		letter-spacing: 1px;
 	}
-	.book-page{
+	.book-swipe{
+		display: flex;
 		width: 100%;
-		max-width: 640px;
-		margin: 0;
+		height: calc(100vh - 230px);      /* 위 바 · 번호 · 아래 썸네일 줄을 뺀 높이 */
+		height: calc(100dvh - 230px);
+		min-height: 300px;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scroll-snap-type: x mandatory;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
 	}
-	.viewer.is-book .book-page img{
-		width: 100%;
+	.book-swipe::-webkit-scrollbar{
+		display: none;
+	}
+	.book-swipe:focus-visible{
+		outline-offset: -3px;
+	}
+	.book-slide{
+		flex: 0 0 100%;
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0 16px;
+		scroll-snap-align: center;
+		scroll-snap-stop: always;
+	}
+	.viewer.is-book .book-slide img{
+		width: auto;
 		height: auto;
-		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+		max-width: 100%;
+		max-height: 100%;
+		object-fit: contain;
 		background-color: #fff;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+	}
+	/* 아래 썸네일 줄: 지금 보는 쪽이 가운데, 조금 크게 */
+	.book-film{
+		display: flex;
+		align-items: center;
+		gap: 3px;
+		width: 100%;
+		box-sizing: border-box;
+		height: 64px;
+		padding: 0 50%;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.book-film::-webkit-scrollbar{
+		display: none;
+	}
+	.book-film-thumb{
+		flex: none;
+		padding: 0;
+		border: 0;
+		border-radius: 2px;
+		background: none;
+		cursor: pointer;
+		opacity: 0.55;
+		transition: opacity 0.2s ease, margin 0.2s ease;
+	}
+	.viewer.is-book .book-film-thumb img{
+		display: block;
+		width: auto;
+		height: 46px;
+		border-radius: 2px;
+		background-color: #fff;
+	}
+	.book-film-thumb[aria-current="true"]{
+		margin: 0 8px;
+		opacity: 1;
+	}
+	.viewer.is-book .book-film-thumb[aria-current="true"] img{
+		height: 58px;
+		outline: 2px solid #5b8cff;
+		outline-offset: 1px;
 	}
 }
 
@@ -589,7 +662,8 @@ body.viewer-open{
 	.print-tab::after,
 	.viewer,
 	.book-nav,
-	.book-thumb{
+	.book-thumb,
+	.book-film-thumb{
 		transition: none;
 	}
 }

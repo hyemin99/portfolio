@@ -4,9 +4,9 @@
      (주소 끝에 #pamphlet, #logo, #sign 을 붙이면 그 탭으로 열림)
    - 한 페이지에 4개씩, 5개부터 페이지 버튼이 생김
    - 카드 클릭 시 뷰어에서 크게 보여줌 (지금 탭의 작업을 이전/다음으로 넘겨 봄)
-   - data-layout="book" 인 작업(리플렛·카탈로그)은
-     데스크톱: 펼침면 뷰어 (표지 1장 → 2쪽씩, 아래 썸네일로 바로가기, ← → 로 넘김)
-     모바일  : 한 쪽씩 세로로 보여주고 지금 보는 쪽 번호를 위에 표시
+   - data-layout="book"(카탈로그·잡지형) / "trifold"(3단 리플렛) 인 작업은
+     데스크톱: 펼침면 뷰어 (book: 표지 1장 → 2쪽씩 / trifold: 바깥면 → 안쪽면, 아래 썸네일, ← → 로 넘김)
+     모바일  : 사진 앱처럼 한 장씩 크게 좌우로 밀어서 넘기고, 아래 작은 썸네일 줄로 바로가기
    ========================================================= */
 (function () {
 	'use strict';
@@ -147,8 +147,7 @@
 
 	/* 펼침면 뷰어 상태 */
 	var desktop = window.matchMedia('(min-width: 1025px)');
-	var book = null;   // { spreads, index, spreadEl, labelEl, strip, prev, next } — 책 모드가 아니면 null
-	var pageObserver = null;
+	var book = null;   // 펼침면 뷰어 상태 — 책·3단 모드가 아니면 null
 
 	function thumbOf(li) {
 		return li.querySelector('.print-thumb');
@@ -159,15 +158,15 @@
 		var srcs = btn.getAttribute('data-src').split(',');
 		var title = btn.getAttribute('data-title') || '';
 		var cat = btn.getAttribute('data-cat') || '';
+		var layout = btn.getAttribute('data-layout');
 
 		body.innerHTML = '';
 		book = null;
-		if (pageObserver) { pageObserver.disconnect(); pageObserver = null; }
 
-		var isBook = btn.getAttribute('data-layout') === 'book' && srcs.length > 1;
+		var isBook = (layout === 'book' || layout === 'trifold') && srcs.length > 1;
 		viewer.classList.toggle('is-book', isBook);
 		if (isBook) {
-			renderBook(srcs.map(function (s) { return s.trim(); }), title);
+			renderBook(srcs.map(function (s) { return s.trim(); }), title, layout);
 		} else {
 			srcs.forEach(function (src, i) {
 				var img = document.createElement('img');
@@ -192,9 +191,10 @@
 		scrollBox.scrollTop = 0;
 	}
 
-	/* ---------- 펼침면 뷰어 (data-layout="book") ---------- */
+	/* ---------- 펼침면 뷰어 (data-layout="book" · "trifold") ---------- */
 	var ICON_PREV = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M10.828 12l4.95 4.95-1.414 1.414L8 12l6.364-6.364 1.414 1.414z"/></svg>';
 	var ICON_NEXT = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>';
+	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 	function el(tag, cls) {
 		var node = document.createElement(tag);
@@ -202,33 +202,58 @@
 		return node;
 	}
 
-	// 표지는 한 장, 그 뒤로 2쪽씩 묶음 (남는 마지막 쪽은 한 장)
-	function makeSpreads(total) {
-		var list = [[0]];
-		for (var i = 1; i < total; i += 2) {
-			list.push(i + 1 < total ? [i, i + 1] : [i]);
-		}
-		return list;
-	}
-
-	function spreadLabel(s) {
-		return s.length === 1 ? pad(s[0] + 1) : pad(s[0] + 1) + '–' + pad(s[1] + 1);
-	}
-
-	function renderBook(srcs, title) {
+	/* 쪽(items)과 한 번에 보여줄 묶음(spreads)을 만듦
+	   book    : 표지 1장 → 2쪽씩 (남는 마지막 쪽은 1장)
+	   trifold : 바깥면 / 안쪽면. 이미지 2장(펼친 면 통째) 또는 6장(면마다 1장, 바깥 3 + 안쪽 3) */
+	function makeModel(srcs, title, layout) {
 		var total = srcs.length;
+		var items = [];
+		var spreads = [];
+
+		if (layout === 'trifold') {
+			var sides = ['바깥면', '안쪽면'];
+			var per = total >= 6 ? 3 : 1;
+			srcs.forEach(function (src, n) {
+				var side = sides[Math.floor(n / per)] || ('면 ' + (n + 1));
+				var name = per === 3 ? side + ' ' + (n % 3 + 1) : side;
+				items.push({ src: src, name: name, alt: title + ' 3단 리플렛 ' + name });
+			});
+			for (var i = 0; i < total; i += per) {
+				var idx = [];
+				for (var j = i; j < Math.min(i + per, total); j++) idx.push(j);
+				var sideName = sides[i / per] || ('면 ' + (i / per + 1));
+				spreads.push({ idx: idx, caption: sideName, label: sideName + ' / 전체 ' + Math.ceil(total / per) + '면' });
+			}
+		} else {
+			srcs.forEach(function (src, n) {
+				items.push({ src: src, name: pad(n + 1), alt: title + ' ' + (n + 1) + '쪽 / 전체 ' + total + '쪽' });
+			});
+			spreads.push({ idx: [0], caption: '표지', label: '표지 / 전체 ' + total + '쪽' });
+			for (var k = 1; k < total; k += 2) {
+				var pair = k + 1 < total ? [k, k + 1] : [k];
+				var cap = pair.length === 1 ? pad(pair[0] + 1) : pad(pair[0] + 1) + '–' + pad(pair[1] + 1);
+				spreads.push({ idx: pair, caption: cap, label: cap + '쪽 / 전체 ' + total + '쪽' });
+			}
+		}
+		return { items: items, spreads: spreads, total: total, layout: layout };
+	}
+
+	function renderBook(srcs, title, layout) {
+		var model = makeModel(srcs, title, layout);
+		var items = model.items;
 		var wrapEl = el('div', 'book');
+		var unit = layout === 'trifold' ? '면' : '펼침면';
 
 		/* 데스크톱: 펼침면 + 썸네일 */
 		var stage = el('div', 'book-stage');
 		var prev = el('button', 'book-nav book-prev');
 		prev.type = 'button';
-		prev.setAttribute('aria-label', '이전 펼침면');
+		prev.setAttribute('aria-label', '이전 ' + unit);
 		prev.innerHTML = ICON_PREV;
 		var spreadEl = el('div', 'book-spread');
 		var next = el('button', 'book-nav book-next');
 		next.type = 'button';
-		next.setAttribute('aria-label', '다음 펼침면');
+		next.setAttribute('aria-label', '다음 ' + unit);
 		next.innerHTML = ICON_NEXT;
 		stage.appendChild(prev);
 		stage.appendChild(spreadEl);
@@ -237,89 +262,108 @@
 		var labelEl = el('p', 'book-label');
 		labelEl.setAttribute('aria-live', 'polite');
 
-		var spreads = makeSpreads(total);
 		var strip = el('div', 'book-strip');
 		strip.setAttribute('role', 'group');
-		strip.setAttribute('aria-label', '펼침면 바로가기');
-		spreads.forEach(function (s, k) {
+		strip.setAttribute('aria-label', unit + ' 바로가기');
+		model.spreads.forEach(function (s, k) {
 			var b = el('button', 'book-thumb');
 			b.type = 'button';
-			b.setAttribute('aria-label', spreadLabel(s) + '쪽 보기');
+			b.setAttribute('aria-label', s.caption + ' 보기');
 			var pics = el('span', 'book-thumb-pics');
-			s.forEach(function (n) {
+			s.idx.forEach(function (n) {
 				var im = el('img');
-				im.src = srcs[n];
+				im.src = items[n].src;
 				im.alt = '';
 				im.loading = 'lazy';
 				im.decoding = 'async';
 				pics.appendChild(im);
 			});
 			var cap = el('span', 'book-thumb-num');
-			cap.textContent = k === 0 ? '표지' : spreadLabel(s);
+			cap.textContent = s.caption;
 			b.appendChild(pics);
 			b.appendChild(cap);
 			b.addEventListener('click', function () { showSpread(k); });
 			strip.appendChild(b);
 		});
 
-		/* 모바일: 한 쪽씩 세로로 */
-		var pages = el('div', 'book-pages');
+		/* 모바일: 사진 앱처럼 크게 한 장씩 좌우로 밀고, 아래 작은 썸네일 줄 */
+		var mob = el('div', 'book-mobile');
 		var counter = el('p', 'book-counter');
-		counter.setAttribute('aria-hidden', 'true');   // 화면용 표시. 각 쪽 이미지의 alt 에 번호가 있음
-		counter.textContent = '01 / ' + pad(total);
-		pages.appendChild(counter);
-		srcs.forEach(function (src, n) {
-			var fig = el('figure', 'book-page');
-			fig.setAttribute('data-page', n + 1);
+		counter.setAttribute('aria-live', 'polite');
+		var swipe = el('div', 'book-swipe');
+		swipe.tabIndex = 0;
+		swipe.setAttribute('aria-label', '좌우로 밀어서 넘기기');
+		var film = el('div', 'book-film');
+		film.setAttribute('role', 'group');
+		film.setAttribute('aria-label', '쪽 바로가기');
+		items.forEach(function (it, n) {
+			var slide = el('div', 'book-slide');
 			var im = el('img');
-			im.src = src;
-			im.alt = title + ' ' + (n + 1) + '쪽 / 전체 ' + total + '쪽';
-			im.loading = 'lazy';
+			im.src = it.src;
+			im.alt = it.alt;
+			im.loading = n < 2 ? 'eager' : 'lazy';
 			im.decoding = 'async';
-			fig.appendChild(im);
-			pages.appendChild(fig);
+			slide.appendChild(im);
+			swipe.appendChild(slide);
+
+			var t = el('button', 'book-film-thumb');
+			t.type = 'button';
+			t.setAttribute('aria-label', it.name + ' 보기');
+			var ti = el('img');
+			ti.src = it.src;
+			ti.alt = '';
+			ti.loading = 'lazy';
+			t.appendChild(ti);
+			t.addEventListener('click', function () { slideTo(n, true); });
+			film.appendChild(t);
 		});
+		mob.appendChild(counter);
+		mob.appendChild(swipe);
+		mob.appendChild(film);
 
 		wrapEl.appendChild(stage);
 		wrapEl.appendChild(labelEl);
 		wrapEl.appendChild(strip);
-		wrapEl.appendChild(pages);
+		wrapEl.appendChild(mob);
 		body.appendChild(wrapEl);
 
 		prev.addEventListener('click', function () { showSpread(book.index - 1); });
 		next.addEventListener('click', function () { showSpread(book.index + 1); });
 
-		book = { srcs: srcs, title: title, spreads: spreads, index: 0, spreadEl: spreadEl, labelEl: labelEl, strip: strip, prev: prev, next: next, total: total };
-		showSpread(0);
+		// 밀어서 넘기면 썸네일 줄과 번호를 따라 맞춤
+		var ticking = false;
+		swipe.addEventListener('scroll', function () {
+			if (ticking) return;
+			ticking = true;
+			requestAnimationFrame(function () {
+				ticking = false;
+				var n = Math.round(swipe.scrollLeft / (swipe.clientWidth || 1));
+				if (n !== book.slide) setSlide(n);
+			});
+		}, { passive: true });
 
-		// 모바일: 지금 화면 가운데 있는 쪽 번호를 위에 표시
-		if ('IntersectionObserver' in window) {
-			pageObserver = new IntersectionObserver(function (entries) {
-				entries.forEach(function (en) {
-					if (en.isIntersecting) counter.textContent = pad(Number(en.target.getAttribute('data-page'))) + ' / ' + pad(total);
-				});
-			}, { root: scrollBox, rootMargin: '-45% 0px -45% 0px' });
-			pages.querySelectorAll('.book-page').forEach(function (f) { pageObserver.observe(f); });
-		}
+		book = { model: model, index: 0, slide: -1, spreadEl: spreadEl, labelEl: labelEl, strip: strip, prev: prev, next: next, counter: counter, swipe: swipe, film: film };
+		showSpread(0);
+		setSlide(0);
 	}
 
 	function showSpread(k) {
 		if (!book) return;
-		var s = book.spreads;
+		var s = book.model.spreads;
 		book.index = Math.min(Math.max(k, 0), s.length - 1);
 		var cur = s[book.index];
 
 		book.spreadEl.innerHTML = '';
-		book.spreadEl.classList.toggle('is-pair', cur.length === 2);
-		cur.forEach(function (n) {
+		book.spreadEl.classList.toggle('is-trifold', book.model.layout === 'trifold' && cur.idx.length > 1);
+		cur.idx.forEach(function (n) {
 			var im = el('img');
-			im.src = book.srcs[n];
-			im.alt = book.title + ' ' + (n + 1) + '쪽 / 전체 ' + book.total + '쪽';
+			im.src = book.model.items[n].src;
+			im.alt = book.model.items[n].alt;
 			im.decoding = 'async';
 			book.spreadEl.appendChild(im);
 		});
 
-		book.labelEl.textContent = (book.index === 0 ? '표지' : spreadLabel(cur) + '쪽') + ' / 전체 ' + book.total + '쪽';
+		book.labelEl.textContent = cur.label;
 		book.prev.disabled = book.index === 0;
 		book.next.disabled = book.index === s.length - 1;
 		Array.prototype.forEach.call(book.strip.children, function (b, i) {
@@ -330,6 +374,35 @@
 				b.removeAttribute('aria-current');
 			}
 		});
+	}
+
+	// 모바일: n번째 쪽으로 이동 (썸네일을 눌렀을 때)
+	function slideTo(n, smooth) {
+		var w = book.swipe.clientWidth;
+		book.swipe.scrollTo({ left: n * w, behavior: smooth && !reduceMotion.matches ? 'smooth' : 'auto' });
+		setSlide(n);
+	}
+
+	// 모바일: 번호 표시와 아래 썸네일 줄 맞추기
+	function setSlide(n) {
+		var items = book.model.items;
+		n = Math.min(Math.max(n, 0), items.length - 1);
+		book.slide = n;
+		var prefix = book.model.layout === 'trifold' ? items[n].name + ' · ' : '';
+		book.counter.textContent = prefix + (n + 1) + ' / ' + items.length;
+		var thumbs = book.film.children;
+		Array.prototype.forEach.call(thumbs, function (t, i) {
+			if (i === n) t.setAttribute('aria-current', 'true');
+			else t.removeAttribute('aria-current');
+		});
+		// 지금 썸네일을 줄 가운데로 (페이지 전체가 움직이지 않도록 줄만 스크롤)
+		var t = thumbs[n];
+		if (t) {
+			book.film.scrollTo({
+				left: t.offsetLeft - (book.film.clientWidth - t.offsetWidth) / 2,
+				behavior: reduceMotion.matches ? 'auto' : 'smooth'
+			});
+		}
 	}
 
 	function bookDesktop() {
@@ -363,7 +436,6 @@
 			viewer.hidden = true;
 			body.innerHTML = '';
 			book = null;
-			if (pageObserver) { pageObserver.disconnect(); pageObserver = null; }
 		}, 300);
 		// 뷰어에서 다른 페이지의 작업까지 넘겨 봤다면 그 페이지로 맞춘 뒤 포커스를 돌려줌
 		var li = filtered[current];
