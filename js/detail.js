@@ -1,15 +1,18 @@
 /* =========================================================
    상세페이지 디자인 모음 (detail.html)
-   - 탭: 상세페이지 / 이벤트 (주소 끝에 #event 를 붙이면 이벤트 탭으로 열림)
+   - 탭: 전체 / 상세페이지 / 이벤트 (li 의 data-cat 으로 분류)
+     주소 끝에 #detail 또는 #event 를 붙이면 그 탭으로 열림
    - 썸네일 클릭 시 뷰어에서 전체 상세페이지만 보여줌
    ========================================================= */
 (function () {
 	'use strict';
 
 	var tabs = Array.prototype.slice.call(document.querySelectorAll('.detail-tab'));
+	var panel = document.getElementById('detail-panel');
 	var viewer = document.getElementById('viewer');
-	if (!tabs.length || !viewer) return;
+	if (!tabs.length || !panel || !viewer) return;
 
+	var items = Array.prototype.slice.call(panel.querySelectorAll('.detail-item'));
 	var wrap = document.getElementById('wrap');
 	var scrollBox = viewer.querySelector('.viewer-scroll');
 	var body = viewer.querySelector('.viewer-body');
@@ -24,26 +27,42 @@
 	var progress = viewer.querySelector('.viewer-progress span');
 	var guideBtn = viewer.querySelector('.viewer-guide');
 
-	/* ---------- 탭 ---------- */
-	function panelOf(tab) {
-		return document.getElementById(tab.getAttribute('aria-controls'));
+	/* ---------- 탭 (전체 / 상세페이지 / 이벤트) ---------- */
+	function catOf(tab) {
+		return tab.getAttribute('data-cat');
 	}
 
+	// 탭 옆 숫자: 해당 분류의 작업 개수
 	tabs.forEach(function (tab) {
-		var count = panelOf(tab).querySelectorAll('.detail-item').length;
+		var cat = catOf(tab);
+		var count = items.filter(function (li) {
+			return cat === 'all' || li.getAttribute('data-cat') === cat;
+		}).length;
 		tab.querySelector('.tab-count').textContent = count;
 	});
 
 	function selectTab(tab, focus) {
+		var cat = catOf(tab);
 		tabs.forEach(function (t) {
 			var on = t === tab;
 			t.setAttribute('aria-selected', on ? 'true' : 'false');
 			t.tabIndex = on ? 0 : -1;
-			panelOf(t).hidden = !on;
 		});
+		panel.setAttribute('aria-labelledby', tab.id);
+
+		items.forEach(function (li) {
+			var show = cat === 'all' || li.getAttribute('data-cat') === cat;
+			li.hidden = !show;
+			if (show) {
+				// 탭을 바꿀 때마다 나타나는 애니메이션을 다시 실행
+				li.style.animation = 'none';
+				void li.offsetWidth;
+				li.style.animation = '';
+			}
+		});
+
 		if (focus) tab.focus();
-		var key = tab.id.replace('tab-', '');
-		history.replaceState(null, '', key === 'detail' ? location.pathname : '#' + key);
+		history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat);
 	}
 
 	tabs.forEach(function (tab, i) {
@@ -64,10 +83,10 @@
 	});
 
 	var startTab = document.getElementById('tab-' + location.hash.slice(1));
-	if (startTab && tabs.indexOf(startTab) > -1) selectTab(startTab, false);
+	selectTab(startTab && tabs.indexOf(startTab) > -1 ? startTab : tabs[0], false);
 
 	/* ---------- 뷰어 ---------- */
-	var list = [];      // 지금 열린 탭의 썸네일 버튼들
+	var list = [];      // 지금 탭에서 보이는 썸네일 버튼들
 	var current = 0;
 	var opener = null;  // 뷰어를 닫으면 포커스를 돌려줄 버튼
 
@@ -109,8 +128,9 @@
 	}
 
 	function open(btn) {
-		var panel = btn.closest('.detail-panel');
-		list = Array.prototype.slice.call(panel.querySelectorAll('.detail-thumb'));
+		// 지금 선택된 탭에 보이는 작업들 안에서만 이전/다음 이동
+		list = items.filter(function (li) { return !li.hidden; })
+			.map(function (li) { return li.querySelector('.detail-thumb'); });
 		current = list.indexOf(btn);
 		opener = btn;
 		render();
@@ -149,7 +169,7 @@
 		progress.style.transform = 'scaleX(' + ratio + ')';
 	}
 
-	document.querySelectorAll('.detail-thumb').forEach(function (btn) {
+	panel.querySelectorAll('.detail-thumb').forEach(function (btn) {
 		btn.addEventListener('click', function () {
 			open(btn);
 		});
@@ -172,12 +192,12 @@
 			go(1);
 		} else if (e.key === 'Tab') {
 			// 뷰어 안에서만 포커스가 돌도록
-			var items = Array.prototype.filter.call(
+			var focusables = Array.prototype.filter.call(
 				viewer.querySelectorAll('a[href], button, [tabindex="0"]'),
 				function (el) { return !el.disabled && el.offsetParent !== null; }
 			);
-			var first = items[0];
-			var last = items[items.length - 1];
+			var first = focusables[0];
+			var last = focusables[focusables.length - 1];
 			if (e.shiftKey && document.activeElement === first) {
 				e.preventDefault();
 				last.focus();
