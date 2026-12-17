@@ -93,7 +93,10 @@
 			     data-cat (li)   : pamphlet(팜플렛) / logo(로고) / sign(간판) 중 하나 → 탭 분류
 			     data-src        : 이미지 경로. 쉼표로 여러 장 넣으면 뷰어에서 위에서부터 이어서 보여줍니다. (예: a.jpg, b.jpg)
 			     data-size / data-paper / data-tool : 뷰어 하단 정보. 비워 두면 그 칸은 숨겨집니다.
-			     data-layout="book" : 여러 쪽짜리 리플렛·카탈로그. 데스크톱은 펼침면(표지 1장 → 2쪽씩), 모바일은 한 쪽씩 세로로 보여줍니다.
+			     data-layout="book"    : 카탈로그·잡지형. 데스크톱은 펼침면(표지 1장 → 2쪽씩)으로 보여줍니다.
+			     data-layout="trifold" : 3단 리플렛. data-src 에 펼친 면 2장(바깥면, 안쪽면) 또는 면마다 6장(바깥 3 → 안쪽 3)을 넣으면
+			                             데스크톱은 바깥면 → 안쪽면으로 넘겨 봅니다. (모바일은 6장일 때 한 면씩 더 크게 보여요)
+			     둘 다 모바일에서는 사진 앱처럼 한 장씩 좌우로 밀어서 보고, 아래 작은 썸네일 줄로 바로 이동합니다.
 			     썸네일은 16:10 비율로 잘려 보입니다. 한 페이지에 4개씩 보이고, 5개부터 페이지 버튼이 생깁니다. -->
 			<div class="print-panel" role="tabpanel" id="print-panel" aria-labelledby="tab-all" tabindex="0">
 				<ul class="print-list">
