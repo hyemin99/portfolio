@@ -82,26 +82,31 @@
 
 			<section class="detail-gallery width70" aria-label="상세페이지 작업물">
 				<div class="detail-tabs" role="tablist" aria-label="작업 종류">
-					<button type="button" class="detail-tab" role="tab" id="tab-detail" aria-controls="panel-detail"
-						aria-selected="true">
+					<button type="button" class="detail-tab" role="tab" id="tab-all" data-cat="all"
+						aria-controls="detail-panel" aria-selected="true">
+						전체 <span class="tab-count" aria-hidden="true"></span>
+					</button>
+					<button type="button" class="detail-tab" role="tab" id="tab-detail" data-cat="detail"
+						aria-controls="detail-panel" aria-selected="false" tabindex="-1">
 						상세페이지 <span class="tab-count" aria-hidden="true"></span>
 					</button>
-					<button type="button" class="detail-tab" role="tab" id="tab-event" aria-controls="panel-event"
-						aria-selected="false" tabindex="-1">
+					<button type="button" class="detail-tab" role="tab" id="tab-event" data-cat="event"
+						aria-controls="detail-panel" aria-selected="false" tabindex="-1">
 						이벤트 <span class="tab-count" aria-hidden="true"></span>
 					</button>
 				</div>
 
-				<!-- 상세페이지 탭: 작업을 추가하려면 <li class="detail-item"> 한 덩어리를 복사해서 이미지 경로와 이름만 바꾸세요.
+				<!-- 작업을 추가하려면 <li class="detail-item"> 한 덩어리를 복사해서 바꾸세요.
+			     data-cat (li) : detail(상세페이지) / event(이벤트) 중 하나 → 탭 분류. 전체 탭에는 모두 보입니다.
 			     data-src 에 이미지를 쉼표로 여러 장 넣으면 위에서부터 이어서 보여줍니다. (예: a.jpg, b.jpg)
 			     data-guide 에 PDF 경로를 넣으면 뷰어 상단에 '클라이언트 가이드' 버튼이 생깁니다. (없으면 버튼 숨김) -->
-				<div class="detail-panel" role="tabpanel" id="panel-detail" aria-labelledby="tab-detail" tabindex="0">
+				<div class="detail-panel" role="tabpanel" id="detail-panel" aria-labelledby="tab-all" tabindex="0">
 					<ul class="detail-list">
-						<li class="detail-item">
+						<li class="detail-item" data-cat="detail">
 							<button type="button" class="detail-thumb"
 								data-src="./detail-img/detail/detail01_01.jpg,./detail-img/detail/detail01_02.jpg,./detail-img/detail/detail01_03.jpg,./detail-img/detail/detail01_04.jpg,./detail-img/detail/detail01_05.jpg,./detail-img/detail/detail01_06.jpg,./detail-img/detail/detail01_07.jpg,./detail-img/detail/detail01_08.jpg,./detail-img/detail/detail01_09.jpg,./detail-img/detail/detail01_10.jpg,./detail-img/detail/detail01_11.jpg,./detail-img/detail/detail01_12.jpg,./detail-img/detail/detail01_13.jpg,./detail-img/detail/detail01_14.jpg,./detail-img/detail/detail01_15.jpg,./detail-img/detail/detail01_16.jpg,./detail-img/detail/detail01_17.jpg,./detail-img/detail/detail01_18.jpg,./detail-img/detail/detail01_19.jpg,./detail-img/detail/detail01_20.jpg,./detail-img/detail/detail01_21.jpg,./detail-img/detail/detail01_22.jpg,./detail-img/detail/detail01_23.jpg,./detail-img/detail/detail01_24.jpg,./detail-img/detail/detail01_25.jpg,./detail-img/detail/detail01_26.jpg"
-								data-guide="./detail-img/guide/detail01-guide.pdf" data-title="수앤홈"
-								data-desc="상세페이지 · 어린이가구">
+								data-guide="./detail-img/guide/detail01-guide.pdf"
+								data-title="수앤홈" data-desc="상세페이지 · 어린이가구">
 								<span class="thumb-img"><img src="./detail-img/detail/detail01_thumb.jpg" alt=""
 										loading="lazy"></span>
 								<span class="thumb-info">
@@ -110,7 +115,7 @@
 								</span>
 							</button>
 						</li>
-						<li class="detail-item">
+						<li class="detail-item" data-cat="detail">
 							<button type="button" class="detail-thumb"
 								data-src="./detail-img/detail/detail02_01.jpg,./detail-img/detail/detail02_02.jpg,./detail-img/detail/detail02_03.jpg,./detail-img/detail/detail02_04.jpg,./detail-img/detail/detail02_05.jpg,./detail-img/detail/detail02_06.jpg,./detail-img/detail/detail02_07.jpg,./detail-img/detail/detail02_08.jpg,./detail-img/detail/detail02_09.jpg,./detail-img/detail/detail02_10.jpg"
 								data-title="수앤힐링" data-desc="상세페이지 · 편백원목가구">
@@ -122,7 +127,7 @@
 								</span>
 							</button>
 						</li>
-						<li class="detail-item">
+						<li class="detail-item" data-cat="detail">
 							<button type="button" class="detail-thumb"
 								data-src="./detail-img/detail/detail03_02.jpg,./detail-img/detail/detail03_03.jpg,./detail-img/detail/detail03_04.jpg,./detail-img/detail/detail03_05.jpg,./detail-img/detail/detail03_06.jpg,./detail-img/detail/detail03_07.jpg,./detail-img/detail/detail03_08.jpg,./detail-img/detail/detail03_09.jpg,./detail-img/detail/detail03_10.jpg,./detail-img/detail/detail03_11.jpg,./detail-img/detail/detail03_12.jpg,./detail-img/detail/detail03_13.jpg,./detail-img/detail/detail03_14.jpg,./detail-img/detail/detail03_15.jpg,./detail-img/detail/detail03_16.jpg,./detail-img/detail/detail03_17.jpg,./detail-img/detail/detail03_18.jpg,./detail-img/detail/detail03_19.jpg"
 								data-title="캐빈" data-desc="상세페이지 · 인테리어소품">
@@ -134,7 +139,7 @@
 								</span>
 							</button>
 						</li>
-						<li class="detail-item">
+						<li class="detail-item" data-cat="detail">
 							<button type="button" class="detail-thumb"
 								data-src="./detail-img/detail/detail04_01.jpg,./detail-img/detail/detail04_02.gif,./detail-img/detail/detail04_03.jpg,./detail-img/detail/detail04_04.jpg,./detail-img/detail/detail04_05.jpg,./detail-img/detail/detail04_06.jpg,./detail-img/detail/detail04_07.gif,./detail-img/detail/detail04_08.jpg,./detail-img/detail/detail04_09.jpg,./detail-img/detail/detail04_10.jpg,./detail-img/detail/detail04_11.jpg,./detail-img/detail/detail04_12.jpg,./detail-img/detail/detail04_13.jpg,./detail-img/detail/detail04_14.jpg,./detail-img/detail/detail04_15.jpg,./detail-img/detail/detail04_16.jpg,./detail-img/detail/detail04_17.jpg,./detail-img/detail/detail04_18.jpg,./detail-img/detail/detail04_19.jpg,./detail-img/detail/detail04_20.jpg,./detail-img/detail/detail04_21.jpg,./detail-img/detail/detail04_22.jpg,./detail-img/detail/detail04_23.jpg,./detail-img/detail/detail04_24.jpg,./detail-img/detail/detail04_25.jpg,./detail-img/detail/detail04_26.jpg,./detail-img/detail/detail04_27.jpg,./detail-img/detail/detail04_28.jpg,./detail-img/detail/detail04_29.jpg,./detail-img/detail/detail04_30.jpg,./detail-img/detail/detail04_31.jpg,./detail-img/detail/detail04_32.jpg,./detail-img/detail/detail04_33.jpg,./detail-img/detail/detail04_34.jpg,./detail-img/detail/detail04_35.jpg,./detail-img/detail/detail04_36.jpg,./detail-img/detail/detail04_37.jpg,./detail-img/detail/detail04_38.jpg,./detail-img/detail/detail04_39.jpg,./detail-img/detail/detail04_40.jpg,./detail-img/detail/detail04_41.jpg,./detail-img/detail/detail04_42.jpg,./detail-img/detail/detail04_43.jpg,./detail-img/detail/detail04_44.gif,./detail-img/detail/detail04_45.jpg,./detail-img/detail/detail04_46.jpg,./detail-img/detail/detail04_47.jpg,./detail-img/detail/detail04_48.jpg,./detail-img/detail/detail04_49.jpg,./detail-img/detail/detail04_50.jpg,./detail-img/detail/detail04_51.jpg"
 								data-title="수앤스톤" data-desc="상세페이지 · 돌침대/쇼파">
@@ -146,15 +151,9 @@
 								</span>
 							</button>
 						</li>
-					</ul>
-				</div>
-
-				<!-- 이벤트 탭 -->
-				<div class="detail-panel" role="tabpanel" id="panel-event" aria-labelledby="tab-event" tabindex="0"
-					hidden>
-					<ul class="detail-list">
-						<li class="detail-item">
-							<button type="button" class="detail-thumb" data-src="./detail-img/event/event01.jpg"
+						<li class="detail-item" data-cat="event">
+							<button type="button" class="detail-thumb"
+								data-src="./detail-img/event/event01.jpg"
 								data-title="브랜드명 01" data-desc="이벤트 · 카테고리">
 								<span class="thumb-img"><img src="./detail-img/event/event01.jpg" alt=""
 										loading="lazy"></span>
@@ -164,8 +163,9 @@
 								</span>
 							</button>
 						</li>
-						<li class="detail-item">
-							<button type="button" class="detail-thumb" data-src="./detail-img/event/event02.jpg"
+						<li class="detail-item" data-cat="event">
+							<button type="button" class="detail-thumb"
+								data-src="./detail-img/event/event02.jpg"
 								data-title="브랜드명 02" data-desc="이벤트 · 카테고리">
 								<span class="thumb-img"><img src="./detail-img/event/event02.jpg" alt=""
 										loading="lazy"></span>
@@ -175,8 +175,9 @@
 								</span>
 							</button>
 						</li>
-						<li class="detail-item">
-							<button type="button" class="detail-thumb" data-src="./detail-img/event/event03.jpg"
+						<li class="detail-item" data-cat="event">
+							<button type="button" class="detail-thumb"
+								data-src="./detail-img/event/event03.jpg"
 								data-title="브랜드명 03" data-desc="이벤트 · 카테고리">
 								<span class="thumb-img"><img src="./detail-img/event/event03.jpg" alt=""
 										loading="lazy"></span>
@@ -186,8 +187,9 @@
 								</span>
 							</button>
 						</li>
-						<li class="detail-item">
-							<button type="button" class="detail-thumb" data-src="./detail-img/event/event04.jpg"
+						<li class="detail-item" data-cat="event">
+							<button type="button" class="detail-thumb"
+								data-src="./detail-img/event/event04.jpg"
 								data-title="브랜드명 04" data-desc="이벤트 · 카테고리">
 								<span class="thumb-img"><img src="./detail-img/event/event04.jpg" alt=""
 										loading="lazy"></span>
