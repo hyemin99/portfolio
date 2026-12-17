@@ -86,10 +86,13 @@ $(function () {
     return false;
   });
 
-  /* AOS: 아래 3개 외에는 라이브러리 기본값과 같아서 생략 */
-  AOS.init({
-    offset: 200,
-    duration: 700,
-    once: true
-  });
+  /* AOS: 라이브러리를 불러온 페이지(index · project)에서만 실행
+     아래 3개 외에는 라이브러리 기본값과 같아서 생략 */
+  if (window.AOS) {
+    AOS.init({
+      offset: 200,
+      duration: 700,
+      once: true
+    });
+  }
 });
