@@ -350,18 +350,3 @@
 		bottom: 17%;
 	}
 }
-
-/* 작은 휴대폰: 긴 페이지 타이틀(CONTACT 등)이 두 줄로 끊기지 않게, 어빌리티 아이콘은 작게 */
-@media all and (max-width:480px) {
-	#sub-page-tit span {
-		font-size: 11vw;
-		margin-right: 1.6vw;
-	}
-	.ability-content img{
-		width: 56px;
-	}
-	.ability-txt-group{
-		width: calc(100% - 76px);
-		margin-top: 8px;
-	}
-}

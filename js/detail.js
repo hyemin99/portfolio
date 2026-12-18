@@ -83,8 +83,6 @@
 		});
 	});
 
-	// 메인 대표작에서 넘어온 경우: detail.html?open=번호 → 전체 탭 기준 그 순서의 작업을 바로 엶 (아래 뷰어 준비 후 실행)
-	var openParam = Number(new URLSearchParams(location.search).get('open')) || 0;
 	var startTab = document.getElementById('tab-' + location.hash.slice(1));
 	selectTab(startTab && tabs.indexOf(startTab) > -1 ? startTab : tabs[0], false);
 
@@ -233,8 +231,4 @@
 			}
 		}
 	});
-	if (openParam) {
-		var openBtn = items[openParam - 1] && items[openParam - 1].querySelector('.detail-thumb');
-		if (openBtn && !items[openParam - 1].hidden) open(openBtn);
-	}
 })();
