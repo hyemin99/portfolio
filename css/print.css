@@ -667,3 +667,8 @@ body.viewer-open{
 		transition: none;
 	}
 }
+
+/* 작업이 적어 JS 가 탭 줄을 숨겼을 때 */
+.print-tabs[hidden]{
+	display: none;
+}
