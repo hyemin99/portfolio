@@ -627,3 +627,143 @@ footer a:hover{
 		font-size: 14px;
 	}
 }
+
+/* 프로젝트 모음 페이지 하단: 다음 프로젝트로 이어보기 */
+.project-nav{
+	flex-direction: column;
+	align-items: center;
+	gap: 48px;
+}
+.next-project{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: end;
+	gap: 6px 24px;
+	width: 100%;
+	padding: 36px 0 40px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	color: #fff;
+}
+.next-label{
+	grid-column: 1 / -1;
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #5b8cff;
+}
+.next-name{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 18px;
+	font-size: 48px;
+	font-weight: 800;
+	line-height: 1.15;
+	text-transform: uppercase;
+	transition: color 0.3s ease;
+}
+.next-ko{
+	font-size: 16px;
+	font-weight: 700;
+	color: rgba(255, 255, 255, 0.6);
+	text-transform: none;
+}
+.next-arr{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 50%;
+	transition: 0.3s ease;
+}
+.next-arr svg{
+	fill: currentColor;
+	transition: transform 0.3s ease;
+}
+.next-project:hover .next-name{
+	color: #5b8cff;
+}
+.next-project:hover .next-arr{
+	border-color: #5b8cff;
+	background-color: #5b8cff;
+}
+.next-project:hover .next-arr svg{
+	transform: translateX(4px);
+}
+@media all and (max-width: 768px){
+	.project-nav{
+		gap: 36px;
+	}
+	.next-project{
+		padding: 24px 0 28px;
+	}
+	.next-name{
+		font-size: 28px;
+	}
+	.next-ko{
+		font-size: 14px;
+	}
+	.next-arr{
+		width: 48px;
+		height: 48px;
+	}
+}
+
+/* PC(1025px 이상)는 상단 메뉴가 다 보이므로 햄버거 버튼은 숨김 */
+@media all and (min-width: 1025px){
+	#hamburger,
+	.nav-ico{
+		display: none;
+	}
+}
+
+/* 연락처: 이력서 · 자기소개서 바로 보기 (index · contact 공용) */
+.contact-docs{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 28px;
+}
+.resume-link{
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 22px;
+	line-height: 46px;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 50px;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 700;
+	transition: 0.3s ease;
+}
+.resume-link svg{
+	stroke: currentColor;
+}
+.resume-link:hover{
+	border-color: #5b8cff;
+	background-color: #5b8cff;
+}
+/* 오픈카카오: PC는 QR, 모바일은 바로가기 버튼 (휴대폰으로 자기 화면의 QR은 찍을 수 없어서) */
+.kakao-btn{
+	display: none;
+}
+@media all and (max-width: 768px){
+	.open-kakao img{
+		display: none;
+	}
+	.open-kakao .kakao-btn{
+		display: inline-flex;
+		align-items: center;
+		padding: 0 22px;
+		line-height: 46px;
+		border-radius: 50px;
+		background-color: #fee500;
+		color: #191919;
+		font-size: 14px;
+		font-weight: 800;
+	}
+}
