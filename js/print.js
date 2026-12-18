@@ -1,7 +1,7 @@
 /* =========================================================
    출력물 디자인 모음 (print.html)
-   - 탭: 전체 / 팜플렛 / 전단
-     (주소 끝에 #pamphlet, #flyer 를 붙이면 그 탭으로 열림)
+   - 탭: 전체 / 팜플렛 / 로고 / 간판
+     (주소 끝에 #pamphlet, #logo, #sign 을 붙이면 그 탭으로 열림)
    - 한 페이지에 4개씩, 5개부터 페이지 버튼이 생김
    - 카드 클릭 시 뷰어에서 크게 보여줌 (지금 탭의 작업을 이전/다음으로 넘겨 봄)
    - data-layout="book"(카탈로그·잡지형) / "trifold"(3단 리플렛) 인 작업은
@@ -39,16 +39,7 @@
 			return li.getAttribute('data-cat') === cat;
 		}).length;
 		tab.querySelector('.tab-count').textContent = count;
-		// 작업이 없는 탭은 숨김
-		if (cat !== 'all' && count === 0) tab.hidden = true;
 	});
-	tabs = tabs.filter(function (t) { return !t.hidden; });
-	// 작업이 적을 때(TAB_MIN 개 이하)는 탭 줄 전체를 숨기고 카드의 태그로만 구분. 작업이 늘면 자동으로 다시 보임
-	var TAB_MIN = 4;
-	if (items.length <= TAB_MIN) document.querySelector('.print-tabs').hidden = true;
-
-	// 메인 대표작에서 넘어온 경우: print.html?open=번호 → 전체 탭 기준 그 순서의 작업을 바로 엶
-	var openParam = Number(new URLSearchParams(location.search).get('open')) || 0;
 
 	function selectTab(tab, focus) {
 		var cat = tab.getAttribute('data-cat');
@@ -499,8 +490,4 @@
 	/* ---------- 시작 ---------- */
 	var startTab = document.getElementById('tab-' + location.hash.slice(1));
 	selectTab(startTab && tabs.indexOf(startTab) > -1 ? startTab : tabs[0], false);
-	if (openParam && items[openParam - 1] && filtered.indexOf(items[openParam - 1]) > -1) {
-		showPage(Math.floor((openParam - 1) / PER_PAGE), false);
-		open(items[openParam - 1]);
-	}
 })();
