@@ -767,3 +767,13 @@ footer a:hover{
 		font-weight: 800;
 	}
 }
+
+/* 모바일: 연락처 영역 버튼(이력서 · 자기소개서 · 오픈채팅) 가운데 정렬 */
+@media all and (max-width: 768px){
+	.contact-docs{
+		justify-content: center;
+	}
+	.open-kakao{
+		text-align: center;
+	}
+}
