@@ -752,10 +752,25 @@ footer a:hover{
 	display: none;
 }
 @media all and (max-width: 768px){
+	/* QR 이미지는 그대로 보여 주고, 그 가운데에 바로가기 버튼을 올림 */
+	.open-kakao{
+		position: relative;
+		display: block;
+		width: min(70%, 260px);
+		margin: 0 auto;
+	}
 	.open-kakao img{
-		display: none;
+		display: block;
+		width: 100%;
+		filter: brightness(0.65);   /* 버튼이 잘 보이도록 QR 을 살짝 어둡게 */
 	}
 	.open-kakao .kakao-btn{
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		white-space: nowrap;
+		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 		display: inline-flex;
 		align-items: center;
 		padding: 0 22px;
@@ -772,8 +787,5 @@ footer a:hover{
 @media all and (max-width: 768px){
 	.contact-docs{
 		justify-content: center;
-	}
-	.open-kakao{
-		text-align: center;
 	}
 }
