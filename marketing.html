@@ -4,14 +4,14 @@
 	<meta charset="utf-8">
 	<title>마케팅 | 김혜민 포트폴리오</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="디자이너 김혜민이 기획 · 디자인한 블로그와 인스타그램 마케팅 콘텐츠 모음입니다.">
+	<meta name="description" content="디자이너 김혜민이 기획 · 디자인한 블로그 마케팅 콘텐츠 모음입니다.">
 
 	<!-- 링크 공유 미리보기 (카카오톡 · 페이스북 등) -->
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="김혜민 포트폴리오">
 	<meta property="og:url" content="https://hyemin99.github.io/portfolio/marketing.html">
 	<meta property="og:title" content="마케팅 | 김혜민 포트폴리오">
-	<meta property="og:description" content="디자이너 김혜민이 기획 · 디자인한 블로그와 인스타그램 마케팅 콘텐츠 모음입니다.">
+	<meta property="og:description" content="디자이너 김혜민이 기획 · 디자인한 블로그 마케팅 콘텐츠 모음입니다.">
 	<meta property="og:image" content="https://hyemin99.github.io/portfolio/img/og-image.jpg">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -70,33 +70,26 @@
 					<span aria-hidden="true">g</span>
 				</h1>
 				<p class="txt sub-txt">
-					한 브랜드의 블로그와 인스타그램 콘텐츠를 기획하고 디자인했습니다.<br>
-					글을 누르면 전체 내용을, 게시물을 누르면 카드뉴스를 넘겨 볼 수 있습니다.
+					한 브랜드의 블로그 콘텐츠를 기획하고 디자인했습니다.<br>
+					글을 누르면 블로그 원문이 새 창으로 열립니다.
 				</p>
 			</div>
 		</div>
 
 		<section class="mk-gallery width70" aria-label="마케팅 작업">
-			<div class="mk-tabs" role="tablist" aria-label="매체">
-				<button type="button" class="mk-tab" role="tab" id="tab-blog" aria-controls="panel-blog" aria-selected="true">
+			<div class="mk-tabs">
+				<h2 class="mk-tab is-on" id="blog-title">
 					<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>블로그 <span class="tab-count" aria-hidden="true"></span>
-				</button>
-				<button type="button" class="mk-tab" role="tab" id="tab-insta" aria-controls="panel-insta" aria-selected="false" tabindex="-1">
-					<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5"/></svg>인스타그램 <span class="tab-count" aria-hidden="true"></span>
-				</button>
+				</h2>
 			</div>
 
-			<!-- 블로그 탭: <li class="mk-item"> 한 덩어리가 글 하나입니다.
-			     data-src  : 뷰어에 보일 본문 캡처. 쉼표로 여러 장 넣으면 위에서부터 이어서 보여줍니다.
-			     data-link : 블로그 원문 주소. 넣으면 뷰어에 "원문 보기" 버튼이 생깁니다.
+			<!-- 블로그: <li class="mk-item"> 한 덩어리가 글 하나입니다.
+			     href : 블로그 글 주소. 누르면 그 글이 새 창으로 바로 열립니다. (지금은 수앤홈 블로그 첫 화면으로 임시 연결)
 			     썸네일(-thumb.jpg)은 16:10으로 잘려 보입니다. 4개씩 보이고 5개부터 페이지 버튼이 생깁니다. -->
-			<div class="mk-panel" role="tabpanel" id="panel-blog" aria-labelledby="tab-blog" tabindex="0" data-per="4">
+			<div class="mk-panel" id="panel-blog" role="region" aria-labelledby="blog-title" data-per="4">
 				<ul class="blog-list">
 					<li class="mk-item">
-						<button type="button" class="blog-row"
-							data-src="./marketing-img/blog/blog01.jpg"
-							data-title="[블로그 글 제목 01]" data-desc="제품 소개"
-							data-link="">
+						<a class="blog-row" href="https://blog.naver.com/soonhome1975" target="_blank" rel="noopener noreferrer">
 							<span class="blog-thumb"><img src="./marketing-img/blog/blog01-thumb.jpg" alt="" loading="lazy"></span>
 							<span class="blog-body">
 								<span class="blog-meta"><b class="mk-num" aria-hidden="true"></b><span>제품 소개</span><span>[0000.00.00]</span></span>
@@ -107,13 +100,11 @@
 									<span class="blog-more" aria-hidden="true">VIEW <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"/></svg></span>
 								</span>
 							</span>
-						</button>
+							<span class="sr-only">(새 창)</span>
+						</a>
 					</li>
 					<li class="mk-item">
-						<button type="button" class="blog-row"
-							data-src="./marketing-img/blog/blog02.jpg"
-							data-title="[블로그 글 제목 02]" data-desc="활용 팁"
-							data-link="">
+						<a class="blog-row" href="https://blog.naver.com/soonhome1975" target="_blank" rel="noopener noreferrer">
 							<span class="blog-thumb"><img src="./marketing-img/blog/blog02-thumb.jpg" alt="" loading="lazy"></span>
 							<span class="blog-body">
 								<span class="blog-meta"><b class="mk-num" aria-hidden="true"></b><span>활용 팁</span><span>[0000.00.00]</span></span>
@@ -124,13 +115,11 @@
 									<span class="blog-more" aria-hidden="true">VIEW <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"/></svg></span>
 								</span>
 							</span>
-						</button>
+							<span class="sr-only">(새 창)</span>
+						</a>
 					</li>
 					<li class="mk-item">
-						<button type="button" class="blog-row"
-							data-src="./marketing-img/blog/blog03.jpg"
-							data-title="[블로그 글 제목 03]" data-desc="후기 · 사례"
-							data-link="">
+						<a class="blog-row" href="https://blog.naver.com/soonhome1975" target="_blank" rel="noopener noreferrer">
 							<span class="blog-thumb"><img src="./marketing-img/blog/blog03-thumb.jpg" alt="" loading="lazy"></span>
 							<span class="blog-body">
 								<span class="blog-meta"><b class="mk-num" aria-hidden="true"></b><span>후기 · 사례</span><span>[0000.00.00]</span></span>
@@ -141,13 +130,11 @@
 									<span class="blog-more" aria-hidden="true">VIEW <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"/></svg></span>
 								</span>
 							</span>
-						</button>
+							<span class="sr-only">(새 창)</span>
+						</a>
 					</li>
 					<li class="mk-item">
-						<button type="button" class="blog-row"
-							data-src="./marketing-img/blog/blog04.jpg"
-							data-title="[블로그 글 제목 04]" data-desc="이벤트"
-							data-link="">
+						<a class="blog-row" href="https://blog.naver.com/soonhome1975" target="_blank" rel="noopener noreferrer">
 							<span class="blog-thumb"><img src="./marketing-img/blog/blog04-thumb.jpg" alt="" loading="lazy"></span>
 							<span class="blog-body">
 								<span class="blog-meta"><b class="mk-num" aria-hidden="true"></b><span>이벤트</span><span>[0000.00.00]</span></span>
@@ -158,134 +145,11 @@
 									<span class="blog-more" aria-hidden="true">VIEW <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"/></svg></span>
 								</span>
 							</span>
-						</button>
+							<span class="sr-only">(새 창)</span>
+						</a>
 					</li>
 				</ul>
 				<nav class="mk-paging" aria-label="블로그 페이지" hidden>
-					<button type="button" class="paging-btn paging-prev" aria-label="이전 페이지">
-						<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M10.828 12l4.95 4.95-1.414 1.414L8 12l6.364-6.364 1.414 1.414z"/></svg>
-					</button>
-					<span class="paging-nums"></span>
-					<button type="button" class="paging-btn paging-next" aria-label="다음 페이지">
-						<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>
-					</button>
-				</nav>
-			</div>
-
-			<!-- 인스타그램 탭: <li class="mk-item"> 한 덩어리가 게시물 하나입니다.
-			     data-src  : 카드뉴스 이미지들을 순서대로 쉼표로. 한 장이면 하나만 넣으면 됩니다. (4:5 비율 권장, 1080 x 1350)
-			     data-caption / data-tags : 뷰어 오른쪽 캡션과 해시태그
-			     data-link : 인스타 게시물 주소. 넣으면 뷰어에 "게시물 보기" 버튼이 생깁니다.
-			     여러 장인 게시물은 카드 오른쪽 위 아이콘 <span class="post-multi">를 넣어 주세요. 9개씩 보입니다. -->
-			<div class="mk-panel" role="tabpanel" id="panel-insta" aria-labelledby="tab-insta" tabindex="0" data-per="9" hidden>
-				<ul class="insta-feed">
-					<li class="mk-item">
-						<button type="button" class="insta-post"
-							data-src="./marketing-img/insta/insta01-1.jpg, ./marketing-img/insta/insta01-2.jpg, ./marketing-img/insta/insta01-3.jpg, ./marketing-img/insta/insta01-4.jpg, ./marketing-img/insta/insta01-5.jpg"
-							data-title="[게시물 제목 01]" data-desc="카드뉴스 · 5장"
-							data-caption="[게시물 캡션 · 첫 줄에 핵심 메시지, 기획 의도는 짧게]"
-							data-tags="#키워드 #키워드 #키워드"
-							data-link="">
-							<span class="post-img"><img src="./marketing-img/insta/insta01-1.jpg" alt="" loading="lazy"></span>
-							<span class="post-multi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg></span>
-							<span class="post-hover"><strong>[게시물 제목 01]</strong><span>카드뉴스 · 5장</span></span>
-						</button>
-					</li>
-					<li class="mk-item">
-						<button type="button" class="insta-post"
-							data-src="./marketing-img/insta/insta02-1.jpg"
-							data-title="[게시물 제목 02]" data-desc="단일 이미지"
-							data-caption="[게시물 캡션 · 첫 줄에 핵심 메시지, 기획 의도는 짧게]"
-							data-tags="#키워드 #키워드 #키워드"
-							data-link="">
-							<span class="post-img"><img src="./marketing-img/insta/insta02-1.jpg" alt="" loading="lazy"></span>
-							<span class="post-hover"><strong>[게시물 제목 02]</strong><span>단일 이미지</span></span>
-						</button>
-					</li>
-					<li class="mk-item">
-						<button type="button" class="insta-post"
-							data-src="./marketing-img/insta/insta03-1.jpg, ./marketing-img/insta/insta03-2.jpg, ./marketing-img/insta/insta03-3.jpg, ./marketing-img/insta/insta03-4.jpg, ./marketing-img/insta/insta03-5.jpg, ./marketing-img/insta/insta03-6.jpg"
-							data-title="[게시물 제목 03]" data-desc="카드뉴스 · 6장"
-							data-caption="[게시물 캡션 · 첫 줄에 핵심 메시지, 기획 의도는 짧게]"
-							data-tags="#키워드 #키워드 #키워드"
-							data-link="">
-							<span class="post-img"><img src="./marketing-img/insta/insta03-1.jpg" alt="" loading="lazy"></span>
-							<span class="post-multi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg></span>
-							<span class="post-hover"><strong>[게시물 제목 03]</strong><span>카드뉴스 · 6장</span></span>
-						</button>
-					</li>
-					<li class="mk-item">
-						<button type="button" class="insta-post"
-							data-src="./marketing-img/insta/insta04-1.jpg, ./marketing-img/insta/insta04-2.jpg, ./marketing-img/insta/insta04-3.jpg, ./marketing-img/insta/insta04-4.jpg"
-							data-title="[게시물 제목 04]" data-desc="카드뉴스 · 4장"
-							data-caption="[게시물 캡션 · 첫 줄에 핵심 메시지, 기획 의도는 짧게]"
-							data-tags="#키워드 #키워드 #키워드"
-							data-link="">
-							<span class="post-img"><img src="./marketing-img/insta/insta04-1.jpg" alt="" loading="lazy"></span>
-							<span class="post-multi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg></span>
-							<span class="post-hover"><strong>[게시물 제목 04]</strong><span>카드뉴스 · 4장</span></span>
-						</button>
-					</li>
-					<li class="mk-item">
-						<button type="button" class="insta-post"
-							data-src="./marketing-img/insta/insta05-1.jpg"
-							data-title="[게시물 제목 05]" data-desc="단일 이미지"
-							data-caption="[게시물 캡션 · 첫 줄에 핵심 메시지, 기획 의도는 짧게]"
-							data-tags="#키워드 #키워드 #키워드"
-							data-link="">
-							<span class="post-img"><img src="./marketing-img/insta/insta05-1.jpg" alt="" loading="lazy"></span>
-							<span class="post-hover"><strong>[게시물 제목 05]</strong><span>단일 이미지</span></span>
-						</button>
-					</li>
-					<li class="mk-item">
-						<button type="button" class="insta-post"
-							data-src="./marketing-img/insta/insta06-1.jpg, ./marketing-img/insta/insta06-2.jpg, ./marketing-img/insta/insta06-3.jpg, ./marketing-img/insta/insta06-4.jpg, ./marketing-img/insta/insta06-5.jpg"
-							data-title="[게시물 제목 06]" data-desc="카드뉴스 · 5장"
-							data-caption="[게시물 캡션 · 첫 줄에 핵심 메시지, 기획 의도는 짧게]"
-							data-tags="#키워드 #키워드 #키워드"
-							data-link="">
-							<span class="post-img"><img src="./marketing-img/insta/insta06-1.jpg" alt="" loading="lazy"></span>
-							<span class="post-multi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg></span>
-							<span class="post-hover"><strong>[게시물 제목 06]</strong><span>카드뉴스 · 5장</span></span>
-						</button>
-					</li>
-					<li class="mk-item">
-						<button type="button" class="insta-post"
-							data-src="./marketing-img/insta/insta07-1.jpg, ./marketing-img/insta/insta07-2.jpg, ./marketing-img/insta/insta07-3.jpg"
-							data-title="[게시물 제목 07]" data-desc="카드뉴스 · 3장"
-							data-caption="[게시물 캡션 · 첫 줄에 핵심 메시지, 기획 의도는 짧게]"
-							data-tags="#키워드 #키워드 #키워드"
-							data-link="">
-							<span class="post-img"><img src="./marketing-img/insta/insta07-1.jpg" alt="" loading="lazy"></span>
-							<span class="post-multi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg></span>
-							<span class="post-hover"><strong>[게시물 제목 07]</strong><span>카드뉴스 · 3장</span></span>
-						</button>
-					</li>
-					<li class="mk-item">
-						<button type="button" class="insta-post"
-							data-src="./marketing-img/insta/insta08-1.jpg"
-							data-title="[게시물 제목 08]" data-desc="단일 이미지"
-							data-caption="[게시물 캡션 · 첫 줄에 핵심 메시지, 기획 의도는 짧게]"
-							data-tags="#키워드 #키워드 #키워드"
-							data-link="">
-							<span class="post-img"><img src="./marketing-img/insta/insta08-1.jpg" alt="" loading="lazy"></span>
-							<span class="post-hover"><strong>[게시물 제목 08]</strong><span>단일 이미지</span></span>
-						</button>
-					</li>
-					<li class="mk-item">
-						<button type="button" class="insta-post"
-							data-src="./marketing-img/insta/insta09-1.jpg, ./marketing-img/insta/insta09-2.jpg, ./marketing-img/insta/insta09-3.jpg, ./marketing-img/insta/insta09-4.jpg, ./marketing-img/insta/insta09-5.jpg, ./marketing-img/insta/insta09-6.jpg"
-							data-title="[게시물 제목 09]" data-desc="카드뉴스 · 6장"
-							data-caption="[게시물 캡션 · 첫 줄에 핵심 메시지, 기획 의도는 짧게]"
-							data-tags="#키워드 #키워드 #키워드"
-							data-link="">
-							<span class="post-img"><img src="./marketing-img/insta/insta09-1.jpg" alt="" loading="lazy"></span>
-							<span class="post-multi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg></span>
-							<span class="post-hover"><strong>[게시물 제목 09]</strong><span>카드뉴스 · 6장</span></span>
-						</button>
-					</li>
-				</ul>
-				<nav class="mk-paging" aria-label="인스타그램 페이지" hidden>
 					<button type="button" class="paging-btn paging-prev" aria-label="이전 페이지">
 						<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M10.828 12l4.95 4.95-1.414 1.414L8 12l6.364-6.364 1.414 1.414z"/></svg>
 					</button>
@@ -305,52 +169,6 @@
 		</nav>
 	</main>
 
-	<!-- 뷰어 (블로그 글 / 인스타 게시물 클릭 시 열림) -->
-	<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
-		<div class="viewer-bar">
-			<div class="viewer-info">
-				<span class="viewer-count" aria-live="polite"></span>
-				<h2 class="viewer-title" id="viewer-title"></h2>
-				<span class="viewer-desc"></span>
-			</div>
-			<div class="viewer-ctrl">
-				<a class="viewer-link" href="#" target="_blank" rel="noopener noreferrer" hidden><span class="viewer-link-txt">원문 보기</span>
-					<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg>
-				</a>
-				<button type="button" class="viewer-btn viewer-prev" aria-label="이전 작업">
-					<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M10.828 12l4.95 4.95-1.414 1.414L8 12l6.364-6.364 1.414 1.414z"/></svg>
-				</button>
-				<button type="button" class="viewer-btn viewer-next" aria-label="다음 작업">
-					<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>
-				</button>
-				<button type="button" class="viewer-btn viewer-close" aria-label="닫기">
-					<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z"/></svg>
-				</button>
-			</div>
-		</div>
-		<div class="viewer-scroll" tabindex="0" aria-label="콘텐츠 보기 영역">
-			<div class="blog-view" hidden></div>
-			<div class="insta-view" hidden>
-				<div class="insta-slide" role="group" aria-roledescription="카드뉴스">
-					<img src="" alt="">
-					<button type="button" class="slide-btn slide-prev" aria-label="이전 장">
-						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M10.828 12l4.95 4.95-1.414 1.414L8 12l6.364-6.364 1.414 1.414z"/></svg>
-					</button>
-					<button type="button" class="slide-btn slide-next" aria-label="다음 장">
-						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>
-					</button>
-					<span class="slide-count" aria-live="polite"></span>
-					<span class="slide-dots" aria-hidden="true"></span>
-				</div>
-				<div class="insta-side">
-					<!-- 계정명은 여기 한 곳만 바꾸면 모든 게시물에 적용됩니다. -->
-					<div class="insta-acc"><span class="insta-avatar" aria-hidden="true"></span><strong>[@계정명]</strong></div>
-					<p class="insta-caption"></p>
-					<p class="insta-tags"></p>
-				</div>
-			</div>
-		</div>
-	</div>
 	<div class="scroll-ani" aria-hidden="true">
 		<div class="scroll-action"></div><div>SCROLL</div>
 	</div>
