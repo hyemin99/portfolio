@@ -64,64 +64,43 @@
 		<div id="sidemenu-container"></div>
 		<main class="content-wrap" id="main" tabindex="-1">
 			<h1 class="sr-only">김혜민 포트폴리오</h1>
+			<!-- 메인 슬라이드 (A안 인덱스형): 왼쪽 텍스트 + 아래 카테고리 목록, 오른쪽 작업 이미지, 뒤에 옅은 큰 번호
+			     이미지: img/slide-items01~03.png (같은 이름으로 덮어쓰면 바로 바뀝니다) -->
 			<section class="slide-content" aria-roledescription="carousel" aria-label="대표 프로젝트">
 				<div class="swiper-container">
 					<div class="swiper-wrapper" aria-live="off">
-						<div class="swiper-slide main-slide" role="group" aria-roledescription="슬라이드"
-							aria-label="1 / 3">
-							<div class="img-group img-right">
-								<a href="./detail.html"><img src="./img/slide-items01.png"
-										alt="상세페이지 디자인 작업 화면"></a>
-							</div>
-							<div class="img-group img-left" aria-hidden="true">
-								<div data-val="-8" class="comet01 img-single"></div>
-								<div data-val="7" class="comet02 img-single02"></div>
-								<div data-val="-2" class="comet03 img-single02"></div>
-								<div data-val="7" class="comet04 img-single"></div>
+						<div class="swiper-slide" role="group" aria-roledescription="슬라이드" aria-label="1 / 3">
+							<span class="slide-bg-num" aria-hidden="true">01</span>
+							<div class="slide-img">
+								<a href="./detail.html" tabindex="-1" aria-hidden="true"><img src="./img/slide-items01.png" alt=""></a>
 							</div>
 							<div class="project-info">
-								<span class="slide-num" aria-hidden="true"><b>01</b> / 03</span>
+								<span class="slide-num" lang="en">Selected work · <b>01</b> / 03</span>
 								<h2 class="project-tit">
 									<span class="tit-en" lang="en">Detail Page</span>
-									<span class="tit-ko">상세페이지 디자인 (인하우스)</span>
+									<span class="tit-ko">상세페이지 디자인</span>
 								</h2>
 								<p class="project-txt">
 									<span>제품이 한눈에 읽히는 판매 상세페이지와</span>
 									<span>시즌 이벤트 페이지를 디자인합니다.</span>
 								</p>
 								<span class="page-btn">
-									<a class="go-page" href="./detail.html" aria-label="GO PAGE: 상세페이지 디자인 모음 보기">GO
-										PAGE
-										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
-											focusable="false">
+									<a class="go-page" href="./detail.html" aria-label="GO PAGE: 상세페이지 디자인 모음 보기">GO PAGE
+										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 											<path fill="none" d="M0 0h24v24H0z" />
-											<path
-												d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
+											<path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
 										</svg>
 									</a>
 								</span>
 							</div>
-							<ul class="stars-wrap" aria-hidden="true">
-								<li class="stars"></li>
-								<li class="stars"></li>
-								<li class="stars"></li>
-								<li class="stars"></li>
-								<li class="stars"></li>
-							</ul>
 						</div>
-						<div class="swiper-slide main-slide02" role="group" aria-roledescription="슬라이드"
-							aria-label="2 / 3">
-							<div class="img-group img-right">
-								<a href="./print.html"><img src="./img/slide-items02.png"
-										alt="출력물 디자인 작업 화면"></a>
-							</div>
-							<div class="img-group img-left" aria-hidden="true">
-								<div data-val="6" class="comet01 img-single"></div>
-								<div data-val="2" class="comet02 img-single"></div>
-								<div data-val="-8" class="comet04 img-single"></div>
+						<div class="swiper-slide" role="group" aria-roledescription="슬라이드" aria-label="2 / 3">
+							<span class="slide-bg-num" aria-hidden="true">02</span>
+							<div class="slide-img">
+								<a href="./print.html" tabindex="-1" aria-hidden="true"><img src="./img/slide-items02.png" alt=""></a>
 							</div>
 							<div class="project-info">
-								<span class="slide-num" aria-hidden="true"><b>02</b> / 03</span>
+								<span class="slide-num" lang="en">Selected work · <b>02</b> / 03</span>
 								<h2 class="project-tit">
 									<span class="tit-en" lang="en">Printing Design</span>
 									<span class="tit-ko">출력물 디자인</span>
@@ -131,31 +110,22 @@
 									<span>브랜드를 알리는 출력물을 디자인합니다.</span>
 								</p>
 								<span class="page-btn">
-									<a class="go-page" href="./print.html"
-										aria-label="GO PAGE: 출력물 디자인 모음 보기">GO PAGE
-										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
-											focusable="false">
+									<a class="go-page" href="./print.html" aria-label="GO PAGE: 출력물 디자인 모음 보기">GO PAGE
+										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 											<path fill="none" d="M0 0h24v24H0z" />
-											<path
-												d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
+											<path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
 										</svg>
 									</a>
 								</span>
 							</div>
 						</div>
-						<div class="swiper-slide main-slide03" role="group" aria-roledescription="슬라이드"
-							aria-label="3 / 3">
-							<div class="img-group img-right">
-								<a href="./marketing.html"><img src="./img/slide-items03.png" alt="마케팅 작업 화면"></a>
-							</div>
-							<div class="img-group img-left" aria-hidden="true">
-								<div data-val="-6" class="comet05 img-single02"></div>
-								<div data-val="6" class="comet02 img-single"></div>
-								<div data-val="6" class="comet03 img-single"></div>
-								<div data-val="6" class="comet04 img-single02"></div>
+						<div class="swiper-slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 3">
+							<span class="slide-bg-num" aria-hidden="true">03</span>
+							<div class="slide-img">
+								<a href="./marketing.html" tabindex="-1" aria-hidden="true"><img src="./img/slide-items03.png" alt=""></a>
 							</div>
 							<div class="project-info">
-								<span class="slide-num" aria-hidden="true"><b>03</b> / 03</span>
+								<span class="slide-num" lang="en">Selected work · <b>03</b> / 03</span>
 								<h2 class="project-tit">
 									<span class="tit-en" lang="en">Marketing</span>
 									<span class="tit-ko">블로그 마케팅</span>
@@ -166,11 +136,9 @@
 								</p>
 								<span class="page-btn">
 									<a class="go-page" href="./marketing.html" aria-label="GO PAGE: 마케팅 모음 보기">GO PAGE
-										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
-											focusable="false">
+										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 											<path fill="none" d="M0 0h24v24H0z" />
-											<path
-												d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
+											<path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
 										</svg>
 									</a>
 								</span>
@@ -178,7 +146,7 @@
 						</div>
 					</div>
 				</div>
-				<!-- 하단 슬라이드 컨트롤: 번호(01·02·03) + 이전 / 재생·정지 / 다음 -->
+				<!-- 하단 슬라이드 컨트롤: PC는 왼쪽 세로 카테고리 목록 + 오른쪽 이전 / 재생·정지 / 다음, 모바일은 가로 탭 3개 + 재생·정지 -->
 				<div class="slide-controls width80">
 					<div class="swiper-pagination"></div>
 					<div class="slide-btns">
