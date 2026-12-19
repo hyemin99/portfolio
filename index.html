@@ -40,7 +40,7 @@
 	<a class="skip-link" href="#main">본문 바로가기</a>
 	<div id="wrap">
 		<header>
-			<div class="header-wrap uppercase width80">
+			<div class="header-wrap uppercase width70">
 				<div class="header-logo">
 					<a href="./index.html" aria-label="hyemin 홈으로 이동">hyemin</a>
 				</div>
@@ -64,66 +64,45 @@
 		<div id="sidemenu-container"></div>
 		<main class="content-wrap" id="main" tabindex="-1">
 			<h1 class="sr-only">김혜민 포트폴리오</h1>
+			<!-- 메인 슬라이드 (A안 인덱스형): 왼쪽 텍스트 + 아래 카테고리 목록, 오른쪽 작업 이미지, 뒤에 옅은 큰 번호
+			     이미지: img/slide-items01~03.png (같은 이름으로 덮어쓰면 바로 바뀝니다) -->
 			<section class="slide-content" aria-roledescription="carousel" aria-label="대표 프로젝트">
 				<div class="swiper-container">
 					<div class="swiper-wrapper" aria-live="off">
-						<div class="swiper-slide main-slide" role="group" aria-roledescription="슬라이드"
-							aria-label="1 / 3">
-							<div class="img-group img-right">
-								<a href="./detail.html"><img src="./img/slide-items01.png"
-										alt="상세페이지 디자인 작업 화면"></a>
-							</div>
-							<div class="img-group img-left" aria-hidden="true">
-								<div data-val="-8" class="comet01 img-single"></div>
-								<div data-val="7" class="comet02 img-single02"></div>
-								<div data-val="-2" class="comet03 img-single02"></div>
-								<div data-val="7" class="comet04 img-single"></div>
+						<div class="swiper-slide" role="group" aria-roledescription="슬라이드" aria-label="1 / 3">
+							<span class="slide-bg-num" aria-hidden="true">01</span>
+							<div class="slide-img">
+								<a href="./detail.html" tabindex="-1" aria-hidden="true"><img src="./img/slide-items01.png" alt=""></a>
 							</div>
 							<div class="project-info">
-								<span class="slide-num" aria-hidden="true"><b>01</b> / 03</span>
+								<span class="slide-num" lang="en">Project Category · <b>01</b> / 03</span>
 								<h2 class="project-tit">
-									<span class="tit-en" lang="en">Detail Page</span>
-									<span class="tit-ko">상세페이지 디자인 (인하우스)</span>
+									<span class="tit-en" lang="en">Detail · Event <br>Page Design</span>
+									<span class="tit-ko">상세페이지 디자인</span>
 								</h2>
 								<p class="project-txt">
 									<span>제품이 한눈에 읽히는 판매 상세페이지와</span>
 									<span>시즌 이벤트 페이지를 디자인합니다.</span>
 								</p>
 								<span class="page-btn">
-									<a class="go-page" href="./detail.html" aria-label="GO PAGE: 상세페이지 디자인 모음 보기">GO
-										PAGE
-										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
-											focusable="false">
+									<a class="go-page" href="./detail.html" aria-label="GO PAGE: 상세페이지 디자인 모음 보기">GO PAGE
+										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 											<path fill="none" d="M0 0h24v24H0z" />
-											<path
-												d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
+											<path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
 										</svg>
 									</a>
 								</span>
 							</div>
-							<ul class="stars-wrap" aria-hidden="true">
-								<li class="stars"></li>
-								<li class="stars"></li>
-								<li class="stars"></li>
-								<li class="stars"></li>
-								<li class="stars"></li>
-							</ul>
 						</div>
-						<div class="swiper-slide main-slide02" role="group" aria-roledescription="슬라이드"
-							aria-label="2 / 3">
-							<div class="img-group img-right">
-								<a href="./print.html"><img src="./img/slide-items02.png"
-										alt="출력물 디자인 작업 화면"></a>
-							</div>
-							<div class="img-group img-left" aria-hidden="true">
-								<div data-val="6" class="comet01 img-single"></div>
-								<div data-val="2" class="comet02 img-single"></div>
-								<div data-val="-8" class="comet04 img-single"></div>
+						<div class="swiper-slide" role="group" aria-roledescription="슬라이드" aria-label="2 / 3">
+							<span class="slide-bg-num" aria-hidden="true">02</span>
+							<div class="slide-img">
+								<a href="./print.html" tabindex="-1" aria-hidden="true"><img src="./img/slide-items02.png" alt=""></a>
 							</div>
 							<div class="project-info">
-								<span class="slide-num" aria-hidden="true"><b>02</b> / 03</span>
+								<span class="slide-num" lang="en">Project Category · <b>02</b> / 03</span>
 								<h2 class="project-tit">
-									<span class="tit-en" lang="en">Printing Design</span>
+									<span class="tit-en" lang="en">Printing<br>Design</span>
 									<span class="tit-ko">출력물 디자인</span>
 								</h2>
 								<p class="project-txt">
@@ -131,33 +110,24 @@
 									<span>브랜드를 알리는 출력물을 디자인합니다.</span>
 								</p>
 								<span class="page-btn">
-									<a class="go-page" href="./print.html"
-										aria-label="GO PAGE: 출력물 디자인 모음 보기">GO PAGE
-										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
-											focusable="false">
+									<a class="go-page" href="./print.html" aria-label="GO PAGE: 출력물 디자인 모음 보기">GO PAGE
+										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 											<path fill="none" d="M0 0h24v24H0z" />
-											<path
-												d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
+											<path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
 										</svg>
 									</a>
 								</span>
 							</div>
 						</div>
-						<div class="swiper-slide main-slide03" role="group" aria-roledescription="슬라이드"
-							aria-label="3 / 3">
-							<div class="img-group img-right">
-								<a href="./marketing.html"><img src="./img/slide-items03.png" alt="마케팅 작업 화면"></a>
-							</div>
-							<div class="img-group img-left" aria-hidden="true">
-								<div data-val="-6" class="comet05 img-single02"></div>
-								<div data-val="6" class="comet02 img-single"></div>
-								<div data-val="6" class="comet03 img-single"></div>
-								<div data-val="6" class="comet04 img-single02"></div>
+						<div class="swiper-slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 3">
+							<span class="slide-bg-num" aria-hidden="true">03</span>
+							<div class="slide-img">
+								<a href="./marketing.html" tabindex="-1" aria-hidden="true"><img src="./img/slide-items03.png" alt=""></a>
 							</div>
 							<div class="project-info">
-								<span class="slide-num" aria-hidden="true"><b>03</b> / 03</span>
+								<span class="slide-num" lang="en">Project Category · <b>03</b> / 03</span>
 								<h2 class="project-tit">
-									<span class="tit-en" lang="en">Marketing</span>
+									<span class="tit-en" lang="en">Blog · SNS<br>Marketing</span>
 									<span class="tit-ko">블로그 마케팅</span>
 								</h2>
 								<p class="project-txt">
@@ -166,11 +136,9 @@
 								</p>
 								<span class="page-btn">
 									<a class="go-page" href="./marketing.html" aria-label="GO PAGE: 마케팅 모음 보기">GO PAGE
-										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
-											focusable="false">
+										<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
 											<path fill="none" d="M0 0h24v24H0z" />
-											<path
-												d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
+											<path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" />
 										</svg>
 									</a>
 								</span>
@@ -178,8 +146,8 @@
 						</div>
 					</div>
 				</div>
-				<!-- 하단 슬라이드 컨트롤: 번호(01·02·03) + 이전 / 재생·정지 / 다음 -->
-				<div class="slide-controls width80">
+				<!-- 하단 슬라이드 컨트롤: PC는 왼쪽 세로 카테고리 목록 + 오른쪽 이전 / 재생·정지 / 다음, 모바일은 가로 탭 3개 + 재생·정지 -->
+				<div class="slide-controls width70">
 					<div class="swiper-pagination"></div>
 					<div class="slide-btns">
 						<button type="button" class="slide-ctrl-btn slide-button-prev" aria-label="이전 슬라이드">
@@ -209,11 +177,11 @@
 					<h2 class="tit-name" id="work-title">work</h2>
 					<p class="txt">대표 작업을 먼저 모았습니다. 카드를 누르면 작업을 크게 볼 수 있습니다.</p>
 				</div>
-				<!-- 중요도 순서: 대표 상세페이지 → 출력물 → 이벤트. 썸네일은 5:4 비율로 잘려 보입니다. (1000 x 800 권장) -->
+				<!-- 중요도 순서: 대표 상세페이지 → 출력물 → 이벤트. 썸네일: img/work/work01~09.jpg (1000 x 800, 5:4). 같은 이름으로 덮어쓰면 바로 바뀝니다. -->
 				<ul class="work-list">
 					<li class="work-card">
 						<a href="./detail.html?open=1">
-							<span class="work-img"><img src="./detail-img/detail/detail01_thumb.jpg" alt="" loading="lazy"></span>
+							<span class="work-img"><img src="./img/work/work01.jpg" alt="" loading="lazy"></span>
 							<span class="work-info">
 								<strong class="work-name">수앤홈 로이 3층침대 상세페이지</strong>
 								<span class="work-meta"><span class="work-tag">상세페이지</span>어린이가구 · 판매 페이지</span>
@@ -222,7 +190,7 @@
 					</li>
 					<li class="work-card">
 						<a href="./detail.html?open=4">
-							<span class="work-img"><img src="./detail-img/detail/detail04_thumb.jpg" alt="" loading="lazy"></span>
+							<span class="work-img"><img src="./img/work/work02.jpg" alt="" loading="lazy"></span>
 							<span class="work-info">
 								<strong class="work-name">수앤스톤 돌침대 · 쇼파 상세페이지</strong>
 								<span class="work-meta"><span class="work-tag">상세페이지</span>돌침대 · 판매 페이지</span>
@@ -231,7 +199,7 @@
 					</li>
 					<li class="work-card">
 						<a href="./detail.html?open=2">
-							<span class="work-img"><img src="./detail-img/detail/detail02_thumb.jpg" alt="" loading="lazy"></span>
+							<span class="work-img"><img src="./img/work/work03.jpg" alt="" loading="lazy"></span>
 							<span class="work-info">
 								<strong class="work-name">수앤힐링 편백 원목가구 상세페이지</strong>
 								<span class="work-meta"><span class="work-tag">상세페이지</span>편백원목가구 · 판매 페이지</span>
@@ -240,7 +208,7 @@
 					</li>
 					<li class="work-card">
 						<a href="./print.html?open=2">
-							<span class="work-img"><img src="./print-img/stone/stone_thumb.jpg" alt="" loading="lazy"></span>
+							<span class="work-img"><img src="./img/work/work04.jpg" alt="" loading="lazy"></span>
 							<span class="work-info">
 								<strong class="work-name">수앤스톤 제품 카탈로그</strong>
 								<span class="work-meta"><span class="work-tag">출력물</span>카탈로그 · 11p</span>
@@ -249,7 +217,7 @@
 					</li>
 					<li class="work-card">
 						<a href="./print.html?open=1">
-							<span class="work-img"><img src="./print-img/trifold-sample/tri_thumb.jpg" alt="" loading="lazy"></span>
+							<span class="work-img"><img src="./img/work/work05.jpg" alt="" loading="lazy"></span>
 							<span class="work-info">
 								<strong class="work-name">수앤홈 브랜드 3단 리플렛</strong>
 								<span class="work-meta"><span class="work-tag">출력물</span>리플렛 · A4</span>
@@ -258,7 +226,7 @@
 					</li>
 					<li class="work-card">
 						<a href="./detail.html?open=3">
-							<span class="work-img"><img src="./detail-img/detail/detail03_thumb.jpg" alt="" loading="lazy"></span>
+							<span class="work-img"><img src="./img/work/work06.jpg" alt="" loading="lazy"></span>
 							<span class="work-info">
 								<strong class="work-name">캐빈 리프트 테이블 상세페이지</strong>
 								<span class="work-meta"><span class="work-tag">상세페이지</span>인테리어소품 · 판매 페이지</span>
@@ -267,7 +235,7 @@
 					</li>
 					<li class="work-card">
 						<a href="./detail.html?open=7">
-							<span class="work-img"><img src="./detail-img/event/event03_thumb.jpg" alt="" loading="lazy"></span>
+							<span class="work-img"><img src="./img/work/work07.jpg" alt="" loading="lazy"></span>
 							<span class="work-info">
 								<strong class="work-name">수앤홈 4월 특별혜택 이벤트</strong>
 								<span class="work-meta"><span class="work-tag">이벤트</span>월간 이벤트</span>
@@ -276,7 +244,7 @@
 					</li>
 					<li class="work-card">
 						<a href="./detail.html?open=5">
-							<span class="work-img"><img src="./detail-img/event/event01_thumb.jpg" alt="" loading="lazy"></span>
+							<span class="work-img"><img src="./img/work/work08.jpg" alt="" loading="lazy"></span>
 							<span class="work-info">
 								<strong class="work-name">수앤홈 10월 혜택 이벤트</strong>
 								<span class="work-meta"><span class="work-tag">이벤트</span>월간 이벤트</span>
@@ -285,7 +253,7 @@
 					</li>
 					<li class="work-card">
 						<a href="./detail.html?open=9">
-							<span class="work-img"><img src="./detail-img/event/event05_thumb.jpg" alt="" loading="lazy"></span>
+							<span class="work-img"><img src="./img/work/work09.jpg" alt="" loading="lazy"></span>
 							<span class="work-info">
 								<strong class="work-name">수앤스톤 리뷰 이벤트</strong>
 								<span class="work-meta"><span class="work-tag">이벤트</span>리뷰 · 사은품 이벤트</span>
@@ -489,7 +457,7 @@
 			</span>
 		</div>
 		<footer>
-			<div class="footer-wrap width80">
+			<div class="footer-wrap width70">
 				<div class="footer-left">
 					<a href="tel:010-3607-8531">010.3607.8531</a>
 					<a href="mailto:hyemin.k8531@gmail.com">hyemin.k8531@gmail.com</a>

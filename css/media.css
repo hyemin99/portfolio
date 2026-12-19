@@ -26,34 +26,6 @@
 	.margin-top{
 		margin-top: 100px;
 	}
-	/* 슬라이드 이미지*/
-	.img-right{
-		width: 70vh;
-		width: 70svh;
-	}
-	.img-right img{
-		top: 45%;
-		transform: translateY(-50%);
-	}
-	.img-right.on{
-		left: 50%;
-		transform: translateX(-50%);
-	}
-	/* 슬라이드 텍스트 */
-	.project-info{
-		top: 70%;
-		left: 0%;
-		transform: translate(0);
-		width: 100%;
-		text-align: center;
-	}
-	.page-btn .go-page{
-		margin: 30px auto;
-	}
-	.project-txt{
-		margin-top: 2%;
-		line-height: 1.6;
-	 }
 	/* 모바일 버튼 */
 	.ability-btn{
 		display: none;
@@ -99,36 +71,6 @@
 	}
  }
 @media all and (max-width:768px) { 
-	/* 하단 슬라이드 컨트롤 */
-	.slide-controls{
-		width: 90%;
-		bottom: 24px;
-	}
-	.slide-controls{
-		gap: 24px;
-	}
-	.slide-controls .swiper-pagination{
-		flex: none;
-	}
-	.slide-controls .swiper-pagination-bullet{
-		flex: none;
-		width: 44px;
-		padding: 12px 0 4px;
-	}
-	.slide-controls .bullet-num{
-		font-size: 14px;
-		color: inherit;
-	}
-	/* 카테고리 이름은 화면에서만 숨기고 스크린리더에는 읽히게 둠 */
-	.slide-controls .bullet-label{
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		margin: -1px;
-		overflow: hidden;
-		clip: rect(0 0 0 0);
-		white-space: nowrap;
-	}
 	.sidemenu{
 		width: 90%;
 		right: -90%;
@@ -136,19 +78,6 @@
 	.scroll-ani,
 	.top-btn{
 		display: none;
-	}
-	/* 슬라이드 텍스트 */
-	.project-info{
-		top: auto;
-		top: initial;
-		bottom: 8%;
-	}
-	.project-tit{
-		font-size: 30px;
-	}
-	.project-tit .tit-ko{
-		margin-top: 8px;
-		font-size: 18px;
 	}
 	/* 어바웃 구조 */
 	.info-left{
@@ -220,24 +149,6 @@
 		width: 100%;
 		text-align: center;
 	}
-	/* 슬라이드 이미지: 아래 텍스트(01 / 03)와 겹치지 않도록 살짝 위로 */
-	.img-right{
-		width: 52vh;
-		width: 52svh;
-	}
-	.img-right img{
-		top: 42%;
-	}
-	/* 슬라이드 텍스트: 살짝 아래로 (하단 컨트롤과는 여유 유지) */
-	.project-info{
-		bottom: 18.5%;
-	}
-	.project-txt{
-		display: none;
-	}
-	.page-btn .go-page{
-		margin: 15px auto;
-	}
 	/* 어바웃 구조 */
 	.info-left{
 		padding-right: 0;
@@ -287,15 +198,6 @@
 	}
  }
  @media all and (max-width:480px) { 
-	.slide-controls .swiper-pagination{
-		gap: 10px;
-	}
-	.slide-controls .swiper-pagination-bullet{
-		width: 36px;
-	}
-	.slide-btns{
-		gap: 6px;
-	}
 	header a{
 		color: #fff;
 		line-height: 50px;
@@ -305,14 +207,6 @@
     }
 	#hamburger.on{
 		top: 13px;
-	}
-	.img-right{
-		width: 52vh;
-		width: 52svh;
-		padding: 0 5%;
-	}
-	.img-right img{
-		top: 39%;
 	}
 	.ability-content li{
 		width: 100%;
@@ -332,24 +226,11 @@
 	}
  }
  @media all and (max-width:320px) { 
-	.project-info{
-		bottom: 18%;
-	}
 	/* 서브 768 */
 	#sub-page-tit span {
 		font-size: 40px;
 	}
  }
-
-/* 세로가 짧은 휴대폰(아이폰 SE 등): 이미지와 01 / 03 번호가 겹치지 않도록 간격을 조금 더 둠 */
-@media all and (max-width:480px) and (max-height:700px) {
-	.img-right img{
-		top: 36%;
-	}
-	.project-info{
-		bottom: 17%;
-	}
-}
 
 /* 작은 휴대폰: 긴 페이지 타이틀(CONTACT 등)이 두 줄로 끊기지 않게, 어빌리티 아이콘은 작게 */
 @media all and (max-width:480px) {
