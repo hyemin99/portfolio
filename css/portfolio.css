@@ -97,7 +97,8 @@
 }
 .project-tit{
     margin-top: 0.24em;
-    font-size: clamp(46px, 5.2vw, 92px);   /* 가장 긴 줄(DETAIL · EVENT)이 한 줄에 들어가는 크기 */
+    /* 가장 긴 줄(DETAIL · EVENT)이 한 줄에 들어가는 크기. 화면이 가로로 길고 세로가 낮으면 높이(vh) 기준으로 줄어 아래 목록과 겹치지 않음 */
+    font-size: clamp(44px, min(5.2vw, 9.2vh), 92px);
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.025em;
@@ -194,7 +195,7 @@
     align-items: center;
     gap: 20px;
     width: 100%;
-    height: clamp(46px, 3.3vw, 60px);
+    height: clamp(44px, min(3.3vw, 5.9vh), 60px);
     margin: 0 !important;
     padding: 0;
     border: 0;
@@ -297,7 +298,7 @@
 /* 세로가 낮은 노트북 화면: 텍스트와 카테고리 목록이 겹치지 않게 조금 작게 */
 @media all and (min-width: 1025px) and (max-height: 800px){
     .project-tit{
-        font-size: clamp(48px, 4.8vw, 72px);
+        font-size: clamp(44px, min(4.8vw, 9.2vh), 72px);
     }
     .project-txt{
         margin-top: 10px;
@@ -307,10 +308,10 @@
         margin-top: 22px;
     }
     .slide-controls{
-        bottom: 32px;
+        bottom: 24px;
     }
     .slide-controls .swiper-pagination-bullet{
-        height: 44px;
+        height: 40px;
     }
 }
 
