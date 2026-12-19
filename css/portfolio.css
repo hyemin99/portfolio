@@ -47,10 +47,10 @@
 /* 오른쪽 작업 이미지 (slide-items01~03.png) */
 .slide-img{
     position: absolute;
-    top: 14%;
-    bottom: 22%;   /* 이미지 영역의 세로 중심 = 46% (왼쪽 텍스트와 같은 높이) */
+    top: 12%;
+    bottom: 24%;
     right: 15%;   /* 아래 섹션(width70)과 같은 좌우 여백 */
-    width: 31%;   /* 타이틀(DETAIL PAGE)과 이미지 사이 여유 */
+    width: 30%;
     z-index: 1;
     opacity: 0;
     transform: translateX(40px);
@@ -75,13 +75,12 @@
     object-fit: contain;
 }
 
-/* 왼쪽 텍스트: 글자 크기는 화면 폭(vw)에 같은 비율로 맞춤 (1440px 기준 라벨 14 · 타이틀 84 · 한글 22 · 설명 17) */
+/* 왼쪽 텍스트: 글자 크기는 화면 폭(vw)에 같은 비율로 맞춤 (1440px 기준 라벨 14 · 타이틀 86(두 줄) · 한글 24 · 설명 18) */
 .project-info{
     position: absolute;
-    top: 46%;     /* 오른쪽 이미지 영역의 세로 중심에 텍스트 묶음의 중심을 맞춤 */
-    transform: translateY(-50%);
+    top: 15%;     /* 헤더 바로 아래부터 글자 그룹이 화면을 채우도록 */
     left: 15%;    /* 아래 섹션(width70)과 같은 좌우 여백 */
-    width: 36%;
+    width: 38%;
     z-index: 2;
     color: #fff;
 }
@@ -97,28 +96,28 @@
 }
 .project-tit{
     margin-top: 0.24em;
-    font-size: clamp(52px, 5.8vw, 100px);
+    font-size: clamp(52px, 6vw, 104px);
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.025em;
     text-transform: uppercase;
 }
 .project-tit .tit-ko{
-    margin-top: 0.8em;
-    font-size: clamp(18px, 1.53vw, 26px);
+    margin-top: 1em;
+    font-size: clamp(18px, 1.7vw, 28px);
     font-weight: 700;
     line-height: 1.4;
     letter-spacing: 0;
     text-transform: none;
 }
 .project-txt{
-    margin-top: 14px;
-    font-size: clamp(16px, 1.18vw, 19px);
+    margin-top: 18px;
+    font-size: clamp(16px, 1.25vw, 20px);
     line-height: 1.8;
     color: rgba(255, 255, 255, 0.7);
 }
 .project-info .go-page{
-    margin-top: 32px;
+    margin-top: 44px;
     background-color: #5b8cff;
     color: #fff;
     font-weight: 700;
@@ -334,7 +333,6 @@
         top: 50%;
         left: 5%;
         width: 90%;
-        transform: none;   /* PC의 세로 가운데 정렬 해제 (이미지 아래에 쌓임) */
     }
     .project-info .slide-num{
         font-size: 12px;
