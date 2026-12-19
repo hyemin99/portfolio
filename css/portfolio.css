@@ -2,9 +2,13 @@
     width: 100%;
     overflow: hidden;
 }
-/* ------------------ */
-/* svh: 모바일에서 스크롤로 주소창이 숨어도 변하지 않는 화면 높이 단위
-   (이 사이트의 vh 값마다 바로 아랫줄에 svh 를 함께 적음. svh 를 모르는 오래된 브라우저는 윗줄 vh 사용) */
+/* ==========================================================
+   메인 슬라이드 (A안 인덱스형)
+   PC: 왼쪽 텍스트 + 아래 세로 카테고리 목록 / 오른쪽 작업 이미지 / 뒤에 옅은 큰 번호
+   1024px 이하: 이미지 위, 텍스트 아래, 맨 아래 가로 탭 3개
+   svh: 모바일에서 스크롤로 주소창이 숨어도 변하지 않는 화면 높이 단위
+   (vh 바로 아랫줄에 svh 를 함께 적음. svh 를 모르는 오래된 브라우저는 윗줄 vh 사용)
+   ========================================================== */
 .slide-content{
     width: 100%;
     overflow: hidden;
@@ -12,26 +16,158 @@
     z-index: 800;
     height: 100vh;
     height: 100svh;
+    min-height: 560px;
+    background-color: #000;
 }
 .swiper-container{
     width: 100%;
-    height: 100vh;
-    height: 100svh;
+    height: 100%;
+}
+.swiper-slide{
+    position: relative;
+    overflow: hidden;
+    background-color: #000;
 }
 
-/* 슬라이드 상단 페이지 넘버 (01 / 03) */
-.project-info .slide-num{
-    margin-bottom: 16px;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: rgba(255, 255, 255, 0.7);
+/* 뒤에 깔리는 큰 번호: 꽉 찬 숫자를 아주 옅게 */
+.slide-bg-num{
+    position: absolute;
+    top: 9%;
+    right: 4%;
+    z-index: 0;
+    font-size: 21vw;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, 0.09);
+    pointer-events: none;
+    user-select: none;
 }
-.project-info .slide-num b{
+
+/* 오른쪽 작업 이미지 (slide-items01~03.png) */
+.slide-img{
+    position: absolute;
+    top: 14%;
+    bottom: 22%;   /* 이미지 영역의 세로 중심 = 46% (왼쪽 텍스트 그룹과 같은 높이) */
+    right: 15%;   /* 아래 섹션(width70)과 같은 좌우 여백 */
+    width: 28%;
+    z-index: 1;
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.slide-img.on{
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 1s ease 0.2s, transform 1s cubic-bezier(.2,.7,.2,1) 0.2s;
+}
+.slide-img a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+.slide-img img{
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* 왼쪽 텍스트: 글자 크기는 화면 폭(vw)에 같은 비율로 맞춤 (1440px 기준 라벨 14 · 타이틀 75(두 줄) · 한글 24 · 설명 18) */
+.project-info{
+    position: absolute;
+    top: 46%;     /* 텍스트 그룹의 중심을 화면 가운데보다 살짝 위(46%)에 둠 */
+    transform: translateY(-50%);
+    left: 15%;    /* 아래 섹션(width70)과 같은 좌우 여백 */
+    width: 41%;
+    z-index: 2;
+    color: #fff;
+}
+.project-info .slide-num{
+    font-size: clamp(13px, 0.97vw, 16px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
     color: #5b8cff;
 }
+.project-info .slide-num b{
+    font-weight: 700;
+}
+.project-tit{
+    margin-top: 0.24em;
+    font-size: clamp(46px, 5.2vw, 92px);   /* 가장 긴 줄(DETAIL · EVENT)이 한 줄에 들어가는 크기 */
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+}
+.project-tit .tit-en{
+    white-space: nowrap;   /* 영문 타이틀은 <br> 위치에서만 줄바꿈 (항상 두 줄) */
+}
+.project-tit .tit-ko{
+    margin-top: 1em;
+    font-size: clamp(18px, 1.7vw, 28px);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.project-txt{
+    margin-top: 18px;
+    font-size: clamp(16px, 1.25vw, 20px);
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+}
+.project-info .go-page{
+    margin-top: 44px;
+    background-color: #5b8cff;
+    color: #fff;
+    font-weight: 700;
+}
+.project-info .go-page svg{
+    fill: #fff;
+}
+.project-info .go-page:hover,
+.project-info .go-page:focus-visible{
+    background-color: #fff;
+    color: #000;
+}
+.project-info .go-page:hover svg,
+.project-info .go-page:focus-visible svg{
+    fill: #000;
+}
 
-/* 하단 슬라이드 컨트롤: 번호 + 이전 / 재생·정지 / 다음 */
+/* 텍스트 등장 애니메이션 */
+.project-info span{
+    display: block;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.2s ease;
+}
+.project-info.on span{
+    opacity: 1;
+    transform: translateY(0);
+    transition: 0.8s ease;
+}
+.project-info.on .project-tit .tit-en{
+    transition-delay: 0.05s;
+}
+.project-info.on .project-tit .tit-ko{
+    transition-delay: 0.1s;
+}
+.project-info.on .project-txt span{
+    transition-delay: 0.2s;
+}
+.project-info.on .project-txt span:nth-child(2){
+    transition-delay: 0.25s;
+}
+.project-info.on .page-btn{
+    transition-delay: 0.35s;
+}
+
+/* 하단 컨트롤: 왼쪽 세로 카테고리 목록 + 오른쪽 버튼 */
 .slide-controls{
     position: absolute;
     left: 0;
@@ -39,60 +175,74 @@
     bottom: 48px;
     z-index: 999;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 24px;
+    gap: 40px;
 }
 .slide-controls .swiper-pagination{
     position: static;
-    flex: 1;
     display: flex;
-    gap: 16px;
+    flex-direction: column;
+    width: 50%;   /* 컨테이너(width70)의 절반 = 텍스트 폭과 비슷하게 */
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
     transform: none;
     text-align: left;
 }
-/* PC: 번호 + 카테고리 이름이 있는 긴 탭 */
 .slide-controls .swiper-pagination-bullet{
-    flex: 1;
-    width: auto;
-    height: auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    height: clamp(46px, 3.3vw, 60px);
     margin: 0 !important;
-    padding: 14px 0 0;
+    padding: 0;
     border: 0;
-    border-top: 2px solid rgba(255, 255, 255, 0.25);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 0;
     background: none;
     opacity: 1;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.6);
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: border-color 0.3s, color 0.3s;
+    transition: color 0.3s;
+}
+.slide-controls .swiper-pagination-bullet::after{
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #5b8cff;
+    transition: width 0.4s ease;
 }
 .slide-controls .bullet-num{
-    display: block;
-    font-size: 12px;
+    flex: none;
+    width: 28px;
+    font-size: clamp(12px, 0.83vw, 14px);
     font-weight: 700;
     letter-spacing: 1px;
     color: #5b8cff;
 }
 .slide-controls .bullet-label{
-    display: block;
-    margin-top: 6px;
-    font-size: 15px;
+    font-size: clamp(15px, 1.05vw, 18px);
+}
+.slide-controls .label-short{
+    display: none;
 }
 .slide-controls .swiper-pagination-bullet:hover{
     color: #fff;
 }
 .slide-controls .swiper-pagination-bullet-active{
-    border-top-color: #5b8cff;
     color: #fff;
 }
 .slide-controls .swiper-pagination-bullet-active .bullet-label{
     font-weight: 700;
 }
-.slide-controls{
-    gap: 40px;
+.slide-controls .swiper-pagination-bullet-active::after{
+    width: 80px;
 }
 .slide-btns{
     display: flex;
@@ -106,9 +256,9 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.5);
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.4);
+    background: transparent;
     color: #fff;
     cursor: pointer;
     transition: background-color 0.3s, border-color 0.3s;
@@ -131,239 +281,171 @@
 .slide-autoplay-btn.is-paused .ico-play{
     display: block;
 }
-.swiper-slide {
-    position: relative;
-    border: transparent;
-}
-.main-slide{
-    background: url('../img/back01.jpg') no-repeat top left / cover;
-}
-.main-slide02{
-    background: url('../img/back02.jpg') no-repeat top left / cover;
-}
-.main-slide03{
-    background: url('../img/back03.jpg') no-repeat top left / cover;
+
+/* 1025~1200px: 아래 섹션이 width80 으로 넓어지므로 슬라이드도 좌우 여백 10% 로 맞춤 */
+@media all and (min-width: 1025px) and (max-width: 1200px){
+    .project-info{
+        left: 10%;
+        width: 44%;
+    }
+    .slide-img{
+        right: 10%;
+        width: 34%;
+    }
 }
 
-/* 슬라이드 텍스트 그룹 ***************************/
-.project-info{
-    position: absolute;
-    color: #fff;
-    top: 50%;
-    left: 50%;
-    transform: translate(0, -50%);
-    width: 40%;
-    z-index: 900;
-}
-.project-tit{
-    font-size: 3vw;
-    line-height: 1.1;
-    text-transform: uppercase;
-}
-/* 영문 타이틀 아래 한글 서브타이틀 */
-.project-tit .tit-ko{
-    margin-top: 12px;
-    font-size: clamp(18px, 1.4vw, 26px);
-    font-weight: 700;
-    line-height: 1.4;
-    text-transform: none;
-}
-.project-txt{
-    margin-top: 4%;
-    font-size: 16px;
-    color: rgba(255, 255, 255, 0.7);
-    line-height: 2;
-}
-.go-page{
-    margin-top: 30px;
-}
-/* 애니메이션 제어 */
-.project-info span{
-    display: block;
-    opacity: 0;
-    transform: translateY(50px);
-    transition: 0.2s ease;
-}
-.project-info.on span{
-    opacity: 1;
-    transform: translateY(0);
-    transition: 0.8s ease;
-}
-.project-info.on .project-tit .tit-ko{
-    transition-delay: 0.1s;
-}
-.project-info.on .project-txt span{
-    transition-delay: 0.2s;
-}
-.project-info.on .project-txt span:nth-child(2){
-    transition-delay: 0.3s;
-}
-.project-info.on .page-btn{
-    transition-delay: 0.4s;
-}
-/* img 그룹 전체  ***************************/
-.img-group{
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    /* transition: all cubic-bezier(.66,.51,.02,.98) 2s; */
-}
-.img-left{
-    top: -100%;
-    left: 100%;
-    transition: all cubic-bezier(.10,.50,.60,.98) 5s;
-    animation: comet ease 5s;
-}
-@keyframes comet{
-    30%{
-        opacity: 0;
+/* 세로가 낮은 노트북 화면: 텍스트와 카테고리 목록이 겹치지 않게 조금 작게 */
+@media all and (min-width: 1025px) and (max-height: 800px){
+    .project-tit{
+        font-size: clamp(48px, 4.8vw, 72px);
     }
-    100%{
-        opacity: 1;
+    .project-txt{
+        margin-top: 10px;
+        line-height: 1.7;
     }
-}
-/* 왼쪽에서 나오는 프로젝트 사진 */
-.img-right{
-    width: 50%;
-    top: 0;
-    left: -10%;
-    height: 100%;
-    z-index: 900;
-    padding: 0 5%;
-    transition: all ease-in-out 1s;
-    opacity: 0;
-    transition: all cubic-bezier(.97,.02,.02,.98) 1s; 
-}
-.img-right img{
-    width: 100%;
-    position: relative;
-    top: 50%;
-    transform: translateY(-50%);
-}
-.img-left.on{
-    top: 0;
-    left: 5%;
-}
-.img-right.on{
-    left: 0;
-    opacity: 1;
-}
-.img-single{
-    position: absolute;
-    transition:  all linear .1s;
-    animation: rotateReversed linear 3s;
-}
-.img-single02{
-    position: absolute;
-    transition:  all linear .1s;
-    animation: rotateReversed02 linear 3s;
-}
-@keyframes rotateReversed{
-    100%{
-        transform: rotate(-360deg);
+    .project-info .go-page{
+        margin-top: 22px;
     }
-}
-@keyframes rotateReversed02{
-    100%{
-        transform: rotate(360deg);
+    .slide-controls{
+        bottom: 32px;
     }
-}
-.swiper-slide-active .img-single{
-    animation: rotate linear 300s infinite;
-}
-@keyframes rotate{
-    100%{
-        transform: rotate(720deg);
+    .slide-controls .swiper-pagination-bullet{
+        height: 44px;
     }
-}
-.swiper-slide-active .img-single02{
-    animation: rotate02 linear 300s infinite;
-}
-@keyframes rotate02{
-    100%{
-        transform: rotate(-720deg);
-    }
-}
-.comet01{
-    left: 10%;
-    top: 20%;
-    width: 100px;
-    height: 100px;
-    border: solid 1px #fff;
-}
-.comet02{
-    left: 0%;
-    top: 45%;
-    width: 20px;
-    height: 20px;
-    background-color: rgba(255, 255, 255, 0.5);
-}
-.comet03{
-    left: 50%;
-    top: 30%;
-    width: 20px;
-    height: 20px;
-    background-color: rgba(255, 255, 255, 0.5);
-}
-.comet04{
-    left: 70%;
-    top: 65%; 
-    width: 80px;
-    height: 80px;
-    border: solid 1px #fff;
-}
-.comet05{
-    left: 25%;
-    top: 30%;
-    width: 100px;
-    height: 100px;
-    border: solid 1px #fff;
 }
 
-/* 고정 별들  ***************************/
-.stars{
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    background-color: #fff;
-    animation: star-light ease-in-out 3s infinite alternate;
-    z-index: 0;
-}
-@keyframes star-light{
-    0%{
-        opacity: 1;
+/* ---------- 태블릿 · 모바일 (1024px 이하): 이미지 위, 텍스트 아래, 맨 아래 가로 탭 ---------- */
+@media all and (max-width: 1024px){
+    .slide-bg-num{
+        top: 8%;
+        right: 2%;
+        font-size: clamp(160px, 52vw, 360px);
     }
-    100%{
-        opacity: 0;
+    .slide-img{
+        top: 11%;
+        bottom: auto;
+        left: 5%;
+        right: 5%;
+        width: auto;
+        height: 36%;
+        transform: translateY(20px);
+    }
+    .slide-img.on{
+        transform: translateY(0);
+    }
+    .project-info{
+        top: 50%;
+        left: 5%;
+        width: 90%;
+        transform: none;   /* PC의 세로 가운데 정렬 해제 (이미지 아래에 쌓임) */
+    }
+    .project-info .slide-num{
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+    .project-tit{
+        margin-top: 10px;
+        font-size: clamp(26px, 8.2vw, 48px);
+        line-height: 1.1;
+    }
+    .project-tit .tit-ko{
+        margin-top: 10px;
+        font-size: 17px;
+    }
+    .project-txt{
+        margin-top: 8px;
+        font-size: 14px;
+        line-height: 1.75;
+    }
+    .project-info .go-page{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 360px;
+        margin-top: 22px;
+        line-height: 48px;
+    }
+    .slide-controls{
+        width: 90%;
+        bottom: 24px;
+        align-items: flex-end;
+        gap: 16px;
+    }
+    .slide-controls .swiper-pagination{
+        flex: 1;
+        flex-direction: row;
+        gap: 10px;
+        width: auto;
+        border-top: 0;
+    }
+    .slide-controls .swiper-pagination-bullet{
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        width: auto;
+        height: auto;
+        min-height: 44px;
+        padding: 12px 0 0;
+        border-bottom: 0;
+        border-top: 2px solid rgba(255, 255, 255, 0.25);
+    }
+    .slide-controls .swiper-pagination-bullet-active{
+        border-top-color: #5b8cff;
+    }
+    .slide-controls .swiper-pagination-bullet::after{
+        display: none;
+    }
+    .slide-controls .bullet-num{
+        width: auto;
+        font-size: 11px;
+    }
+    .slide-controls .bullet-label{
+        font-size: 13px;
+    }
+    .slide-controls .label-full{
+        display: none;
+    }
+    .slide-controls .label-short{
+        display: inline;
+    }
+    /* 모바일은 손가락으로 넘기므로 이전 · 다음 버튼은 숨기고 재생 · 정지만 남김 */
+    .slide-button-prev,
+    .slide-button-next{
+        display: none;
     }
 }
-.stars:nth-child(1){
-    top: 10%;
-    left: 30%;
-    transform: rotate(45deg);
+/* 태블릿 가로처럼 넓은 화면에서는 텍스트 폭을 줄여 읽기 편하게 */
+@media all and (min-width: 769px) and (max-width: 1024px){
+    .slide-img{
+        top: 10%;
+        height: 42%;
+    }
+    .project-info{
+        top: 57%;
+        width: 70%;
+    }
+    /* 오른쪽 SCROLL 표시가 재생 · 정지 버튼과 겹쳐서 태블릿에서는 숨김 (768px 이하는 media.css 에서 이미 숨김) */
+    .scroll-ani{
+        display: none;
+    }
 }
-.stars:nth-child(2){
-    top: 30%;
-    left: 15%;
-    animation-delay: 3s;
-}
-.stars:nth-child(3){
-    top: 10%;
-    right: 20%;
-    width: 10px;
-    height: 10px;
-    animation-delay: 2s;
-    transform: rotate(55deg);
-}
-.stars:nth-child(4){
-    bottom: 10%;
-    left: 50%;
-    transform: rotate(25deg);
-}
-.stars:nth-child(5){
-    right: 10%;
-    bottom: 30%;
-    animation-delay: 1.5s;
+/* 세로가 짧은 휴대폰(아이폰 SE 등): 설명 문장은 숨기고 간격을 줄임 */
+@media all and (max-width: 1024px) and (max-height: 700px){
+    .slide-img{
+        top: 10%;
+        height: 34%;
+    }
+    .project-info{
+        top: 48%;
+    }
+    .project-txt{
+        display: none;
+    }
+    .project-info .go-page{
+        margin-top: 16px;
+    }
 }
 /* **********about************************** */
 #about{
