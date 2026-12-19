@@ -47,8 +47,8 @@
 /* 오른쪽 작업 이미지 (slide-items01~03.png) */
 .slide-img{
     position: absolute;
-    top: 16%;
-    bottom: 20%;
+    top: 14%;
+    bottom: 22%;   /* 이미지 영역의 세로 중심 = 46% (왼쪽 텍스트와 같은 높이) */
     right: 15%;   /* 아래 섹션(width70)과 같은 좌우 여백 */
     width: 31%;   /* 타이틀(DETAIL PAGE)과 이미지 사이 여유 */
     z-index: 1;
@@ -78,7 +78,8 @@
 /* 왼쪽 텍스트: 글자 크기는 화면 폭(vw)에 같은 비율로 맞춤 (1440px 기준 라벨 14 · 타이틀 84 · 한글 22 · 설명 17) */
 .project-info{
     position: absolute;
-    top: 18%;
+    top: 46%;     /* 오른쪽 이미지 영역의 세로 중심에 텍스트 묶음의 중심을 맞춤 */
+    transform: translateY(-50%);
     left: 15%;    /* 아래 섹션(width70)과 같은 좌우 여백 */
     width: 36%;
     z-index: 2;
@@ -292,9 +293,6 @@
 
 /* 세로가 낮은 노트북 화면: 텍스트와 카테고리 목록이 겹치지 않게 조금 작게 */
 @media all and (min-width: 1025px) and (max-height: 800px){
-    .project-info{
-        top: 14%;
-    }
     .project-tit{
         font-size: clamp(48px, 4.8vw, 72px);
     }
@@ -336,6 +334,7 @@
         top: 50%;
         left: 5%;
         width: 90%;
+        transform: none;   /* PC의 세로 가운데 정렬 해제 (이미지 아래에 쌓임) */
     }
     .project-info .slide-num{
         font-size: 12px;
