@@ -47,10 +47,10 @@
 /* 오른쪽 작업 이미지 (slide-items01~03.png) */
 .slide-img{
     position: absolute;
-    top: 12%;
-    bottom: 24%;
+    top: 14%;
+    bottom: 22%;   /* 이미지 영역의 세로 중심 = 46% (왼쪽 텍스트 그룹과 같은 높이) */
     right: 15%;   /* 아래 섹션(width70)과 같은 좌우 여백 */
-    width: 30%;
+    width: 28%;
     z-index: 1;
     opacity: 0;
     transform: translateX(40px);
@@ -75,12 +75,13 @@
     object-fit: contain;
 }
 
-/* 왼쪽 텍스트: 글자 크기는 화면 폭(vw)에 같은 비율로 맞춤 (1440px 기준 라벨 14 · 타이틀 86(두 줄) · 한글 24 · 설명 18) */
+/* 왼쪽 텍스트: 글자 크기는 화면 폭(vw)에 같은 비율로 맞춤 (1440px 기준 라벨 14 · 타이틀 75(두 줄) · 한글 24 · 설명 18) */
 .project-info{
     position: absolute;
-    top: 15%;     /* 헤더 바로 아래부터 글자 그룹이 화면을 채우도록 */
+    top: 46%;     /* 텍스트 그룹의 중심을 화면 가운데보다 살짝 위(46%)에 둠 */
+    transform: translateY(-50%);
     left: 15%;    /* 아래 섹션(width70)과 같은 좌우 여백 */
-    width: 38%;
+    width: 41%;
     z-index: 2;
     color: #fff;
 }
@@ -96,11 +97,14 @@
 }
 .project-tit{
     margin-top: 0.24em;
-    font-size: clamp(52px, 6vw, 104px);
+    font-size: clamp(46px, 5.2vw, 92px);   /* 가장 긴 줄(DETAIL · EVENT)이 한 줄에 들어가는 크기 */
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.025em;
     text-transform: uppercase;
+}
+.project-tit .tit-en{
+    white-space: nowrap;   /* 영문 타이틀은 <br> 위치에서만 줄바꿈 (항상 두 줄) */
 }
 .project-tit .tit-ko{
     margin-top: 1em;
@@ -190,7 +194,7 @@
     align-items: center;
     gap: 20px;
     width: 100%;
-    height: clamp(52px, 3.6vw, 64px);
+    height: clamp(46px, 3.3vw, 60px);
     margin: 0 !important;
     padding: 0;
     border: 0;
@@ -282,11 +286,11 @@
 @media all and (min-width: 1025px) and (max-width: 1200px){
     .project-info{
         left: 10%;
-        width: 38%;
+        width: 44%;
     }
     .slide-img{
         right: 10%;
-        width: 42%;
+        width: 34%;
     }
 }
 
@@ -333,6 +337,7 @@
         top: 50%;
         left: 5%;
         width: 90%;
+        transform: none;   /* PC의 세로 가운데 정렬 해제 (이미지 아래에 쌓임) */
     }
     .project-info .slide-num{
         font-size: 12px;
