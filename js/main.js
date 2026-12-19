@@ -1,30 +1,6 @@
 $(function(){
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    //슬라이드 제어 (동작 줄이기 설정을 켠 사용자에게는 마우스 패럴랙스 생략)
-    if (!reduceMotion) {
-      // 창 크기는 리사이즈 때만 다시 읽음 (mousemove 마다 읽으면 레이아웃을 반복 계산함)
-      var winW = $(window).innerWidth();
-      var winH = $(window).innerHeight();
-      $(window).on('resize', function(){
-        winW = $(window).innerWidth();
-        winH = $(window).innerHeight();
-      });
-
-      $('.swiper-slide').mousemove(function(e){
-        $('.img-single, .img-single02').each(function(){
-          var layers = $(this).attr('data-val');
-          var x = (winW - e.pageX * layers) / 100;
-          var y = (winH - e.pageY * layers) / 100;
-          $(this).css('margin-left', x + 'px').css('margin-top', y + 'px');
-        });
-      });
-    }
-
-    // 별이 빛나는 밤밤 헤헿
-    var cloneStrars = $('.stars-wrap').clone();
-    cloneStrars.appendTo('.main-slide02, .main-slide03');
-
     //속성 초기화 
     $('.swiper-slide-active div').removeClass('on');
     $('.swiper-slide-active p').removeClass('on');
@@ -34,8 +10,9 @@ $(function(){
       $('.swiper-slide').each(function(){
         var active = $(this).hasClass('swiper-slide-active');
         $(this).attr('aria-hidden', active ? 'false' : 'true').prop('inert', !active);
+        // 이미지 링크(.slide-img a)는 GO PAGE 와 같은 곳으로 가므로 항상 Tab 에서 제외
         if (active) {
-          $(this).find('a').removeAttr('tabindex');
+          $(this).find('a').not('.slide-img a').removeAttr('tabindex');
         } else {
           $(this).find('a').attr('tabindex', '-1');
         }
@@ -53,11 +30,14 @@ $(function(){
         clickable: true,
         // [접근성] 점(span)을 이름이 있는 button 으로 렌더링
         renderBullet: function(index, className){
-          var labels = ['상세페이지 디자인', '출력물 디자인', '마케팅'];
+          // PC는 긴 이름(세로 목록), 1024px 이하는 짧은 이름(가로 탭)이 보임
+          var labels = ['상세페이지 디자인', '출력물 디자인', '블로그 마케팅'];
+          var shorts = ['상세페이지', '출력물', '마케팅'];
           var num = ('0' + (index + 1)).slice(-2);
           return '<button type="button" class="' + className + '">'
             + '<span class="bullet-num">' + num + '</span>'
-            + '<span class="bullet-label">' + labels[index] + '</span></button>';
+            + '<span class="bullet-label"><span class="label-full">' + labels[index] + '</span>'
+            + '<span class="label-short">' + shorts[index] + '</span></span></button>';
         }
       },
       navigation: {
