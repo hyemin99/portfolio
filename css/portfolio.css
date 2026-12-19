@@ -49,8 +49,8 @@
     position: absolute;
     top: 16%;
     bottom: 20%;
-    right: 6%;
-    width: 42%;
+    right: 15%;   /* 아래 섹션(width70)과 같은 좌우 여백 */
+    width: 38%;
     z-index: 1;
     opacity: 0;
     transform: translateX(40px);
@@ -79,8 +79,8 @@
 .project-info{
     position: absolute;
     top: 18%;
-    left: 10%;
-    width: 40%;
+    left: 15%;    /* 아래 섹션(width70)과 같은 좌우 여백 */
+    width: 34%;
     z-index: 2;
     color: #fff;
 }
@@ -96,7 +96,7 @@
 }
 .project-tit{
     margin-top: 18px;
-    font-size: clamp(48px, 5.3vw, 84px);
+    font-size: clamp(44px, 4.6vw, 76px);
     font-weight: 800;
     line-height: 1.02;
     letter-spacing: -0.01em;
@@ -179,7 +179,7 @@
     position: static;
     display: flex;
     flex-direction: column;
-    width: 50%;   /* 80% 컨테이너의 절반 = 화면의 40% (텍스트 폭과 같음) */
+    width: 50%;   /* 컨테이너(width70)의 절반 = 텍스트 폭과 비슷하게 */
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     transform: none;
     text-align: left;
@@ -276,6 +276,18 @@
 }
 .slide-autoplay-btn.is-paused .ico-play{
     display: block;
+}
+
+/* 1025~1200px: 아래 섹션이 width80 으로 넓어지므로 슬라이드도 좌우 여백 10% 로 맞춤 */
+@media all and (min-width: 1025px) and (max-width: 1200px){
+    .project-info{
+        left: 10%;
+        width: 38%;
+    }
+    .slide-img{
+        right: 10%;
+        width: 42%;
+    }
 }
 
 /* 세로가 낮은 노트북 화면: 텍스트와 카테고리 목록이 겹치지 않게 조금 작게 */
