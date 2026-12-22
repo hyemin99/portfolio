@@ -751,37 +751,33 @@
 	display: block;
 	margin-top: 16px;
 }
+/* 카드 글: 분류(work-tag) → 제목(work-name) → 설명(work-meta) 순서로 한 줄씩 */
+.work-tag{
+	display: block;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.4;
+	color: #5b8cff;
+}
 .work-name{
-	display: -webkit-box;
-	-webkit-line-clamp: 2;
-	-webkit-box-orient: vertical;
-	overflow: hidden;
-	font-size: 17px;
+	display: block;
+	margin-top: 5px;
+	font-size: 18px;
 	font-weight: 700;
 	line-height: 1.45;
+	word-break: keep-all;
 	transition: color 0.3s ease;
 }
 .work-card a:hover .work-name{
 	color: #5b8cff;
 }
 .work-meta{
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	margin-top: 10px;
-	font-size: 13px;
-	color: rgba(255, 255, 255, 0.6);
-}
-.work-tag{
-	flex: none;
-	white-space: nowrap;
-	padding: 0 10px;
-	line-height: 24px;
-	border-radius: 50px;
-	background-color: #1d1d1d;
-	font-size: 11px;
-	font-weight: 700;
-	color: #5b8cff;
+	display: block;
+	margin-top: 4px;
+	font-size: 14px;
+	line-height: 1.5;
+	word-break: keep-all;
+	color: #a0a0a0;
 }
 /* PC 3 x 2, 태블릿 · 모바일 2 x 3 → 6개까지만 보임 (7번부터는 HTML 에 두되 숨김. 순서를 바꾸면 위 6개가 보여요) */
 .work-card:nth-child(n+7){
@@ -800,13 +796,19 @@
 		gap: 32px 14px;
 		margin-top: 32px;
 	}
+	.work-info{
+		margin-top: 12px;
+	}
+	.work-tag{
+		font-size: 12px;
+	}
 	.work-name{
+		margin-top: 4px;
 		font-size: 15px;
 	}
 	.work-meta{
-		flex-wrap: wrap;
-		gap: 6px;
-		font-size: 12px;
+		margin-top: 3px;
+		font-size: 13px;
 	}
 	/* 모바일: 버튼 가운데 정렬 */
 	.work-more .go-page{
