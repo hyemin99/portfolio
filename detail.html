@@ -95,7 +95,8 @@
 				<!-- 작업을 추가하려면 <li class="detail-item"> 한 덩어리를 복사해서 바꾸세요.
 			     data-cat (li) : detail(상세페이지) / event(이벤트) 중 하나 → 탭 분류. 전체 탭에는 모두 보입니다.
 			     data-src 에 이미지를 쉼표로 여러 장 넣으면 위에서부터 이어서 보여줍니다. (예: a.jpg, b.jpg)
-			     data-guide 에 PDF 경로를 넣으면 뷰어 상단에 '클라이언트 가이드' 버튼이 생깁니다. (없으면 버튼 숨김) -->
+			     data-guide 에 PDF 경로를 넣으면 뷰어 상단에 '클라이언트 가이드' 버튼이 생깁니다. (없으면 버튼 숨김)
+			     <template class="compare-data"> 를 넣으면 '기획안과 비교' 탭이 생기고, 가이드 버튼은 그 탭 안으로 들어갑니다. -->
 				<div class="detail-panel" role="tabpanel" id="detail-panel" aria-labelledby="tab-all" tabindex="0">
 					<ul class="detail-list">
 						<li class="detail-item" data-cat="detail">
@@ -110,6 +111,37 @@
 									<span class="thumb-desc">상세페이지 · 어린이가구</span>
 								</span>
 							</button>
+							<!-- 기획안과 비교: 한 줄(<li>)이 "기획안 문장 → 완성 디자인" 한 쌍. 이 <template>이 있는 작업만 뷰어에 비교 탭이 생깁니다. -->
+							<template class="compare-data">
+								<li class="compare-row">
+									<div class="compare-brief">
+										<strong>문제 제기</strong>
+										<p>“이런 침대, 정말 괜찮을까요?” → 소비자 불편/불신 요소 제기</p>
+									</div>
+									<img src="./img/detail/compare/roy01.jpg" width="860" height="669" alt="고민을 담은 말풍선 디자인">
+								</li>
+								<li class="compare-row">
+									<div class="compare-brief">
+										<strong>기능 요약 배너</strong>
+										<p>아이콘 + 짧은 메인 문구만 넣음 (한 눈에 보이게!!)</p>
+									</div>
+									<img src="./img/detail/compare/roy02.jpg" width="794" height="654" alt="아이콘 8개로 정리한 기능 요약 디자인">
+								</li>
+								<li class="compare-row">
+									<div class="compare-brief">
+										<strong>기능 상세 설명</strong>
+										<p>사진에 강조포인트 넣어서 한눈에 먼저 보이게</p>
+									</div>
+									<img src="./img/detail/compare/roy03.jpg" width="860" height="652" alt="침대 사진에 이름표로 구조를 표시한 디자인">
+								</li>
+								<li class="compare-row">
+									<div class="compare-brief">
+										<strong>정품 안내</strong>
+										<p>실제배송사진 50장정도 콜라주형태로 제작</p>
+									</div>
+									<img src="./img/detail/compare/roy04.jpg" width="860" height="933" alt="배송 사진을 모은 콜라주 디자인">
+								</li>
+							</template>
 						</li>
 						<li class="detail-item" data-cat="detail">
 							<button type="button" class="detail-thumb"
@@ -280,8 +312,18 @@
 				</div>
 				<span class="viewer-progress" aria-hidden="true"><span></span></span>
 			</div>
+			<!-- 완성 디자인 / 기획안과 비교 전환 (compare-data 가 있는 작업만 보임) -->
+			<div class="viewer-switch" role="group" aria-label="보기 방식" hidden>
+				<button type="button" class="switch-btn" data-view="design" aria-pressed="true">완성 디자인</button>
+				<button type="button" class="switch-btn" data-view="compare" aria-pressed="false">기획안과 비교</button>
+			</div>
 			<div class="viewer-scroll" tabindex="0" aria-label="상세페이지 이미지 영역">
 				<div class="viewer-body"></div>
+				<div class="viewer-compare" hidden>
+					<div class="compare-head" aria-hidden="true"><span>전달받은 기획안</span><span>완성한 디자인</span></div>
+					<ul class="compare-list"></ul>
+					<a class="compare-pdf" href="#" target="_blank" rel="noopener" aria-label="기획안 전체 보기 (PDF, 새 창)">기획안 전체 보기</a>
+				</div>
 				<div class="viewer-end">
 					<button type="button" class="go-page viewer-next-end">다음 작업 보기
 						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">

@@ -322,6 +322,111 @@ body.viewer-open{
 	cursor: pointer;
 }
 
+/* ---------- 완성 디자인 / 기획안과 비교 ---------- */
+.viewer-body[hidden],
+.viewer-switch[hidden],
+.viewer-compare[hidden],
+.compare-pdf[hidden]{
+	display: none;
+}
+.viewer-switch{
+	flex: none;
+	display: flex;
+	justify-content: center;
+	gap: 48px;
+	background-color: #000;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.switch-btn{
+	padding: 0 8px;
+	height: 54px;
+	background: none;
+	border: 0;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 700;
+	color: rgba(255, 255, 255, 0.65);
+	cursor: pointer;
+	transition: color 0.3s ease;
+}
+.switch-btn:hover{
+	color: #fff;
+}
+.switch-btn[aria-pressed="true"]{
+	color: #fff;
+	box-shadow: inset 0 -3px 0 #5b8cff;
+}
+.viewer-compare{
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 48px 24px 0;
+}
+.compare-head,
+.compare-row{
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	gap: 24px;
+}
+.compare-head{
+	font-size: 15px;
+	font-weight: 700;
+	color: #a6a6a6;
+}
+.compare-head span:last-child{
+	color: #5b8cff;
+}
+.compare-row{
+	margin-top: 16px;
+}
+.compare-row + .compare-row{
+	margin-top: 32px;
+}
+.compare-brief{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 32px 36px;
+	border-radius: 8px;
+	background-color: #fff;
+	color: #1a1a1a;
+	word-break: keep-all;
+}
+.compare-brief strong{
+	display: block;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.45;
+	color: #1f5fa8;
+}
+.compare-brief p{
+	margin-top: 12px;
+	font-size: 19px;
+	line-height: 1.7;
+}
+.compare-row img{
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+.compare-pdf{
+	display: block;
+	max-width: 350px;
+	margin: 48px auto 0;
+	line-height: 48px;
+	border: 1px solid #5b8cff;
+	border-radius: 50px;
+	text-align: center;
+	font-size: 15px;
+	font-weight: 700;
+	color: #fff;
+	transition: 0.3s ease;
+}
+.compare-pdf:hover{
+	background-color: #5b8cff;
+	color: #000;
+}
+
 /* ---------- 반응형 ---------- */
 @media all and (max-width: 1200px){
 	.detail-list{
@@ -347,6 +452,51 @@ body.viewer-open{
 	}
 	.viewer-body{
 		margin-top: 0;
+	}
+	/* 기획안과 비교 */
+	.viewer-switch{
+		gap: 0;
+	}
+	.switch-btn{
+		flex: 1;
+		height: 50px;
+		font-size: 15px;
+	}
+	.viewer-compare{
+		padding: 20px 20px 0;
+	}
+	.compare-head,
+	.compare-row{
+		grid-template-columns: minmax(0, 13fr) minmax(0, 21fr);
+		gap: 10px;
+	}
+	.compare-head{
+		font-size: 13px;
+	}
+	.compare-row{
+		margin-top: 10px;
+	}
+	.compare-row + .compare-row{
+		margin-top: 18px;
+	}
+	.compare-brief{
+		justify-content: flex-start;
+		padding: 14px 12px;
+		border-radius: 6px;
+	}
+	.compare-brief strong{
+		font-size: 14px;
+	}
+	.compare-brief p{
+		margin-top: 6px;
+		font-size: 13px;
+		line-height: 1.6;
+	}
+	.compare-row img{
+		border-radius: 6px;
+	}
+	.compare-pdf{
+		margin-top: 24px;
 	}
 	/* 모바일은 가이드 버튼을 아이콘만 */
 	.viewer-guide{

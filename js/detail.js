@@ -3,6 +3,7 @@
    - 탭: 전체 / 상세페이지 / 이벤트 (li 의 data-cat 으로 분류)
      주소 끝에 #detail 또는 #event 를 붙이면 그 탭으로 열림
    - 썸네일 클릭 시 뷰어에서 전체 상세페이지만 보여줌
+   - <template class="compare-data"> 가 있는 작업은 '완성 디자인 / 기획안과 비교' 탭이 생김
    ========================================================= */
 (function () {
 	'use strict';
@@ -26,6 +27,12 @@
 	var endBtn = viewer.querySelector('.viewer-next-end');
 	var progress = viewer.querySelector('.viewer-progress span');
 	var guideBtn = viewer.querySelector('.viewer-guide');
+	var switchBox = viewer.querySelector('.viewer-switch');
+	var switchBtns = Array.prototype.slice.call(switchBox.querySelectorAll('.switch-btn'));
+	var compareBox = viewer.querySelector('.viewer-compare');
+	var compareList = compareBox.querySelector('.compare-list');
+	var comparePdf = compareBox.querySelector('.compare-pdf');
+	var designScroll = 0;   // 비교 탭에 다녀와도 보던 위치로 돌아오게
 	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	/* ---------- 탭 (전체 / 상세페이지 / 이벤트) ---------- */
@@ -135,13 +142,36 @@
 
 		// 클라이언트 가이드 PDF (data-guide 가 있는 작업만 버튼 표시)
 		var guide = btn.getAttribute('data-guide');
-		guideBtn.hidden = !guide;
+		var compare = btn.parentNode.querySelector('.compare-data');
+		guideBtn.hidden = !guide || !!compare;   // 비교 탭이 있으면 그 안의 '기획안 전체 보기'로 대신함
 		if (guide) guideBtn.href = guide;
+
+		// 기획안과 비교 (compare-data 가 있는 작업만 탭 표시, 항상 완성 디자인부터)
+		switchBox.hidden = !compare;
+		compareList.innerHTML = '';
+		if (compare) compareList.appendChild(compare.content.cloneNode(true));
+		comparePdf.hidden = !guide;
+		if (guide) comparePdf.href = guide;
+		designScroll = 0;
+		showView('design');
 
 		prevBtn.disabled = current === 0;
 		nextBtn.disabled = current === list.length - 1;
 		endBox.hidden = current === list.length - 1;
 		scrollBox.scrollTop = 0;
+		updateProgress();
+	}
+
+	function showView(view) {
+		var isCompare = view === 'compare';
+		if (isCompare && compareBox.hidden) designScroll = scrollBox.scrollTop;
+		body.hidden = isCompare;
+		compareBox.hidden = !isCompare;
+		switchBtns.forEach(function (b) {
+			b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false');
+		});
+		scrollBox.setAttribute('aria-label', isCompare ? '기획안과 완성 디자인 비교 영역' : '상세페이지 이미지 영역');
+		scrollBox.scrollTop = isCompare ? 0 : designScroll;
 		updateProgress();
 	}
 
@@ -203,6 +233,9 @@
 	nextBtn.addEventListener('click', function () { go(1); });
 	endBtn.addEventListener('click', function () { go(1); scrollBox.focus(); });
 	closeBtn.addEventListener('click', close);
+	switchBtns.forEach(function (b) {
+		b.addEventListener('click', function () { showView(b.getAttribute('data-view')); });
+	});
 	scrollBox.addEventListener('scroll', updateProgress, { passive: true });
 	// 이미지가 늦게 불러와져 길이가 바뀌어도 진행 막대를 맞춤
 	body.addEventListener('load', updateProgress, true);
