@@ -83,12 +83,16 @@
 				<button type="button" class="print-tab" role="tab" id="tab-flyer" data-cat="flyer" aria-controls="print-panel" aria-selected="false" tabindex="-1">
 					전단 <span class="tab-count" aria-hidden="true"></span>
 				</button>
+				<button type="button" class="print-tab" role="tab" id="tab-pop" data-cat="pop" aria-controls="print-panel" aria-selected="false" tabindex="-1">
+					POP <span class="tab-count" aria-hidden="true"></span>
+				</button>
 			</div>
 
 			<!-- 작업을 추가하려면 <li class="print-item"> 한 덩어리를 복사해서 바꾸세요.
-			     data-cat (li)   : pamphlet(팜플렛) / flyer(전단) 중 하나 → 탭 분류
+			     data-cat (li)   : pamphlet(팜플렛) / flyer(전단) / pop(매장 안내물) 중 하나 → 탭 분류
 			     data-src        : 이미지 경로. 쉼표로 여러 장 넣으면 뷰어에서 위에서부터 이어서 보여줍니다. (예: a.jpg, b.jpg)
 			     data-size / data-paper / data-tool : 뷰어 하단 정보. 비워 두면 그 칸은 숨겨집니다.
+			     data-layout="sheet"   : 낱장(A4 등 세로형). 이미지 원본 크기로, 가운데에 보여줍니다. (가로 1600px 권장)
 			     data-layout="book"    : 카탈로그·잡지형. 데스크톱은 펼침면(표지 1장 → 2쪽씩)으로 보여줍니다.
 			     data-layout="trifold" : 3단 리플렛. data-src 에 펼친 면 2장(바깥면, 안쪽면) 또는 면마다 6장(바깥 3 → 안쪽 3)을 넣으면
 			                             데스크톱은 바깥면 → 안쪽면으로 넘겨 봅니다. (모바일은 6장일 때 한 면씩 더 크게 보여요)
@@ -127,6 +131,23 @@
 								<span class="thumb-desc">제품 카탈로그 · 11p</span>
 							</span>
 							<span class="thumb-tag">팜플렛</span>
+						</span>
+					</button>
+				</li>
+				<li class="print-item" data-cat="pop">
+					<button type="button" class="print-thumb"
+						data-layout="sheet"
+						data-src="./img/print/pop/pop01.jpg"
+						data-title="수앤홈" data-desc="엘리 2층침대 가격 안내 · A4" data-cat="POP"
+						data-size="210 × 297mm" data-paper="" data-tool="Illustrator">
+						<span class="thumb-img"><img src="./img/print/pop/pop01_thumb.jpg" alt="" loading="lazy"></span>
+						<span class="thumb-info">
+							<span class="thumb-num" aria-hidden="true"></span>
+							<span class="thumb-text">
+								<strong class="thumb-name">수앤홈</strong>
+								<span class="thumb-desc">엘리 2층침대 가격 안내 · A4</span>
+							</span>
+							<span class="thumb-tag">POP</span>
 						</span>
 					</button>
 				</li>

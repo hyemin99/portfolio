@@ -1,7 +1,7 @@
 /* =========================================================
    출력물 디자인 모음 (print.html)
-   - 탭: 전체 / 팜플렛 / 전단
-     (주소 끝에 #pamphlet, #flyer 를 붙이면 그 탭으로 열림)
+   - 탭: 전체 / 팜플렛 / 전단 / POP
+     (주소 끝에 #pamphlet, #flyer, #pop 을 붙이면 그 탭으로 열림)
    - 한 페이지에 4개씩, 5개부터 페이지 버튼이 생김
    - 카드 클릭 시 뷰어에서 크게 보여줌 (지금 탭의 작업을 이전/다음으로 넘겨 봄)
    - data-layout="book"(카탈로그·잡지형) / "trifold"(3단 리플렛) 인 작업은
@@ -174,6 +174,7 @@
 
 		var isBook = (layout === 'book' || layout === 'trifold') && srcs.length > 1;
 		viewer.classList.toggle('is-book', isBook);
+		viewer.classList.toggle('is-sheet', layout === 'sheet');
 		if (isBook) {
 			renderBook(srcs.map(function (s) { return s.trim(); }), title, layout);
 		} else {

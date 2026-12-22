@@ -354,6 +354,12 @@ body.viewer-open{
 	height: auto;
 	background-color: #151515;
 }
+/* 낱장 (data-layout="sheet"): 작은 이미지를 억지로 늘리지 않고 최대 800px 까지만 */
+.viewer.is-sheet .viewer-body img{
+	width: auto;
+	max-width: min(100%, 800px);
+	margin: 0 auto;
+}
 .viewer-spec{
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
