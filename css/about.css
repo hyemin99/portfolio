@@ -71,14 +71,22 @@
 .development-skill > li:nth-child(2n){
     margin-right: 0;
 }
+/* 아이콘과 글 묶음을 항상 세로 가운데로 맞춤 */
+.design-skill > li{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 /* 공통 속성 */
 /* 아이콘: 메인 페이지 .ability-ico와 같은 스타일 */
 .skill-ico{
     display: block;
-    float: left;
+    flex: none;
     width: 104px;
     height: 104px;
-    margin: -2px 0 0 -11px; /* 위: 옆 글 높이의 가운데, 왼쪽: 글자 시작선에 맞춤 */
+    margin: -10px 0 -10px -11px; /* 왼쪽: 글자 시작선에 맞춤 */
+    position: relative;
+    top: -1px; /* 아이콘 높이 미세 조절: 숫자가 커질수록 내려감 */
     color: #5b8cff;
     fill: none;
     stroke: currentColor;
@@ -88,7 +96,6 @@
 }
 .skill-name{
     width: calc(100% - 122px); /* 숫자를 키우면 아이콘과 글 사이가 넓어짐 */
-    float: right;
 }
 .skill-name > p{
     font-size: 16px;
@@ -335,7 +342,7 @@
     .skill-ico{
         width: 72px;
         height: 72px;
-        margin: 12px 0 0 -8px;
+        margin: 0 0 0 -8px;
         stroke-width: 0.9;
     }
     .skill-name{
