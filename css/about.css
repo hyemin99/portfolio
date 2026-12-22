@@ -87,7 +87,7 @@
     stroke-linejoin: round;
 }
 .skill-name{
-    width: calc(100% - 108px);
+    width: calc(100% - 122px); /* 숫자를 키우면 아이콘과 글 사이가 넓어짐 */
     float: right;
 }
 .skill-name > p{
@@ -319,6 +319,17 @@
 .about-txt{
 	word-break: keep-all;
 }
+/* 두 칸이 좁아지는 구간: 글이 두 줄로 끊기지 않게 간격을 조금 줄임 */
+@media all and (min-width:769px) and (max-width:960px) {
+    .skill-name{
+        width: calc(100% - 106px);
+    }
+}
+@media all and (min-width:769px) and (max-width:840px) {
+    .skill-list > li{
+        font-size: 13px;
+    }
+}
 /* 휴대폰: 글이 두 줄로 끊기지 않게 아이콘은 작게 */
 @media all and (max-width:480px) {
     .skill-ico{
@@ -328,7 +339,7 @@
         stroke-width: 0.9;
     }
     .skill-name{
-        width: calc(100% - 76px);
+        width: calc(100% - 80px);
     }
     .skill-list > li{
         font-size: 14px;
