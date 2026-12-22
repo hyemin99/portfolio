@@ -403,6 +403,21 @@ body.viewer-open{
 	font-size: 19px;
 	line-height: 1.7;
 }
+/* 디자인 포인트 (직접 기획한 작업): 어두운 카드 */
+.is-point .compare-brief{
+	background-color: #1b1b1b;
+	color: #cfcfcf;
+}
+.is-point .compare-brief strong{
+	margin-top: 4px;
+	color: #fff;
+}
+.compare-num{
+	font-size: 16px;
+	font-weight: 800;
+	line-height: 1.4;
+	color: #5b8cff;
+}
 .compare-row img{
 	display: block;
 	width: 100%;
@@ -483,6 +498,9 @@ body.viewer-open{
 		justify-content: flex-start;
 		padding: 14px 12px;
 		border-radius: 6px;
+	}
+	.compare-num{
+		font-size: 13px;
 	}
 	.compare-brief strong{
 		font-size: 14px;

@@ -96,7 +96,8 @@
 			     data-cat (li) : detail(상세페이지) / event(이벤트) 중 하나 → 탭 분류. 전체 탭에는 모두 보입니다.
 			     data-src 에 이미지를 쉼표로 여러 장 넣으면 위에서부터 이어서 보여줍니다. (예: a.jpg, b.jpg)
 			     data-guide 에 PDF 경로를 넣으면 뷰어 상단에 '클라이언트 가이드' 버튼이 생깁니다. (없으면 버튼 숨김)
-			     <template class="compare-data"> 를 넣으면 '기획안과 비교' 탭이 생기고, 가이드 버튼은 그 탭 안으로 들어갑니다. -->
+			     <template class="compare-data"> 를 넣으면 '기획안과 비교' 탭이 생기고, 가이드 버튼은 그 탭 안으로 들어갑니다.
+			     순서를 바꾸거나 중간에 추가하면 index.html 의 WORK 카드 링크 번호(?open=번호)도 같이 맞춰야 합니다. -->
 				<div class="detail-panel" role="tabpanel" id="detail-panel" aria-labelledby="tab-all" tabindex="0">
 					<ul class="detail-list">
 						<li class="detail-item" data-cat="detail">
@@ -145,6 +146,53 @@
 						</li>
 						<li class="detail-item" data-cat="detail">
 							<button type="button" class="detail-thumb"
+								data-src="./img/detail/detail/detail04_01.jpg,./img/detail/detail/detail04_02.mp4,./img/detail/detail/detail04_03.jpg,./img/detail/detail/detail04_04.jpg,./img/detail/detail/detail04_05.jpg,./img/detail/detail/detail04_06.jpg,./img/detail/detail/detail04_07.mp4,./img/detail/detail/detail04_08.jpg,./img/detail/detail/detail04_09.jpg,./img/detail/detail/detail04_10.jpg,./img/detail/detail/detail04_11.jpg,./img/detail/detail/detail04_12.jpg,./img/detail/detail/detail04_13.jpg,./img/detail/detail/detail04_14.jpg,./img/detail/detail/detail04_15.jpg,./img/detail/detail/detail04_16.jpg,./img/detail/detail/detail04_17.jpg,./img/detail/detail/detail04_18.jpg,./img/detail/detail/detail04_19.jpg,./img/detail/detail/detail04_20.jpg,./img/detail/detail/detail04_21.jpg,./img/detail/detail/detail04_22.jpg,./img/detail/detail/detail04_23.jpg,./img/detail/detail/detail04_24.jpg,./img/detail/detail/detail04_25.jpg,./img/detail/detail/detail04_26.jpg,./img/detail/detail/detail04_27.jpg,./img/detail/detail/detail04_28.jpg,./img/detail/detail/detail04_29.jpg,./img/detail/detail/detail04_30.jpg,./img/detail/detail/detail04_31.jpg,./img/detail/detail/detail04_32.jpg,./img/detail/detail/detail04_33.jpg,./img/detail/detail/detail04_34.jpg,./img/detail/detail/detail04_35.jpg,./img/detail/detail/detail04_36.jpg,./img/detail/detail/detail04_37.jpg,./img/detail/detail/detail04_38.jpg,./img/detail/detail/detail04_39.jpg,./img/detail/detail/detail04_40.jpg,./img/detail/detail/detail04_41.jpg,./img/detail/detail/detail04_42.jpg,./img/detail/detail/detail04_43.jpg,./img/detail/detail/detail04_44.mp4,./img/detail/detail/detail04_45.jpg,./img/detail/detail/detail04_46.jpg,./img/detail/detail/detail04_47.jpg,./img/detail/detail/detail04_48.jpg,./img/detail/detail/detail04_49.jpg,./img/detail/detail/detail04_50.jpg,./img/detail/detail/detail04_51.jpg"
+								data-title="수앤스톤" data-desc="상세페이지 · 돌침대/쇼파">
+								<span class="thumb-img"><img src="./img/detail/detail/detail04_thumb.jpg" alt=""
+										loading="lazy"></span>
+								<span class="thumb-info">
+									<strong class="thumb-name">수앤스톤</strong>
+									<span class="thumb-desc">상세페이지 · 돌침대/쇼파</span>
+								</span>
+							</button>
+							<!-- 디자인 포인트: data-tab(탭 이름), data-left(왼쪽 제목), data-style="point"(어두운 카드) -->
+							<template class="compare-data" data-tab="디자인 포인트" data-left="기획 의도" data-style="point">
+								<li class="compare-row">
+									<div class="compare-brief">
+										<span class="compare-num" aria-hidden="true">01</span>
+										<strong>불안에 먼저 공감</strong>
+										<p>가짜 제품이 걱정되는 고객의 마음을 첫 화면에서 바로 꺼냈습니다.</p>
+									</div>
+									<img src="./img/detail/compare/stone01.jpg" width="860" height="1104" alt="더 이상 속아서 구입하지 마세요라는 문구의 첫 화면">
+								</li>
+								<li class="compare-row">
+									<div class="compare-brief">
+										<span class="compare-num" aria-hidden="true">02</span>
+										<strong>전화 상담을 크게</strong>
+										<p>고객 연령대가 높은 제품이라, 번호와 상담 시간을 크게 넣어 바로 전화할 수 있게 했습니다.</p>
+									</div>
+									<img src="./img/detail/compare/stone02.jpg" width="860" height="915" alt="전화번호와 상담 시간을 크게 넣은 상담 안내">
+								</li>
+								<li class="compare-row">
+									<div class="compare-brief">
+										<span class="compare-num" aria-hidden="true">03</span>
+										<strong>과정으로 믿음 주기</strong>
+										<p>공장 사진과 제작 과정을 STEP으로 나눠 보여줬습니다.</p>
+									</div>
+									<img src="./img/detail/compare/stone03.jpg" width="860" height="1158" alt="석재 채광부터 단계별로 보여주는 제작 과정">
+								</li>
+								<li class="compare-row">
+									<div class="compare-brief">
+										<span class="compare-num" aria-hidden="true">04</span>
+										<strong>옵션을 한눈에</strong>
+										<p>소재별로 다른 옵션을 O · X 표로 정리했습니다.</p>
+									</div>
+									<img src="./img/detail/compare/stone04.jpg" width="860" height="593" alt="세라믹 소재별 확장 옵션 비교표">
+								</li>
+							</template>
+						</li>
+						<li class="detail-item" data-cat="detail">
+							<button type="button" class="detail-thumb"
 								data-src="./img/detail/detail/detail02_01.jpg,./img/detail/detail/detail02_02.jpg,./img/detail/detail/detail02_03.jpg,./img/detail/detail/detail02_04.jpg,./img/detail/detail/detail02_05.jpg,./img/detail/detail/detail02_06.jpg,./img/detail/detail/detail02_07.jpg,./img/detail/detail/detail02_08.jpg,./img/detail/detail/detail02_09.jpg,./img/detail/detail/detail02_10.jpg"
 								data-title="수앤힐링" data-desc="상세페이지 · 편백원목가구">
 								<span class="thumb-img"><img src="./img/detail/detail/detail02_thumb.jpg" alt=""
@@ -164,18 +212,6 @@
 								<span class="thumb-info">
 									<strong class="thumb-name">캐빈</strong>
 									<span class="thumb-desc">상세페이지 · 인테리어소품</span>
-								</span>
-							</button>
-						</li>
-						<li class="detail-item" data-cat="detail">
-							<button type="button" class="detail-thumb"
-								data-src="./img/detail/detail/detail04_01.jpg,./img/detail/detail/detail04_02.mp4,./img/detail/detail/detail04_03.jpg,./img/detail/detail/detail04_04.jpg,./img/detail/detail/detail04_05.jpg,./img/detail/detail/detail04_06.jpg,./img/detail/detail/detail04_07.mp4,./img/detail/detail/detail04_08.jpg,./img/detail/detail/detail04_09.jpg,./img/detail/detail/detail04_10.jpg,./img/detail/detail/detail04_11.jpg,./img/detail/detail/detail04_12.jpg,./img/detail/detail/detail04_13.jpg,./img/detail/detail/detail04_14.jpg,./img/detail/detail/detail04_15.jpg,./img/detail/detail/detail04_16.jpg,./img/detail/detail/detail04_17.jpg,./img/detail/detail/detail04_18.jpg,./img/detail/detail/detail04_19.jpg,./img/detail/detail/detail04_20.jpg,./img/detail/detail/detail04_21.jpg,./img/detail/detail/detail04_22.jpg,./img/detail/detail/detail04_23.jpg,./img/detail/detail/detail04_24.jpg,./img/detail/detail/detail04_25.jpg,./img/detail/detail/detail04_26.jpg,./img/detail/detail/detail04_27.jpg,./img/detail/detail/detail04_28.jpg,./img/detail/detail/detail04_29.jpg,./img/detail/detail/detail04_30.jpg,./img/detail/detail/detail04_31.jpg,./img/detail/detail/detail04_32.jpg,./img/detail/detail/detail04_33.jpg,./img/detail/detail/detail04_34.jpg,./img/detail/detail/detail04_35.jpg,./img/detail/detail/detail04_36.jpg,./img/detail/detail/detail04_37.jpg,./img/detail/detail/detail04_38.jpg,./img/detail/detail/detail04_39.jpg,./img/detail/detail/detail04_40.jpg,./img/detail/detail/detail04_41.jpg,./img/detail/detail/detail04_42.jpg,./img/detail/detail/detail04_43.jpg,./img/detail/detail/detail04_44.mp4,./img/detail/detail/detail04_45.jpg,./img/detail/detail/detail04_46.jpg,./img/detail/detail/detail04_47.jpg,./img/detail/detail/detail04_48.jpg,./img/detail/detail/detail04_49.jpg,./img/detail/detail/detail04_50.jpg,./img/detail/detail/detail04_51.jpg"
-								data-title="수앤스톤" data-desc="상세페이지 · 돌침대/쇼파">
-								<span class="thumb-img"><img src="./img/detail/detail/detail04_thumb.jpg" alt=""
-										loading="lazy"></span>
-								<span class="thumb-info">
-									<strong class="thumb-name">수앤스톤</strong>
-									<span class="thumb-desc">상세페이지 · 돌침대/쇼파</span>
 								</span>
 							</button>
 						</li>
@@ -320,7 +356,7 @@
 			<div class="viewer-scroll" tabindex="0" aria-label="상세페이지 이미지 영역">
 				<div class="viewer-body"></div>
 				<div class="viewer-compare" hidden>
-					<div class="compare-head" aria-hidden="true"><span>전달받은 기획안</span><span>완성한 디자인</span></div>
+					<div class="compare-head" aria-hidden="true"><span class="compare-left">전달받은 기획안</span><span>완성한 디자인</span></div>
 					<ul class="compare-list"></ul>
 					<a class="compare-pdf" href="#" target="_blank" rel="noopener" aria-label="기획안 전체 보기 (PDF, 새 창)">기획안 전체 보기</a>
 				</div>

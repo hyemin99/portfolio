@@ -32,6 +32,8 @@
 	var compareBox = viewer.querySelector('.viewer-compare');
 	var compareList = compareBox.querySelector('.compare-list');
 	var comparePdf = compareBox.querySelector('.compare-pdf');
+	var compareTab = switchBox.querySelector('[data-view="compare"]');
+	var compareLeft = compareBox.querySelector('.compare-left');
 	var designScroll = 0;   // 비교 탭에 다녀와도 보던 위치로 돌아오게
 	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -149,7 +151,12 @@
 		// 기획안과 비교 (compare-data 가 있는 작업만 탭 표시, 항상 완성 디자인부터)
 		switchBox.hidden = !compare;
 		compareList.innerHTML = '';
-		if (compare) compareList.appendChild(compare.content.cloneNode(true));
+		if (compare) {
+			compareList.appendChild(compare.content.cloneNode(true));
+			compareTab.textContent = compare.getAttribute('data-tab') || '기획안과 비교';
+			compareLeft.textContent = compare.getAttribute('data-left') || '전달받은 기획안';
+			compareBox.classList.toggle('is-point', compare.getAttribute('data-style') === 'point');
+		}
 		comparePdf.hidden = !guide;
 		if (guide) comparePdf.href = guide;
 		designScroll = 0;
@@ -170,7 +177,7 @@
 		switchBtns.forEach(function (b) {
 			b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false');
 		});
-		scrollBox.setAttribute('aria-label', isCompare ? '기획안과 완성 디자인 비교 영역' : '상세페이지 이미지 영역');
+		scrollBox.setAttribute('aria-label', isCompare ? compareTab.textContent + ' 영역' : '상세페이지 이미지 영역');
 		scrollBox.scrollTop = isCompare ? 0 : designScroll;
 		updateProgress();
 	}
