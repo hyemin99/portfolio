@@ -76,18 +76,18 @@
 .skill-ico{
     display: block;
     float: left;
-    width: 60px;
-    height: 60px;
-    margin: -4px 0 0 -6px; /* 아이콘 안쪽 여백만큼 당겨 글자 시작선에 맞춤 */
+    width: 104px;
+    height: 104px;
+    margin: -2px 0 0 -11px; /* 위: 옆 글 높이의 가운데, 왼쪽: 글자 시작선에 맞춤 */
     color: #5b8cff;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1;
+    stroke-width: 0.7; /* 아이콘을 키운 만큼 얇게 해서 선 두께는 메인과 비슷하게 유지 */
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 .skill-name{
-    width: calc(100% - 68px);
+    width: calc(100% - 108px);
     float: right;
 }
 .skill-name > p{
@@ -318,4 +318,19 @@
 /* 소개 문단: 한글 단어가 줄 끝에서 쪼개지지 않게 */
 .about-txt{
 	word-break: keep-all;
+}
+/* 휴대폰: 글이 두 줄로 끊기지 않게 아이콘은 작게 */
+@media all and (max-width:480px) {
+    .skill-ico{
+        width: 72px;
+        height: 72px;
+        margin: 12px 0 0 -8px;
+        stroke-width: 0.9;
+    }
+    .skill-name{
+        width: calc(100% - 76px);
+    }
+    .skill-list > li{
+        font-size: 14px;
+    }
 }
