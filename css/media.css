@@ -117,9 +117,6 @@
 		margin-top: 3vh;
 		margin-top: 3svh;
 	}
-	.back-txt-ani{
-		transform: rotate(90deg);
-	}
 	/* 컨텍트 */
 	.contact-left{
 		width: 100%;
@@ -183,9 +180,6 @@
 	.project-list > li:nth-child(n){
 		margin-top: 3vh;
 		margin-top: 3svh;
-	}
-	.back-txt-ani{
-		transform: rotate(90deg);
 	}
 	/* 컨텍트 */
 	.contact-left{
