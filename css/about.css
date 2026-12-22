@@ -91,71 +91,20 @@
     float: right;
 }
 .skill-name > p{
-    font-size: 14px;
+    font-size: 16px;
     text-transform: uppercase;
-    color: #999;
-    font-weight: 800;
+    color: #fff;
+    font-weight: 700;
 }
-/* 스킬 그래프 */
-.graph{
-    height: 20px;
+/* 할 수 있는 일 목록 */
+.skill-list{
     margin-top: 10px;
-    background-color: #222;
-    border-radius: 10px;
-    width: 100%;
 }
-.graph > span{
-    display: block;   
-    width: 0;
-    color: transparent;
-    padding: 0 10px;
-    height: 20px;
-    line-height: 20px;
-    text-align: right;
-    border-radius: 10px;
-    background-color: #5b8cff;
-}
-.graph.stack01 span.on{
-    animation: skill-ani01 2s 1 forwards;
-}
-.graph.stack02 span.on{
-    animation: skill-ani02 2s 1 forwards;
-}
-.graph.stack03 span.on{
-    animation: skill-ani03 2s 1 forwards;
-}
-.graph.stack04 span.on{
-    animation: skill-ani04 2s 1 forwards;
-}
-.graph.stack05 span.on{
-    animation: skill-ani05 2s 1 forwards;
-}
-.graph.stack06 span.on{
-    animation: skill-ani06 2s 1 forwards;
-}
-@keyframes skill-ani01{
-    0%{ width: 0;color: transparent;} 
-    100%{ width: 98%; color: #fff;}
-}
-@keyframes skill-ani02{
-    0%{ width: 0;color: transparent;} 
-    100%{ width: 80%; color: #fff;}
-}
-@keyframes skill-ani03{
-    0%{ width: 0;color: transparent;} 
-    100%{ width: 92%; color: #fff;}
-}
-@keyframes skill-ani04{
-    0%{ width: 0;color: transparent;} 
-    100%{ width: 90%; color: #fff;}
-}
-@keyframes skill-ani05{
-    0%{ width: 0;color: transparent;} 
-    100%{ width: 75%; color: #fff;}
-}
-@keyframes skill-ani06{
-    0%{ width: 0;color: transparent;} 
-    100%{ width: 68%; color: #fff;}
+.skill-list > li{
+    font-size: 15px;
+    line-height: 1.8;
+    color: #aaa;
+    word-break: keep-all;
 }
 /* 팅크 htink */
 .think-container{
