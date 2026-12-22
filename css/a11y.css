@@ -153,7 +153,6 @@
 		transition: none !important;
 		pointer-events: auto !important;
 	}
-	.back-txt-ani,
 	.scroll-dot,
 	.scroll-action::after{
 		animation: none !important;
