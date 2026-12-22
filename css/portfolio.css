@@ -542,8 +542,21 @@
 .ability-content li:last-child{
     margin: 0;
 }
+/* 아이콘: 색은 color, 굵기는 stroke-width로 조절 */
+.ability-ico{
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin-left: -6px; /* 아이콘 안쪽 여백만큼 당겨 글자 시작선에 맞춤 */
+    color: #5b8cff;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 .ability-txt-group{
-    margin-top: 30px;
+    margin-top: 22px;
 }
 .ability-tit{
     color: #fff;

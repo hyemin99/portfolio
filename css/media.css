@@ -60,6 +60,9 @@
 		text-align: center;
 		margin-right: 0%;
 	}
+	.ability-ico{
+		margin: 0 auto;
+	}
 	/* 컨텍트 */
 	.contact-left{
 		float: left;
@@ -214,10 +217,9 @@
 		text-align: left;
 		overflow: hidden;
 	}
-	.ability-content img{
-		display: block;
+	.ability-ico{
 		float: left;
-		width: 30%;
+		margin: 0 0 0 -6px;
 	}
 	.ability-txt-group{
 		width: 60%;
@@ -238,8 +240,9 @@
 		font-size: 11vw;
 		margin-right: 1.6vw;
 	}
-	.ability-content img{
+	.ability-ico{
 		width: 56px;
+		height: 56px;
 	}
 	.ability-txt-group{
 		width: calc(100% - 76px);
