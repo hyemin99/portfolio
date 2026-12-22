@@ -72,13 +72,22 @@
     margin-right: 0;
 }
 /* 공통 속성 */
+/* 아이콘: 메인 페이지 .ability-ico와 같은 스타일 */
 .skill-ico{
     display: block;
-    width: 12%;
     float: left;
+    width: 60px;
+    height: 60px;
+    margin: -4px 0 0 -6px; /* 아이콘 안쪽 여백만큼 당겨 글자 시작선에 맞춤 */
+    color: #5b8cff;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 .skill-name{
-    width: 85%;
+    width: calc(100% - 68px);
     float: right;
 }
 .skill-name > p{
@@ -324,15 +333,6 @@
     .development-skill{
         overflow: hidden;
         margin-top: 10px;
-    }
-    .skill-ico{
-        display: block;
-        width: 15%;
-        float: left;
-    }
-    .skill-name{
-        width: 75%;
-        float: right;
     }
     .think-right::before{
         right: 10%;
