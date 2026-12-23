@@ -389,7 +389,7 @@ header a{
 .side-contact svg{
 	flex: none;
 	fill: none;
-	stroke: #5b8cff;
+	stroke: currentColor;   /* 글씨와 같은 색 */
 	stroke-width: 1.6;
 	stroke-linecap: round;
 	stroke-linejoin: round;
