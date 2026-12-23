@@ -694,7 +694,7 @@
     width: auto;
     position: relative;
     overflow: hidden;
-    line-height: 1.1;
+    line-height: 1.3;   /* y · g 아래 꼬리가 잘리지 않게 */
 }
 .contact-right .contact-li span{
     position: relative;
