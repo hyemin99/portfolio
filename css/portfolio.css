@@ -470,12 +470,8 @@
 .info-left{
     float: left;
 }
-/* 메인 소개: 위에는 소개 문장 + 버튼, 아래에는 세 칸 */
+/* 메인 소개: 위에는 소개 문장과 버튼(왼쪽), 아래에는 세 칸 */
 .about-intro{
-	display: flex;
-	justify-content: space-between;
-	align-items: flex-end;
-	gap: 60px;
 	margin-top: 5vh;
 	margin-top: 5svh;
 	padding-bottom: 40px;
@@ -495,11 +491,8 @@
 	margin-top: 12px;
 	word-break: keep-all;
 }
-.about-intro .ability-btn{
-	flex: none;
-}
 .about-intro .ability-btn .go-page{
-	margin-top: 0;
+	margin-top: 28px;
 }
 .about-cols{
 	display: grid;
