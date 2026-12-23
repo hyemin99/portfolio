@@ -857,3 +857,15 @@ footer a:hover{
 		padding-top: 39px;   /* 왼쪽 OPEN KAKAO 제목 높이만큼 내려서 QR 기준으로 맞춤 */
 	}
 }
+/* 한글 단어가 줄 끝에서 끊기지 않게 (긴 영문 · 주소는 넘치지 않게 줄바꿈) */
+body{
+	word-break: keep-all;
+	overflow-wrap: break-word;
+}
+/* 모바일 푸터: 전화 · 이메일 누르는 영역 */
+@media all and (max-width: 768px){
+	.footer-left a{
+		display: inline-block;
+		padding: 6px 0;
+	}
+}

@@ -72,7 +72,8 @@
     margin-right: 0;
 }
 /* 아이콘과 글 묶음을 항상 세로 가운데로 맞춤 */
-.design-skill > li{
+.design-skill > li,
+.development-skill > li{
     display: flex;
     align-items: center;
     justify-content: space-between;

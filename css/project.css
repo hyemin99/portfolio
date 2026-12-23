@@ -3,6 +3,9 @@
     overflow: hidden;
 }
 /* ------------------------------- */
+.content-list{
+    padding-bottom: 60px;   /* 마지막 파란 원 아래가 잘리지 않게 */
+}
 .content-list > li{
     margin-top: 150px;
 }

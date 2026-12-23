@@ -557,3 +557,9 @@ body.viewer-open{
 		transition: none;
 	}
 }
+
+/* 뷰어를 열 때 자동으로 옮겨지는 영역이라 흰 테두리는 숨김 (버튼의 키보드 표시는 그대로) */
+.viewer-scroll:focus-visible{
+	outline: none;
+	box-shadow: none;
+}
