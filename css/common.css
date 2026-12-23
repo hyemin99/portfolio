@@ -828,3 +828,9 @@ footer a:hover{
 		padding-top: 39px;   /* 왼쪽 OPEN KAKAO 제목 높이만큼 내려서 QR 기준으로 맞춤 */
 	}
 }
+/* 메인 소개 PC: PROFILE 과 CAREER 사이 간격 */
+@media all and (min-width: 1025px){
+	.info-right .career{
+		margin-top: 25px;
+	}
+}
