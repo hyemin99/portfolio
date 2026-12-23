@@ -798,3 +798,12 @@ footer a:hover{
 	color: #5b8cff;
 	word-break: keep-all;
 }
+/* 경력 아래 담당 브랜드 한 줄 */
+.txt li .career-brand{
+	display: block;
+	margin: 0;
+	padding: 0;
+	font-size: 15px;
+	line-height: 1.6;
+	word-break: keep-all;
+}
