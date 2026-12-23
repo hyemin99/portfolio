@@ -539,6 +539,9 @@ footer a{
 	line-height: 1.7;
 	font-size: 14px;
 }
+footer a:last-child{
+	margin-right: 0;   /* 모바일에서 가운데가 맞도록 */
+}
 footer a:hover{
 	color: #fff;
 }
@@ -701,15 +704,18 @@ footer a:hover{
 	fill: currentColor;
 	transition: transform 0.3s ease;
 }
-.next-project:hover .next-name{
-	color: #5b8cff;
-}
-.next-project:hover .next-arr{
-	border-color: #5b8cff;
-	background-color: #5b8cff;
-}
-.next-project:hover .next-arr svg{
-	transform: translateX(4px);
+/* 마우스가 있는 기기에서만: 휴대폰은 누른 뒤 파란색이 남지 않게 */
+@media (hover: hover){
+	.next-project:hover .next-name{
+		color: #5b8cff;
+	}
+	.next-project:hover .next-arr{
+		border-color: #5b8cff;
+		background-color: #5b8cff;
+	}
+	.next-project:hover .next-arr svg{
+		transform: translateX(4px);
+	}
 }
 @media all and (max-width: 768px){
 	.project-nav{
