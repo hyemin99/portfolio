@@ -718,7 +718,11 @@ footer a:hover{
 	.next-project{
 		padding: 24px 0 28px;
 	}
+	/* 모바일: 제목 길이와 상관없이 한글은 항상 아래 줄 */
 	.next-name{
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 6px;
 		font-size: 28px;
 	}
 	.next-ko{
