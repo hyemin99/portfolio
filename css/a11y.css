@@ -114,8 +114,7 @@
    목록/메뉴 마크업 보정에 따른 스타일
    --------------------------------------------------------- */
 .side-contact li{
-	display: inline;
-	margin-right: 0.4em;
+	display: block;   /* 전화 · 이메일 · 카카오톡을 한 줄씩 */
 }
 #sub-page-tit h1{
 	font-size: inherit;
