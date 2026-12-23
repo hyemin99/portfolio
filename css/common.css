@@ -379,7 +379,20 @@ header a{
 	font-size: 14px;
 	color: rgba(255, 255, 255, 0.75);
 	transition: 0.3s ease;
-	line-height: 2.2;
+	line-height: 1.5;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 34px;
+}
+/* 연락처 앞 아이콘: Tabler Icons (MIT 라이선스, https://tabler.io/icons) */
+.side-contact svg{
+	flex: none;
+	fill: none;
+	stroke: #5b8cff;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 .side-contact a:hover{
 	color: #fff;
