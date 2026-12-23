@@ -514,6 +514,11 @@ footer{
 	font-size: 12px;
 	color: rgba(255, 255, 255, 0.4);
 }
+/* 연락처가 없는 푸터(메인 · Contact)는 저작권 문구만 가운데로 */
+.footer-right:only-child{
+	float: none;
+	text-align: center;
+}
 footer a{
 	margin-right: 20px;
 	color: rgba(255, 255, 255, 0.65);
