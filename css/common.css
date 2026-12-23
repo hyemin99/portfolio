@@ -386,16 +386,28 @@ header a{
 	transition: 0.6s ease;
 }
 .side-sns{
-	overflow: hidden;
+	display: flex;
+	gap: 12px;
 	margin-top: 4vh;
 	margin-top: 4svh;
 }
-.side-sns li{
-	float: left;
-	margin-right: 20px;
+/* 카카오톡 · 이메일 · 전화 버튼 (같은 크기의 동그란 버튼) */
+.side-sns a{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 46px;
+	box-sizing: border-box;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 50%;
+	transition: 0.3s ease;
+}
+.side-sns a:hover{
+	border-color: #fff;
 }
 .side-sns svg{
-    fill: rgba(255, 255, 255, 0.5);
+    fill: rgba(255, 255, 255, 0.8);
     transition: 0.3s ease;
 }
 .side-sns a:hover> svg{
@@ -806,4 +818,20 @@ footer a:hover{
 	font-size: 15px;
 	line-height: 1.6;
 	word-break: keep-all;
+}
+/* 연락처 PC: 오른쪽 이메일 · 전화번호를 QR 높이의 가운데에 맞춤 (index · contact 공용) */
+@media all and (min-width: 769px){
+	.contact-container{
+		display: flex;
+		justify-content: space-between;
+	}
+	.open-kakao img{
+		display: block;
+	}
+	.contact-right{
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding-top: 39px;   /* 왼쪽 OPEN KAKAO 제목 높이만큼 내려서 QR 기준으로 맞춤 */
+	}
 }
