@@ -470,6 +470,63 @@
 .info-left{
     float: left;
 }
+/* 메인 소개: 위에는 소개 문장 + 버튼, 아래에는 세 칸 */
+.about-intro{
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 60px;
+	margin-top: 5vh;
+	margin-top: 5svh;
+	padding-bottom: 40px;
+	border-bottom: 1px solid #333;
+}
+.about-copy{
+	font-size: clamp(22px, 1.8vw, 34px);
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: -0.02em;
+	word-break: keep-all;
+}
+.about-copy .m-br{
+	display: none;
+}
+.about-lead .txt{
+	margin-top: 12px;
+	word-break: keep-all;
+}
+.about-intro .ability-btn{
+	flex: none;
+}
+.about-intro .ability-btn .go-page{
+	margin-top: 0;
+}
+.about-cols{
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 60px;
+	margin-top: 36px;
+}
+@media all and (max-width: 1024px){
+	.about-cols{
+		grid-template-columns: 0.8fr 1.1fr 1.1fr;
+		gap: 24px;
+	}
+}
+@media all and (max-width: 768px){
+	.about-intro{
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+	.about-copy .m-br{
+		display: inline;
+	}
+	.about-cols{
+		grid-template-columns: 1fr;
+		gap: 28px;
+		margin-top: 32px;
+	}
+}
 /* 아이콘 공통 */
 .sns-icons svg{
     fill: rgba(255, 255, 255, 0.5);
